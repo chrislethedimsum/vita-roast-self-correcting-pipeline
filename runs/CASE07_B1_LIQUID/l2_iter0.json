@@ -1,0 +1,17 @@
+{
+  "source": "blind_8fps_critic_v2",
+  "source_clip_id": "B1_v2",
+  "verdict": "Reject",
+  "defect_codes": [
+    "L2_CAUSAL_PHYSICS_FAIL"
+  ],
+  "timestamped_evidence": [
+    {
+      "t_start": 2.875,
+      "t_end": 4.875,
+      "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+      "observation_vi": "Sau khi dâng ~71% chiều cao ly trong 1.6s đầu (1.000s-2.625s), mực cà phê gần như chững lại ở ~85-90% suốt 2 giây tiếp theo dù dòng rót vẫn dày liên tục; 3 viên đá đứng im hoàn toàn không nổi lên."
+    }
+  ],
+  "summary_vi": "Cần chỉnh sửa (Fix): phần quay lõi từ 0.750s-2.800s cùng âm thanh, CTA và tông màu rất tốt nhưng cần cắt bớt đoạn đuôi mực nước bị khựng/đá đứng im (2.875s-4.875s), đồng thời thu nhỏ và dời logo lên khỏi miệng ly để không che hành động rót và tránh sát biên phải 18%."
+}

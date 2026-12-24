@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE07_B1_LIQUID",
+  "brief_id": "B1",
+  "generated_at": "2026-12-24T10:30:23+07:00",
+  "total_runtime_sec": 33.25,
+  "total_credits_cr": 3887.0,
+  "final_status": "PASS_AUTO_REPAIRED",
+  "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE07_B1_LIQUID/iter2_final.mp4",
+  "final_publish_ready_l0_l1_l2": true,
+  "l2_reverification_present": false,
+  "iterations": [
+    {
+      "iteration": 0,
+      "timestamp": "2026-12-24T10:30:00+07:00",
+      "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE07_B1_LIQUID/iter0_input.mp4",
+      "ffprobe": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "has_audio": true,
+        "audio_codec": "aac",
+        "sample_rate": 48000
+      },
+      "detection": {
+        "clip_id": "CASE07_B1_LIQUID_iter0",
+        "brief_id": "B1",
+        "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE07_B1_LIQUID/iter0_input.mp4",
+        "l0_status": "PASS",
+        "l1_status": "PASS",
+        "l2_status": "FAIL",
+        "machine_decision": "Reject",
+        "publish_ready": false,
+        "blocking_codes": [
+          "L2_CAUSAL_PHYSICS_FAIL"
+        ],
+        "warn_codes": [],
+        "preflight_checks": [],
+        "metrics_summary": {
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration_sec": 5.0,
+          "aspect_ratio": "9:16",
+          "video_codec": "h264",
+          "has_audio_stream": true,
+          "integrated_lufs": -16.03,
+          "true_peak_dbtp": -2.74,
+          "loudness_range_lu": 1.3,
+          "audio_noise_bed_flag": null,
+          "hud_overlay_px": 0,
+          "hud_overlay_ratio": 0.0,
+          "logo_in_hud": false,
+          "logo_detected": true,
+          "logo_ncc_max": 0.7297,
+          "logo_color_de2000": 1.41,
+          "material_aware_de2000": 8.66,
+          "off_brand_chroma_ratio": 0.0321,
+          "watermark_detected": null,
+          "max_mid_freeze_sec": null
+        },
+        "l2_evidence": [
+          {
+            "t_start": 2.875,
+            "t_end": 4.875,
+            "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+            "observation_vi": "Sau khi dâng ~71% chiều cao ly trong 1.6s đầu (1.000s-2.625s), mực cà phê gần như chững lại ở ~85-90% suốt 2 giây tiếp theo dù dòng rót vẫn dày liên tục; 3 viên đá đứng im hoàn toàn không nổi lên."
+          }
+        ],
+        "l2_summary_vi": "Cần chỉnh sửa (Fix): phần quay lõi từ 0.750s-2.800s cùng âm thanh, CTA và tông màu rất tốt nhưng cần cắt bớt đoạn đuôi mực nước bị khựng/đá đứng im (2.875s-4.875s), đồng thời thu nhỏ và dời logo lên khỏi miệng ly để không che hành động rót và tránh sát biên phải 18%."
+      },
+      "route_status": "TIER2_REGEN_REQUIRED",
+      "planned_actions": [
+        {
+          "tier": 2,
+          "action_id": "TARGETED_REGEN",
+          "target_codes": [
+            "L2_CAUSAL_PHYSICS_FAIL"
+          ],
+          "cost_estimate_cr": 3950.0,
+          "description_vi": "Lỗi vật lý nhân-quả / va chạm 3D / AI slop không thể vá bằng hậu kỳ -> sinh lại B-roll tách riêng bằng Seedance 2.5 Flash (720p) kèm ràng buộc nhân-quả rồi ghép Sandbox Tier 1.",
+          "params": {
+            "brief_id": "B1",
+            "aspect_ratio": "9:16",
+            "recommended_model": "Seedance 2.5 Flash",
+            "recommended_resolution": "720p",
+            "recommended_duration_sec": 5,
+            "mode": "Decoupled B-roll only (NO logo attachment, NO embedded text)",
+            "estimated_credits_cr": 3950.0,
+            "post_chain_tier1": [
+              "REPAIR_LOUDNORM_2PASS (-16.0 LUFS / -1.5 dBTP)",
+              "REPAIR_CANONICAL_ENDCARD (official vita_roast_logo.png + 'ORDER NOW · VITAROAST.VN' in 9:16 safe zone)"
+            ],
+            "trigger_defect_codes": [
+              "L2_CAUSAL_PHYSICS_FAIL"
+            ],
+            "critic_diagnosis_evidence": [
+              "[2.9s–4.9s] L2_CAUSAL_PHYSICS_FAIL: Sau khi dâng ~71% chiều cao ly trong 1.6s đầu (1.000s-2.625s), mực cà phê gần như chững lại ở ~85-90% suốt 2 giây tiếp theo dù dòng rót vẫn dày liên tục; 3 viên đá đứng im hoàn toàn không nổi lên."
+            ],
+            "targeted_prompt": "5-second 9:16 vertical photorealistic iced cold brew B-roll ONLY (NO logo, NO text, NO end-card, NO watermarks). Brand tone: warm sunlit café table, clear tall ribbed glass filled with solid clear ice cubes, dark amber cold brew carafe, subtle Forest Pine (#1B3B2B) linen napkin and Roasted Amber (#D9822B) reflections. STRICT LIQUID MASS & ICE PHYSICS: 0.0s–0.8s: Tall glass holds solid ice cubes resting naturally on the bottom with ~20% amber cold brew already settled. 0.9s–4.2s: A slow, thin, continuous stream of cold brew pours smoothly into the glass; the liquid meniscus RISES PROPORTIONALLY and steadily from 20% to 70% height in exact lockstep with the incoming stream. Ice cubes bob gently upward with buoyancy — never freeze in mid-air, never clip through glass walls, never shrink/disappear. 4.2s–5.0s: Pour slows cleanly to a stop; liquid settles gently with realistic meniscus and light condensation droplets. Natural crisp ice clink and realistic gentle pouring liquid SFX. NEGATIVE CONSTRAINTS: NO disappearing liquid, NO mismatched pour-to-level volume, NO teleporting ice cubes, NO text or logos anywhere."
+          }
+        }
+      ],
+      "executed_ops": [],
+      "credits_cr": 0.0
+    },
+    {
+      "iteration": 1,
+      "timestamp": "2026-12-24T10:30:23+07:00",
+      "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE07_B1_LIQUID/iter1_regen_raw.mp4",
+      "ffprobe": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.0417,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "has_audio": true,
+        "audio_codec": "aac",
+        "sample_rate": 32000
+      },
+      "executed_ops": [
+        {
+          "action_id": "TARGETED_REGEN",
+          "tier": 2,
+          "model": "Seedance 2.5 Flash"
+        }
+      ],
+      "detection": {
+        "clip_id": "CASE07_B1_LIQUID_iter1raw",
+        "brief_id": "B1",
+        "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE07_B1_LIQUID/iter1_regen_raw.mp4",
+        "l0_status": "FAIL",
+        "l1_status": "WARN",
+        "l2_status": "NOT_RUN",
+        "machine_decision": "Fix",
+        "publish_ready": false,
+        "blocking_codes": [
+          "L0_LUFS_FAIL"
+        ],
+        "warn_codes": [
+          "L1_LOGO_UNVERIFIED_OR_MODIFIED"
+        ],
+        "preflight_checks": [],
+        "metrics_summary": {
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration_sec": 5.042,
+          "aspect_ratio": "9:16",
+          "video_codec": "h264",
+          "has_audio_stream": true,
+          "integrated_lufs": -42.75,
+          "true_peak_dbtp": -18.52,
+          "loudness_range_lu": 2.5,
+          "audio_noise_bed_flag": null,
+          "hud_overlay_px": 0,
+          "hud_overlay_ratio": 0.0,
+          "logo_in_hud": false,
+          "logo_detected": false,
+          "logo_ncc_max": 0.5771,
+          "logo_color_de2000": 26.92,
+          "material_aware_de2000": 11.11,
+          "off_brand_chroma_ratio": 0.0533,
+          "watermark_detected": null,
+          "max_mid_freeze_sec": null
+        },
+        "l2_evidence": [],
+        "l2_summary_vi": null
+      },
+      "credits_cr": 3887.0
+    },
+    {
+      "iteration": 2,
+      "timestamp": "2026-12-24T10:30:23+07:00",
+      "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE07_B1_LIQUID/iter2_final.mp4",
+      "ffprobe": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.0833,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "has_audio": true,
+        "audio_codec": "aac",
+        "sample_rate": 48000
+      },
+      "executed_ops": [
+        {
+          "action_id": "PREFLIGHT_PAD_LOGO",
+          "tier": 0,
+          "result": {
+            "changed": true,
+            "orig_size": [
+              1024,
+              384
+            ],
+            "orig_ratio": 2.6667,
+            "new_size": [
+              1024,
+              448
+            ],
+            "new_ratio": 2.2857,
+            "out_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE07_B1_LIQUID/vita_roast_logo_padded_2_3.png"
+          }
+        },
+        {
+          "action_id": "REPAIR_CANONICAL_ENDCARD",
+          "tier": 1,
+          "result": {
+            "op": "REPAIR_CANONICAL_ENDCARD",
+            "transition": "dip_to_oat_cream",
+            "dip_color": "#FAF5EC",
+            "dip_out_sec": 0.12,
+            "dip_in_sec": 0.12,
+            "dip_out_start_sec": 3.43,
+            "broll_end_sec": 3.55,
+            "card_start_sec": 3.592,
+            "solid_hold_sec": 0.042,
+            "fade_sec": 0.12,
+            "total_duration_sec": 5.042,
+            "resolution": "720x1280",
+            "fps": 24.0,
+            "endcard": {
+              "endcard_png": "/var/folders/xr/_ssn3grn67s21h8vtmdhxjhw0000gn/T/vr_endcard_1jxzhwaa/endcard.png",
+              "safe_box_px": [
+                64,
+                200,
+                569,
+                977
+              ],
+              "logo_bbox_px": [
+                135,
+                442,
+                498,
+                601
+              ],
+              "cta_pill_bbox_px": [
+                79,
+                682,
+                554,
+                734
+              ],
+              "cta_text": "ORDER NOW · VITAROAST.VN",
+              "font_size_px": 28
+            }
+          }
+        },
+        {
+          "action_id": "REPAIR_LOUDNORM_2PASS",
+          "tier": 1,
+          "result": {
+            "op": "REPAIR_LOUDNORM_2PASS",
+            "measured_input_i": "-42.70",
+            "measured_input_tp": "-18.53",
+            "target_lufs": -16.0,
+            "target_tp": -1.5
+          }
+        }
+      ],
+      "repair_runtime_sec": 1.102,
+      "detection": {
+        "clip_id": "CASE07_B1_LIQUID_iter2",
+        "brief_id": "B1",
+        "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE07_B1_LIQUID/iter2_final.mp4",
+        "l0_status": "WARN",
+        "l1_status": "PASS",
+        "l2_status": "NOT_RUN",
+        "machine_decision": "Ship",
+        "publish_ready": true,
+        "blocking_codes": [],
+        "warn_codes": [
+          "L0_TRUE_PEAK_WARN"
+        ],
+        "preflight_checks": [
+          {
+            "asset_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE07_B1_LIQUID/vita_roast_logo_padded_2_3.png",
+            "exists": true,
+            "width": 1024,
+            "height": 448,
+            "aspect_ratio": 2.2857,
+            "max_ratio": 2.5,
+            "ok": true,
+            "defect_code": null,
+            "detail_vi": "vita_roast_logo_padded_2_3.png: 1024×448 (tỷ lệ 2.29:1 <= 2.5:1, hợp lệ)"
+          }
+        ],
+        "metrics_summary": {
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration_sec": 5.083,
+          "aspect_ratio": "9:16",
+          "video_codec": "h264",
+          "has_audio_stream": true,
+          "integrated_lufs": -17.48,
+          "true_peak_dbtp": -0.86,
+          "loudness_range_lu": 2.0,
+          "audio_noise_bed_flag": null,
+          "hud_overlay_px": 0,
+          "hud_overlay_ratio": 0.0,
+          "logo_in_hud": false,
+          "logo_detected": true,
+          "logo_ncc_max": 0.6249,
+          "logo_color_de2000": 1.79,
+          "material_aware_de2000": 8.51,
+          "off_brand_chroma_ratio": 0.032,
+          "watermark_detected": null,
+          "max_mid_freeze_sec": null
+        },
+        "l2_evidence": [],
+        "l2_summary_vi": null
+      },
+      "route_status": "PASS_CLEAN",
+      "planned_actions": [],
+      "credits_cr": 0.0
+    }
+  ]
+}

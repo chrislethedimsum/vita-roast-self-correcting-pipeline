@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='7' fill='%231B3B2B' stroke='%23D9822B' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='7.2' ry='9.4' transform='rotate(-24 16 16)' fill='%23FAF5EC'/%3E%3Cpath d='M13.5 8.8C16.8 12.6 15.2 19.2 18.6 23.2' fill='none' stroke='%231B3B2B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Vita Roast — Day 4 · Pipeline Video Tự Sửa Lỗi (Option A)</title>
+<meta name="description" content="Báo cáo 1 trang Vita Roast Day 4: nâng cấp từ Eval 8 ảnh tĩnh (κ = 0,00) lên Critic 8-FPS & Pipeline tự sửa lỗi phân tầng Tier 0–3, kèm bằng chứng Before / After và Phụ lục kỹ thuật.">
+<style>
+:root{
+  color-scheme:dark;
+  accent-color:#D9822B;
+  --bg:#120F0D;
+  --surface:#1B1613;
+  --elev:#251E1A;
+  --border:#393028;
+  --text:#FAF5EC;
+  --muted:#C8BCAE;
+  --pine:#1B3B2B;
+  --amber:#D9822B;
+  --espresso:#2A1F18;
+  --pass:#3FB978;
+  --warn:#E5A93B;
+  --fail:#E05A4F;
+  --info:#6BA8E5;
+  --scrollbar-track:#161210;
+  --scrollbar-thumb:#54463B;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);
+}
+@supports not (scrollbar-color:auto){
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+  ::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:99px}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.5 var(--sans);
+  font-variant-numeric:tabular-nums;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0 0 .32em}
+h1{font-size:clamp(1.58rem,2.9vw,2.22rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.22rem,2.1vw,1.52rem)}
+h3{font-size:1.05rem}
+h4{font-size:.9rem;font-family:var(--sans);font-weight:600;margin-bottom:.4em}
+p{margin:.25em 0 .6em;max-width:78ch}
+a{color:var(--amber)}
+code,.mono{font-family:var(--mono);font-size:.84em}
+img,video,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:20px 0;border-top:1px solid var(--border)}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
+.xs{font-size:.75rem}
+.eyebrow{color:var(--amber);font:600 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.28em}
+
+/* Header */
+header.top{
+  position:sticky;top:0;z-index:25;
+  background:rgba(18,15,13,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+header.top .wrap{
+  display:flex;align-items:center;gap:10px;height:52px;
+  overflow-x:auto;white-space:nowrap;scrollbar-width:none;
+}
+@supports not (scrollbar-width:none){header.top .wrap::-webkit-scrollbar{display:none}}
+.brand{
+  display:inline-flex;align-items:center;gap:8px;flex:none;
+  color:var(--text);text-decoration:none;margin-right:8px;
+}
+.brand svg{width:24px;height:24px;flex:none;display:block}
+.brand span{font:700 .86rem var(--serif);letter-spacing:.12em}
+nav.primary{display:flex;align-items:center;gap:4px;flex:none}
+nav.primary a{
+  color:var(--muted);text-decoration:none;font-size:.84rem;
+  padding:5px 9px;border-radius:7px;flex:none;
+}
+nav.primary a:hover,nav.primary a:focus-visible{color:var(--text);background:var(--elev)}
+.status-pill{
+  margin-left:auto;flex:none;
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--pine);color:var(--text);
+  border:1px solid var(--pass);border-radius:99px;
+  padding:3px 10px;font:600 .68rem var(--mono);letter-spacing:.03em;
+}
+.status-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pass);flex:none}
+.pill-short{display:none}
+@media (max-width:960px){.pill-full{display:none}.pill-short{display:inline}}
+@media (max-width:680px){
+  html{scroll-padding-top:86px}
+  header.top .wrap{flex-wrap:wrap;height:auto;padding:8px 14px 6px;gap:6px 8px;overflow-x:visible}
+  .brand{margin-right:0}
+  .brand span{font-size:.82rem;letter-spacing:.08em}
+  .status-pill{padding:2px 8px;font-size:.64rem}
+  nav.primary{order:3;width:100%;justify-content:space-between;gap:2px;border-top:1px solid rgba(57,48,40,.7);padding-top:5px}
+  nav.primary a{flex:1 1 auto;text-align:center;font-size:.78rem;padding:4px 4px}
+}
+
+/* Controls */
+button{
+  font:inherit;color:var(--text);background:var(--elev);
+  border:1px solid var(--border);border-radius:8px;
+  padding:5px 10px;cursor:pointer;font-size:.81rem;
+  transition:border-color .15s ease,background-color .15s ease;
+}
+button:hover{border-color:var(--amber)}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--amber);color:#120F0D;border-color:var(--amber);font-weight:700}
+button.ghost{background:transparent}
+button.btn-sm{padding:3px 8px;font-size:.76rem;border-radius:6px}
+button.btn-primary{background:var(--pine);border-color:var(--pass);color:var(--text);font-weight:600}
+button.btn-primary:hover{border-color:var(--amber)}
+
+/* Badges */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:1px 7px;border-radius:99px;
+  font:600 .68rem/1.45 var(--mono);
+  border:1px solid currentColor;white-space:nowrap;
+}
+.PASS,.Ship,.TP,.PASS_AUTO_REPAIRED,.PASS_VERIFIED{color:var(--pass);background:rgba(63,185,120,.08)}
+.WARN,.Fix,.FN,.L1_WARN{color:var(--warn);background:rgba(229,169,59,.09)}
+.FAIL,.Reject,.FP,.ESCALATED_TO_HUMAN{color:var(--fail);background:rgba(224,90,79,.09)}
+.TN,.INFO,.TIER2_PROMPT_READY_AWAITING_DREAM{color:var(--info);background:rgba(107,168,229,.09)}
+.NA,.NOT_RUN{color:var(--muted)}
+
+/* Section 1: Hero & KPIs */
+.hero{padding:18px 0 16px;border-top:0}
+.hero-grid{display:grid;gap:14px;grid-template-columns:1fr;align-items:end}
+.hero-sub{color:var(--muted);font-size:.92rem;margin:0;max-width:78ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:99px;padding:3px 9px;font:600 .72rem var(--mono);color:var(--muted);
+}
+.chip strong{color:var(--text)}
+.kpis{
+  display:grid;gap:10px;margin-top:14px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
+}
+.kpi{
+  background:var(--surface);border:1px solid var(--border);
+  border-top:3px solid var(--amber);border-radius:11px;
+  padding:11px 13px;display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.kpi.ok{border-top-color:var(--pass)}
+.kpi.bad{border-top-color:var(--fail)}
+.kpi.info{border-top-color:var(--info)}
+.kpi .k-label{font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.keep-case{text-transform:none}
+.kpi .k-val{font:600 1.44rem/1.15 var(--serif);color:var(--text)}
+.kpi .k-val em{font-style:normal;color:var(--amber)}
+.kpi .k-sub{font-size:.79rem;color:var(--muted);line-height:1.38}
+
+/* Section 2: Pipeline SVG */
+.pipe-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.svg-scroll{
+  overflow-x:auto;border:1px solid var(--border);border-radius:12px;
+  background:var(--surface);padding:6px;
+}
+.svg-scroll svg{display:block;width:100%;min-width:740px;height:auto}
+.svg-scroll svg text{font-family:var(--sans)}
+
+/* Section 3: Showcase */
+.showcase-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px;margin:10px 0 12px;border-bottom:1px solid var(--border);
+}
+.tablist{
+  display:flex;align-items:stretch;gap:2px;
+  overflow-x:auto;scrollbar-width:none;max-width:100%;
+  scroll-snap-type:inline proximity;
+}
+@supports not (scrollbar-width:none){.tablist::-webkit-scrollbar{display:none}}
+.tablist button[role="tab"],.tablist button{
+  flex:none;scroll-snap-align:start;
+  position:relative;border:0;border-radius:8px 8px 0 0;
+  background:transparent;color:var(--muted);
+  padding:8px 13px;font-weight:600;font-size:.84rem;white-space:nowrap;
+}
+.tablist button:hover{color:var(--text);background:var(--surface)}
+.tablist button[aria-selected="true"]{color:var(--text);background:transparent}
+.tablist button[aria-selected="true"]::after{
+  content:"";position:absolute;inset:auto 6px 0;
+  border-block-end:3px solid var(--amber);
+}
+.tab-count{
+  display:inline-block;margin-left:5px;padding:0 6px;border-radius:99px;
+  font:600 .68rem/1.5 var(--mono);background:var(--elev);color:var(--muted);
+}
+.tablist button[aria-selected="true"] .tab-count{background:var(--amber);color:#120F0D}
+.hud-controls{display:flex;align-items:center;gap:8px;padding-bottom:6px;flex-wrap:wrap}
+
+.pair-panel-inner{display:flex;flex-direction:column;gap:12px;padding-top:2px}
+.pair-grid{
+  display:grid;gap:14px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,490px),1fr));
+}
+.case-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-top:3px solid var(--amber);border-radius:12px;
+  padding:12px 14px;display:flex;flex-direction:column;gap:9px;min-width:0;
+}
+.case-card.ok{border-top-color:var(--pass)}
+.case-card.warn{border-top-color:var(--warn)}
+.case-card.fail{border-top-color:var(--fail)}
+.case-card.info{border-top-color:var(--info)}
+.case-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.case-title{font-family:var(--serif);font-size:1.02rem;font-weight:600;line-height:1.25;margin:0}
+.case-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:.75rem;color:var(--muted);margin-top:2px}
+
+.ba-wrap{
+  display:grid;gap:8px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+}
+@media (max-width:520px){.ba-wrap{grid-template-columns:1fr}}
+.ba-slot{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ba-label{
+  display:flex;justify-content:space-between;align-items:center;gap:4px;
+  font:600 .7rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.03em;
+}
+.stage{
+  position:relative;width:100%;background:#090706;
+  border:1px solid var(--border);border-radius:8px;overflow:hidden;
+  margin:0 auto;display:flex;align-items:center;justify-content:center;
+}
+.stage.portrait{max-height:270px;aspect-ratio:9 / 16;max-width:152px}
+.stage.square{max-height:260px;aspect-ratio:1 / 1;max-width:260px}
+.stage.landscape{max-height:260px;aspect-ratio:16 / 9;width:100%}
+.stage video{display:block;width:100%;height:100%;object-fit:contain;background:#090706}
+.hud-box{
+  position:absolute;pointer-events:none;
+  border:2px solid var(--pass);
+  box-shadow:0 0 0 999px rgba(224,90,79,.30);
+  display:none;z-index:2;
+}
+.stage.ov .hud-box{display:block}
+.stage.ov::after{
+  content:attr(data-hud-label);
+  position:absolute;left:4px;top:4px;z-index:3;
+  font:600 .58rem var(--mono);color:#fff;
+  background:rgba(18,15,13,.82);border:1px solid rgba(255,255,255,.2);
+  padding:1px 5px;border-radius:4px;pointer-events:none;
+}
+.silent-pill{
+  position:absolute;right:5px;top:5px;z-index:3;
+  font:600 .58rem var(--mono);color:#FAF5EC;
+  background:rgba(224,90,79,.85);padding:1px 5px;border-radius:4px;pointer-events:none;
+}
+.placeholder-slot{
+  width:100%;min-height:172px;border:1px dashed var(--border);
+  border-radius:8px;background:var(--elev);padding:10px 11px;
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+}
+.placeholder-slot.info{border-color:rgba(107,168,229,.55)}
+.placeholder-slot.fail{border-color:rgba(224,90,79,.55)}
+
+.sync-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.metric-strip{
+  display:flex;flex-wrap:wrap;gap:5px;
+  font:.71rem var(--mono);color:var(--muted);
+}
+.m-pill{
+  background:var(--elev);border:1px solid var(--border);
+  border-radius:6px;padding:2px 7px;
+}
+.m-pill b{color:var(--text)}
+.m-pill.good b{color:var(--pass)}
+.m-pill.warn b{color:var(--warn)}
+.m-pill.bad b{color:var(--fail)}
+.critic-quote{
+  background:var(--elev);border-left:3px solid var(--amber);
+  border-radius:0 8px 8px 0;padding:7px 10px;
+  font-size:.8rem;line-height:1.4;margin-top:auto;
+}
+.critic-quote.ok{border-left-color:var(--pass)}
+.critic-quote.bad{border-left-color:var(--fail)}
+.critic-quote.info{border-left-color:var(--info)}
+.more-row{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:8px 12px;font-size:.8rem;color:var(--muted);
+}
+.guard-banner{
+  background:rgba(229,169,59,.08);border:1px solid rgba(229,169,59,.35);
+  border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
+  padding:9px 12px;font-size:.82rem;color:var(--text);
+}
+
+/* Section 4: Collapsible Appendix */
+details.appendix-box{
+  border:1px solid var(--amber);border-radius:12px;
+  background:var(--surface);overflow:hidden;
+}
+details.appendix-box > summary{
+  list-style:none;cursor:pointer;padding:13px 18px;
+  background:var(--elev);font-weight:600;font-size:.93rem;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+details.appendix-box > summary::-webkit-details-marker{display:none}
+details.appendix-box > summary::after{
+  content:"Mở ra ▾";font:600 .74rem var(--mono);color:var(--amber);
+  flex:none;border:1px solid var(--amber);padding:2px 9px;border-radius:99px;
+}
+details.appendix-box[open] > summary::after{content:"Thu gọn ▴"}
+.app-body{padding:18px;display:flex;flex-direction:column;gap:26px}
+.app-sec{padding-top:20px;border-top:1px dashed var(--border)}
+.app-sec:first-child{padding-top:0;border-top:0}
+.grid-2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.grid-3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--elev);border:1px solid var(--border);border-radius:10px;padding:11px 13px;min-width:0}
+
+/* Responsive Tables (Modern Web Guidance @container pattern) */
+.table-wrap{
+  overflow:auto;max-inline-size:100%;max-block-size:min(560px,74vh);
+  container-type:inline-size;border:1px solid var(--border);border-radius:10px;
+  background:var(--surface);
+}
+.table-wrap.tall{max-block-size:none}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.82rem}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+thead th{position:sticky;inset-block-start:0;background:var(--elev);z-index:2;white-space:nowrap;color:var(--text);font-weight:600}
+tbody th{position:sticky;inset-inline-start:0;background:var(--surface);z-index:1;font-weight:600;white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+.hi-ok{color:var(--pass);font-weight:600}
+.hi-bad{color:var(--fail);font-weight:600}
+.hi-warn{color:var(--warn);font-weight:600}
+.cm th,.cm td{text-align:center;padding:7px 8px}
+.cm tbody th{text-align:left;position:static}
+.cm td.hi-tp{background:rgba(63,185,120,.15);color:var(--pass);font-weight:700}
+.cm td.hi-fp{background:rgba(224,90,79,.16);color:var(--fail);font-weight:700}
+.cm td.hi-tn{background:rgba(107,168,229,.13);color:var(--info);font-weight:700}
+.cm td.hi-fn{background:rgba(229,169,59,.15);color:var(--warn);font-weight:700}
+
+@container (width < 680px){
+  table:not(.keep-grid),table:not(.keep-grid) thead,table:not(.keep-grid) tbody,table:not(.keep-grid) tr,table:not(.keep-grid) th,table:not(.keep-grid) td{display:block}
+  table:not(.keep-grid) thead{display:none}
+  table:not(.keep-grid) tr{
+    border:1px solid var(--border);border-radius:10px;
+    margin:10px;padding:6px 8px;background:var(--elev);
+  }
+  table:not(.keep-grid) tbody th{
+    position:sticky;inset-block-start:0;z-index:2;
+    background:var(--surface);border:0;border-radius:6px;
+    padding:6px 8px;margin-bottom:4px;white-space:normal;
+  }
+  table:not(.keep-grid) td{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:12px;border:0;border-top:1px solid rgba(57,48,40,.5);
+    padding:5px 8px;text-align:right;white-space:normal;
+  }
+  table:not(.keep-grid) td:first-of-type{border-top:0}
+  table:not(.keep-grid) td::before{
+    content:attr(data-label);
+    color:var(--muted);text-align:left;font-weight:600;flex:none;max-width:44%;
+  }
+}
+
+.prompt-box{
+  font:12.5px/1.5 var(--mono);background:var(--bg);color:var(--text);
+  border:1px solid var(--border);border-radius:8px;padding:10px 12px;
+  white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;
+}
+ul.tight{margin:.35em 0 0;padding-left:1.25em}
+ul.tight li{margin:.35em 0}
+
+/* Modal Dialog (Modern Web Guidance light-dismiss & overscroll-behavior) */
+dialog{
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--amber);border-radius:14px;
+  padding:0;width:min(1020px,95vw);max-height:90vh;
+}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{
+  background:rgba(8,6,5,.78);
+  backdrop-filter:blur(2px);
+  overflow:hidden;
+  overscroll-behavior:contain;
+}
+.dlg-head{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:13px 18px;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--surface);z-index:3;
+}
+.dlg-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.ev-item{
+  background:var(--elev);border:1px solid var(--border);border-radius:8px;
+  padding:8px 10px;font-size:.81rem;margin-top:6px;
+}
+.flag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.flag-pill{
+  padding:2px 8px;border-radius:99px;font:600 .7rem var(--mono);
+  border:1px solid var(--border);background:var(--bg);
+}
+.flag-pill.ok{border-color:var(--pass);color:var(--pass)}
+.flag-pill.bad{border-color:var(--fail);color:var(--fail)}
+.flag-pill.warn{border-color:var(--warn);color:var(--warn)}
+
+footer{padding:16px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.78rem}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.45fr .55fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#summary" class="brand" aria-label="Vita Roast Trang chủ">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#1B3B2B" stroke="#D9822B" stroke-width="1.8"/>
+        <ellipse cx="16" cy="16" rx="7.2" ry="9.4" transform="rotate(-24 16 16)" fill="#FAF5EC"/>
+        <path d="M13.5 8.8C16.8 12.6 15.2 19.2 18.6 23.2" fill="none" stroke="#1B3B2B" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>VITA ROAST</span>
+    </a>
+    <nav class="primary" aria-label="Điều hướng chính">
+      <a href="#summary">Tóm tắt</a>
+      <a href="#pipeline">Quy trình</a>
+      <a href="#showcase">Before / After</a>
+      <a href="#appendix" id="nav-appendix">Phụ lục</a>
+    </nav>
+    <span class="status-pill"><span class="pill-full">Day 4 · Option A · Self-Correcting Pipeline</span><span class="pill-short">Day 4 · Option A</span></span>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== SECTION 1: HERO & 4 KPI CARDS ==================== -->
+  <section id="summary" class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Day 4 · Self-Correcting Branded Video Pipeline</div>
+          <h1 id="hero-title"></h1>
+          <p class="hero-sub" id="hero-sub"></p>
+        </div>
+        <div class="hero-meta" id="hero-meta"></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: CLOSED-LOOP SVG DIAGRAM ==================== -->
+  <section id="pipeline">
+    <div class="wrap">
+      <div class="pipe-head">
+        <div>
+          <h2>Vòng lặp tự sửa lỗi phân tầng (Closed-Loop Tier 0–3)</h2>
+          <p class="small muted" id="pipe-sub" style="margin:0"></p>
+        </div>
+        <span class="chip" id="pipe-drift-chip"></span>
+      </div>
+      <div class="svg-scroll" tabindex="0" role="region" aria-label="Sơ đồ luồng quy trình tự sửa lỗi phân tầng Tier 0 đến Tier 3">
+        <svg id="pipeline-svg" role="img" aria-labelledby="pipe-svg-title pipe-svg-desc">
+          <title id="pipe-svg-title">Sơ đồ Closed-Loop Self-Correcting Video Pipeline</title>
+          <desc id="pipe-svg-desc">Video lỗi hoặc B-roll đi qua Detect (L0/L1 0 cr và 8-FPS L2 Critic), vào Router phân nhánh sang Tier 0/1 Sửa bằng code (0 cr), Tier 2 Regen vật lý có mục tiêu, hoặc Tier 3 Chốt chặn / Leo thang, rồi qua Independent Re-Verify 8 FPS để Ship hoặc Escalate kèm vòng phản hồi về Router.</desc>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: INTERACTIVE BEFORE / AFTER SHOWCASE ==================== -->
+  <section id="showcase">
+    <div class="wrap">
+      <div class="pipe-head">
+        <div>
+          <h2>Bằng chứng Before / After (Video &amp; Âm thanh thật)</h2>
+          <p class="small muted" style="margin:0">Phát đồng bộ từng cặp để nghe âm thanh, kiểm tra chuyển cảnh dip-to-Oat-Cream (<code>#FAF5EC</code>) và đọc kết luận Critic trung thực.</p>
+        </div>
+      </div>
+
+      <div class="showcase-bar">
+        <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Nhóm video Before / After" id="showcase-tabs"></div>
+        <div class="hud-controls">
+          <button type="button" id="global-hud-btn" aria-pressed="false">Safe-Zone HUD: Tắt</button>
+        </div>
+      </div>
+
+      <div id="showcase-panels"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: COLLAPSIBLE TECHNICAL APPENDIX ==================== -->
+  <section id="appendix">
+    <div class="wrap">
+      <details class="appendix-box" id="appendix-details">
+        <summary id="appendix-summary"></summary>
+        <div class="app-body">
+
+          <!-- A1: 3-Way Blind Critic Benchmark -->
+          <div class="app-sec" id="app-benchmark">
+            <div class="eyebrow">Phụ lục 1 · Benchmark 3 chiều &amp; Audit 8 FP Day 3</div>
+            <h3>So sánh 3 cấu hình chấm trên cùng tập mù (n = <span id="bm-n"></span> clip thật)</h3>
+            <p class="small muted" id="bm-sep-note"></p>
+            <div class="table-wrap tall" tabindex="0" role="region" aria-labelledby="bm-cap">
+              <span id="bm-cap" class="xs" style="position:absolute;left:-9999px">Bảng so sánh 3 cấu hình Critic</span>
+              <table id="bm-table"></table>
+            </div>
+
+            <h4 style="margin-top:16px">Ma trận nhầm lẫn nhị phân 2×2 (nhãn dương: <code>Ship</code>)</h4>
+            <div class="grid-3" id="bm-matrices"></div>
+
+            <h4 style="margin-top:16px">Audit <span id="fp-ratio"></span> lỗi duyệt nhầm (False Positive) của Day 3</h4>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="fp-cap">
+              <span id="fp-cap" class="xs" style="position:absolute;left:-9999px">Bảng audit 8 FP Day 3</span>
+              <table id="fp-table"></table>
+            </div>
+
+            <h4 style="margin-top:16px">CPPRV (Credits / Video đạt) theo phiên bản — Goodhart Check</h4>
+            <div class="table-wrap tall" tabindex="0" role="region" aria-labelledby="cpprv-cap">
+              <span id="cpprv-cap" class="xs" style="position:absolute;left:-9999px">Bảng CPPRV theo phiên bản</span>
+              <table id="cpprv-table"></table>
+            </div>
+          </div>
+
+          <!-- A2: Full 8-case Trace Table -->
+          <div class="app-sec" id="app-cases">
+            <div class="eyebrow">Phụ lục 2 · Truy vết đầy đủ 8 case (Tier 0–3)</div>
+            <h3>Toàn bộ 8 case chạy Pipeline &amp; bằng chứng kiểm tra độc lập</h3>
+            <p class="small muted">Nhấn <b>Xem chi tiết</b> ở từng dòng để mở hộp thoại so sánh thông số trước/sau, video đối chứng, lỗi tồn đọng và trace các vòng lặp.</p>
+            <div class="table-wrap tall" tabindex="0" role="region" aria-labelledby="cases-cap">
+              <span id="cases-cap" class="xs" style="position:absolute;left:-9999px">Bảng truy vết 8 case</span>
+              <table id="cases-table"></table>
+            </div>
+          </div>
+
+          <!-- A3: Tier 2 Targeted Causal Prompts -->
+          <div class="app-sec" id="app-prompts">
+            <div class="eyebrow">Phụ lục 3 · Tier 2 Targeted Causal Prompts (Decoupled B-roll)</div>
+            <h3>Prompt nhân-quả sinh riêng từ bằng chứng Critic 8-FPS</h3>
+            <div class="grid-2" id="prompts-grid"></div>
+          </div>
+
+          <!-- A4: Honest Limitations -->
+          <div class="app-sec" id="app-limits">
+            <div class="eyebrow">Phụ lục 4 · Giới hạn nghiên cứu &amp; tính trung thực</div>
+            <h3>Giới hạn công bố thẳng thắn</h3>
+            <div class="card">
+              <ul class="tight small" id="limits-list"></ul>
+            </div>
+          </div>
+
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="footer-text"></div>
+</footer>
+
+<dialog id="case-modal" closedby="any" aria-labelledby="modal-title">
+  <div class="dlg-head">
+    <h2 id="modal-title" style="margin:0;font-size:1.1rem"></h2>
+    <form method="dialog"><button type="submit" value="close" autofocus>Đóng</button></form>
+  </div>
+  <div class="dlg-body" id="modal-body"></div>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.DAY4_DATA;
+if (!D) {
+  document.body.innerHTML = "<main class='wrap' style='padding:40px 20px'><h1>Không tải được <code>data.js</code></h1><p>Hãy đảm bảo tệp <code>site/data.js</code> nằm cùng thư mục với <code>index.html</code>.</p></main>";
+  throw new Error("window.DAY4_DATA is missing");
+}
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n, d = 1) => n == null || Number.isNaN(Number(n)) ? "—" : Number(n).toLocaleString("vi-VN", {minimumFractionDigits: d, maximumFractionDigits: d}).replace("-", "−");
+const sfmt = (n, d = 2) => {
+  if (n == null || Number.isNaN(Number(n))) return "—";
+  const num = Number(n);
+  const abs = Math.abs(num).toLocaleString("vi-VN", {minimumFractionDigits: d, maximumFractionDigits: d});
+  return num > 0 ? "+" + abs : num < 0 ? "−" + abs : abs;
+};
+const pct = (r, d = 1) => r == null ? "—" : (Number(r) * 100).toLocaleString("vi-VN", {minimumFractionDigits: d, maximumFractionDigits: d}).replace("-", "−") + "%";
+const byShort = Object.fromEntries(D.cases.map(c => [c.short_id, c]));
+const badge = (label, cls) => `<span class="badge ${esc(cls || label || "NA")}">${esc(label ?? "—")}</span>`;
+const SVGNS = "http://www.w3.org/2000/svg";
+const svgEl = (tag, attrs, parent) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); if (parent) parent.appendChild(e); return e; };
+const svgTxt = (parent, x, y, text, attrs = {}) => { const e = svgEl("text", Object.assign({x, y, fill: "#C8BCAE", "font-size": 12}, attrs), parent); e.textContent = text; return e; };
+
+const BM = D.critic_benchmark;
+const D3 = BM.day3_static_8frame_metrics;
+const D4R = BM.day4_8fps_raw_vlm_metrics;
+const D4C = BM.day4_8fps_clean_l1_l2_metrics;
+const FP_AUD = BM.day3_8_false_positives_audit;
+const T = D.totals;
+
+function caseFinalStatusLabel(st) {
+  const map = {
+    PASS_AUTO_REPAIRED: "PASS_AUTO_REPAIRED",
+    PASS_VERIFIED: "PASS_VERIFIED",
+    ESCALATED_TO_HUMAN: "ESCALATED_TO_HUMAN",
+    TIER2_PROMPT_READY_AWAITING_DREAM: "CHỜ DREAM (PROMPT SẴN)"
+  };
+  return map[st] || st || "—";
+}
+function statusBadgeCls(st) {
+  if (st === "PASS_AUTO_REPAIRED" || st === "PASS_VERIFIED" || st === "PASS" || st === "Ship") return "PASS";
+  if (st === "WARN" || st === "Fix") return "WARN";
+  if (st === "FAIL" || st === "Reject" || st === "ESCALATED_TO_HUMAN") return "FAIL";
+  if (st === "TIER2_PROMPT_READY_AWAITING_DREAM") return "INFO";
+  return "NA";
+}
+function ratioClass(ar) {
+  return ar === "9:16" ? "portrait" : ar === "1:1" ? "square" : "landscape";
+}
+function videoHtml(src, info, ar, opts = {}) {
+  if (!src) return "";
+  const w = info?.width || (ar === "9:16" ? 720 : ar === "1:1" ? 960 : 1280);
+  const h = info?.height || (ar === "9:16" ? 1280 : ar === "1:1" ? 960 : 720);
+  const z = D.safe_zones[ar] || D.safe_zones["16:9"];
+  const hudStyle = `top:${z.top * 100}%;bottom:${z.bottom * 100}%;left:${z.left * 100}%;right:${z.right * 100}%;`;
+  const hudLabel = `${z.platform} · ${ar}`;
+  const isLazy = Boolean(opts.lazy);
+  const silent = info && info.has_audio === false ? `<span class="silent-pill">Không tiếng</span>` : "";
+  const cls = opts.slotCls ? ` ${opts.slotCls}` : "";
+  const ovCls = globalHudOn ? " ov" : "";
+  return `<div class="stage ${ratioClass(ar)}${ovCls}" data-ar="${esc(ar)}" data-hud-label="${esc(hudLabel)}">
+    <video class="${cls.trim()}" src="${esc(src)}" width="${esc(w)}" height="${esc(h)}" controls playsinline preload="${isLazy ? "none" : "metadata"}"${isLazy ? ' loading="lazy"' : ""}></video>
+    <div class="hud-box" style="${hudStyle}"></div>${silent}
+  </div>`;
+}
+
+let globalHudOn = false;
+function syncHudState(on) {
+  globalHudOn = on;
+  const gBtn = $("#global-hud-btn");
+  gBtn.setAttribute("aria-pressed", String(on));
+  gBtn.textContent = "Safe-Zone HUD: " + (on ? "Bật" : "Tắt");
+  $$(".stage").forEach(st => st.classList.toggle("ov", on));
+  const mBtn = $("#modal-hud-btn");
+  if (mBtn) {
+    mBtn.setAttribute("aria-pressed", String(on));
+    mBtn.textContent = "Safe-Zone HUD: " + (on ? "Bật" : "Tắt");
+  }
+}
+
+/* Auto-open Appendix on nav link click */
+$("#nav-appendix").addEventListener("click", () => { $("#appendix-details").open = true; });
+
+/* ==================== SECTION 1: HERO & 4 KPI CARDS ==================== */
+{
+  const kFrom = D3.cohen_kappa_binary_ship.value;
+  const kTo = D4C.cohen_kappa_binary_ship.value;
+  const fprFrom = D3.false_positive_rate.rate;
+  const fprTo = D4C.false_positive_rate.rate;
+  const v2 = BM.cpprv_by_version.v2;
+  const t2Done = T.tier2_completed > 0;
+
+  $("#hero-title").textContent =
+    `Từ mù vật lý (κ = ${fmt(kFrom, 2)}) đến Pipeline tự sửa lỗi phân tầng (κ = ${sfmt(kTo, 2)})`;
+  $("#hero-sub").textContent =
+    `Critic 8-FPS tách sạch L1/L2 giảm mạnh tỷ lệ duyệt nhầm (FPR ${pct(fprFrom, 1)} → ${pct(fprTo, 1)}), tự sửa ${T.tier1_auto_repaired_count}/${T.tier1_total} clip bằng code (0 cr), ${t2Done ? `regen trực tiếp ${T.tier2_completed} clip vật lý Tier 2` : `dựng sẵn ${T.tier2_total} prompt nhân-quả Tier 2`}, và giữ chốt chặn trung thực.`;
+
+  $("#hero-meta").innerHTML = [
+    `<span class="chip">Tập mù: <strong>n = ${BM.n_real_clips}</strong> · rater <strong>${esc(BM.human_rater_id)}</strong></span>`,
+    `<span class="chip">Chi Day 4: <strong>${fmt(T.total_credits_spent_cr, 1)} cr</strong></span>`,
+    `<span class="chip">Drift: <strong>${T.zero_drift_verified ? "0,0 cr" : "CHECK"}</strong></span>`,
+  ].join("");
+
+  const k4Val = t2Done
+    ? `${T.tier2_post_repair_ship}/${T.tier2_completed} Ship · ${T.tier1_post_repair_fix}/${T.tier1_post_repair_checked} Fix`
+    : `${T.tier1_post_repair_fix}/${T.tier1_post_repair_checked} Fix trung thực`;
+  const k4Sub = t2Done
+    ? `Tier 2 regen: ${T.tier2_post_repair_ship} Ship / ${T.tier2_post_repair_fix} Fix / ${T.tier2_post_repair_reject} Reject (8-FPS Critic); Tier 1 báo rõ lỗi B-roll gốc 0,0–3,4s`
+    : `Critic 8-FPS không giả PASS cho Tier 1 còn lỗi B-roll gốc · ${T.tier2_total} prompt Tier 2 chờ Vita Dream`;
+  const k4Cls = t2Done && T.tier2_post_repair_ship > 0 ? "ok" : "info";
+
+  const tier1SubBits = [
+    `${T.tier1_auto_repaired_l0_l1_pass} PASS`,
+    T.tier1_l1_warn_flicker_count > 0 ? `${T.tier1_l1_warn_flicker_count} L1 WARN flicker` : null,
+    "dip-to-Oat-Cream · 0,0 cr"
+  ].filter(Boolean).join(" · ");
+
+  const kpiCards = [
+    {
+      cls: "ok", labelHtml: `Cohen's <span class="keep-case">κ</span> nhị phân (Ship)`,
+      val: `${fmt(kFrom, 2)} → <em>${sfmt(kTo, 2)}</em>`,
+      sub: `Day 3 (8 ảnh tĩnh) → Day 4 (8-FPS L1/L2) · Accuracy ${pct(D4C.binary_accuracy.rate, 1)}`
+    },
+    {
+      cls: "ok", labelHtml: "Tỷ lệ duyệt nhầm (FPR)",
+      val: `${pct(fprFrom, 1)} → <em>${pct(fprTo, 1)}</em>`,
+      sub: `Bắt ${FP_AUD.caught_total}/${FP_AUD.of_total} FP Day 3 · v2 CPPRV khớp người (${fmt(v2.human_cpprv_cr, 1)} cr)`
+    },
+    {
+      cls: T.tier1_auto_repaired_count === T.tier1_total ? "ok" : "warn",
+      labelHtml: "Tier 1 · Sửa bằng code (0 cr)",
+      val: `${T.tier1_auto_repaired_count}/${T.tier1_total} đạt L0/L1`,
+      sub: tier1SubBits
+    },
+    {
+      cls: k4Cls, labelHtml: t2Done ? "Tier 2 Live &amp; Critic trung thực" : "Post-Repair Critic trung thực",
+      val: k4Val,
+      sub: k4Sub
+    }
+  ];
+  $("#kpis").innerHTML = kpiCards.map(k =>
+    `<div class="kpi ${k.cls}"><div class="k-label">${k.labelHtml}</div><div class="k-val">${k.val}</div><div class="k-sub">${esc(k.sub)}</div></div>`
+  ).join("");
+}
+
+/* ==================== SECTION 2: HORIZONTAL CLOSED-LOOP SVG ==================== */
+{
+  const t2Done = T.tier2_completed > 0;
+  const ovCount = T.tier1_transition_overlap_count;
+  $("#pipe-sub").textContent =
+    `${T.total_cases} case chạy qua cùng một bộ định tuyến: ưu tiên sửa rẻ bằng code (0 cr), chỉ regen video khi lỗi vật lý nhân-quả, và luôn kiểm lại độc lập ở 8 FPS.`;
+  $("#pipe-drift-chip").innerHTML = `Reconcile: <strong>${T.zero_drift_verified ? "0,0 cr lệch" : "Cần kiểm"}</strong>`;
+
+  const svg = $("#pipeline-svg");
+  const W = 1240, H = 292;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const defs = svgEl("defs", {}, svg);
+  [["ar-amber", "#D9822B"], ["ar-green", "#3FB978"], ["ar-red", "#E05A4F"], ["ar-blue", "#6BA8E5"]].forEach(([id, col]) => {
+    const m = svgEl("marker", {id, markerWidth: 8, markerHeight: 8, refX: 7, refY: 4, orient: "auto"}, defs);
+    svgEl("path", {d: "M0,0.8 L7.5,4 L0,7.2 z", fill: col}, m);
+  });
+
+  const box = (x, y, w, h, stroke, fill = "#251E1A", dash = "") => {
+    const a = {x, y, width: w, height: h, rx: 10, fill, stroke, "stroke-width": 1.6};
+    if (dash) a["stroke-dasharray"] = dash;
+    return svgEl("rect", a, svg);
+  };
+  const arrow = (d, col, marker, dash = "") => {
+    const a = {d, fill: "none", stroke: col, "stroke-width": 1.9, "marker-end": `url(#${marker})`};
+    if (dash) a["stroke-dasharray"] = dash;
+    return svgEl("path", a, svg);
+  };
+
+  // Node 1: Input
+  box(16, 76, 138, 88, "#393028", "#171310");
+  svgTxt(svg, 85, 102, "Video lỗi / B-roll", {"text-anchor": "middle", fill: "#FAF5EC", "font-size": 12.2, "font-weight": 700});
+  svgTxt(svg, 85, 123, `${T.total_cases} case Day 4`, {"text-anchor": "middle", fill: "#D9822B", "font-size": 11.8, "font-weight": 700});
+  svgTxt(svg, 85, 143, "9:16 · 16:9 · 1:1", {"text-anchor": "middle", fill: "#C8BCAE", "font-size": 10.2});
+
+  arrow("M154,120 H188", "#D9822B", "ar-amber");
+
+  // Node 2: Detect
+  box(192, 66, 174, 108, "#3FB978", "#211B17");
+  svgTxt(svg, 279, 91, "Detect", {"text-anchor": "middle", fill: "#3FB978", "font-size": 13, "font-weight": 700});
+  svgTxt(svg, 279, 112, "L0 / L1 CV (0 cr)", {"text-anchor": "middle", fill: "#FAF5EC", "font-size": 11.2});
+  svgTxt(svg, 279, 130, "LUFS · NCC · HUD · WM", {"text-anchor": "middle", fill: "#C8BCAE", "font-size": 10});
+  svgTxt(svg, 279, 152, "+ 8-FPS L2 Critic", {"text-anchor": "middle", fill: "#D9822B", "font-size": 11, "font-weight": 700});
+
+  arrow("M366,120 H398", "#D9822B", "ar-amber");
+
+  // Node 3: Router
+  box(402, 76, 112, 88, "#D9822B", "#2A1F18");
+  svgTxt(svg, 458, 106, "Router", {"text-anchor": "middle", fill: "#D9822B", "font-size": 13.5, "font-weight": 700});
+  svgTxt(svg, 458, 127, "Phân tầng lỗi", {"text-anchor": "middle", fill: "#FAF5EC", "font-size": 10.6});
+  svgTxt(svg, 458, 145, "Ưu tiên chi phí thấp", {"text-anchor": "middle", fill: "#C8BCAE", "font-size": 9.8});
+
+  // Branch connectors Router -> 3 Tiers
+  svgEl("path", {d: "M514,120 H536 V48", fill: "none", stroke: "#3FB978", "stroke-width": 1.8}, svg);
+  arrow("M536,48 H554", "#3FB978", "ar-green");
+  arrow("M514,120 H554", "#6BA8E5", "ar-blue");
+  svgEl("path", {d: "M536,120 V192", fill: "none", stroke: "#E05A4F", "stroke-width": 1.8}, svg);
+  arrow("M536,192 H554", "#E05A4F", "ar-red");
+
+  // Tier 0/1 (w=274 for generous padding)
+  box(558, 16, 274, 64, "#3FB978", "#1B2922");
+  svgTxt(svg, 695, 39, "Tier 0/1 · Sửa bằng code (0 cr)", {"text-anchor": "middle", fill: "#3FB978", "font-size": 12, "font-weight": 700});
+  svgTxt(svg, 695, 58, `Pad logo · Dip-to-Cream · Loudnorm (${T.tier1_total})`, {"text-anchor": "middle", fill: "#FAF5EC", "font-size": 10.2});
+
+  // Tier 2
+  box(558, 88, 274, 64, "#6BA8E5", "#1A222B");
+  svgTxt(svg, 695, 111, "Tier 2 · Regen vật lý có mục tiêu", {"text-anchor": "middle", fill: "#6BA8E5", "font-size": 11.8, "font-weight": 700});
+  svgTxt(svg, 695, 130, t2Done ? `Decoupled B-roll · đã chạy ${T.tier2_completed}/${T.tier2_total} clip` : `Decoupled B-roll · ${T.tier2_total} prompt sẵn sàng`, {"text-anchor": "middle", fill: "#FAF5EC", "font-size": 10.2});
+
+  // Tier 3
+  box(558, 160, 274, 64, "#E05A4F", "#2B1918");
+  svgTxt(svg, 695, 183, "Tier 3 · Chốt chặn / Leo thang", {"text-anchor": "middle", fill: "#E05A4F", "font-size": 11.8, "font-weight": 700});
+  svgTxt(svg, 695, 202, `Monotonic Guard · No-WM-Hack (${T.guardrail_escalated})`, {"text-anchor": "middle", fill: "#FAF5EC", "font-size": 10.2});
+
+  // Converge Tiers -> Re-Verify
+  svgEl("path", {d: "M832,48 H854 V120", fill: "none", stroke: "#3FB978", "stroke-width": 1.8}, svg);
+  svgEl("path", {d: "M832,192 H854 V120", fill: "none", stroke: "#E05A4F", "stroke-width": 1.8}, svg);
+  arrow("M832,120 H872", "#D9822B", "ar-amber");
+
+  // Node 5: Independent Re-Verify (8 FPS)
+  box(876, 66, 184, 108, "#D9822B", "#211B17", "5 3");
+  svgTxt(svg, 968, 92, "Independent Re-Verify", {"text-anchor": "middle", fill: "#D9822B", "font-size": 12.2, "font-weight": 700});
+  svgTxt(svg, 968, 113, "8-FPS Subagent mù", {"text-anchor": "middle", fill: "#FAF5EC", "font-size": 11.2});
+  svgTxt(svg, 968, 131, "Frames + Audio · L0/L1/L2", {"text-anchor": "middle", fill: "#C8BCAE", "font-size": 10.1});
+  svgTxt(svg, 968, 152, ovCount === 0 ? "0/4 chồng hình end-card" : `${T.tier1_post_repair_fix} Fix trung thực`, {"text-anchor": "middle", fill: ovCount === 0 ? "#3FB978" : "#E5A93B", "font-size": 10.2, "font-weight": 700});
+
+  arrow("M1060,120 H1090", "#3FB978", "ar-green");
+
+  // Node 6: Ship / Escalate
+  box(1094, 66, 130, 108, "#3FB978", "#1B3B2B");
+  svgTxt(svg, 1159, 94, "Ship / Escalate", {"text-anchor": "middle", fill: "#FAF5EC", "font-size": 12, "font-weight": 700});
+  svgTxt(svg, 1159, 118, `Ship: ${T.tier1_post_repair_ship + T.tier2_post_repair_ship}`, {"text-anchor": "middle", fill: "#3FB978", "font-size": 11.2, "font-weight": 700});
+  svgTxt(svg, 1159, 137, `Fix: ${T.tier1_post_repair_fix + T.tier2_post_repair_fix}`, {"text-anchor": "middle", fill: "#E5A93B", "font-size": 11});
+  svgTxt(svg, 1159, 156, `Escalate: ${T.guardrail_escalated + T.tier2_post_repair_reject}`, {"text-anchor": "middle", fill: "#FAF5EC", "font-size": 10.6});
+
+  // Feedback loop arrow from Re-Verify back to Router
+  arrow("M968,174 V254 H458 V168", "#D9822B", "ar-amber", "6 4");
+  svgEl("rect", {x: 548, y: 238, width: 332, height: 32, rx: 16, fill: "#120F0D", stroke: "#D9822B", "stroke-width": 1.2}, svg);
+  svgTxt(svg, 714, 258, "Phản hồi lỗi tồn đọng → Router chọn lại Tier / dừng an toàn", {"text-anchor": "middle", fill: "#FAF5EC", "font-size": 10.4, "font-weight": 600});
+}
+
+/* ==================== SECTION 3: INTERACTIVE BEFORE / AFTER SHOWCASE ==================== */
+function renderMetricDelta(c) {
+  const m0 = c.iter0.metrics || {};
+  const m1 = c.final.metrics || {};
+  const pills = [];
+  if (m0.integrated_lufs != null || m1.integrated_lufs != null) {
+    const l0 = m0.has_audio_stream === false ? "Mất tiếng" : `${fmt(m0.integrated_lufs, 1)}`;
+    const l1 = m1.has_audio_stream === false ? "Mất tiếng" : `${fmt(m1.integrated_lufs, 1)} LUFS`;
+    const cls = m1.has_audio_stream && m1.integrated_lufs >= -20 && m1.integrated_lufs <= -11 ? "good" : "bad";
+    pills.push(`<span class="m-pill ${cls}">Âm: <b>${esc(l0)} → ${esc(l1)}</b></span>`);
+  }
+  if (m0.logo_ncc_max != null || m1.logo_ncc_max != null) {
+    const n1 = m1.logo_ncc_max;
+    const cls = n1 >= 0.72 ? "good" : n1 >= 0.55 ? "warn" : "bad";
+    pills.push(`<span class="m-pill ${cls}">NCC: <b>${fmt(m0.logo_ncc_max, 2)} → ${fmt(n1, 2)}</b></span>`);
+  }
+  if (m0.hud_overlay_px != null || m1.hud_overlay_px != null) {
+    const h1 = m1.hud_overlay_px;
+    pills.push(`<span class="m-pill ${h1 === 0 ? "good" : "bad"}">HUD px: <b>${esc(m0.hud_overlay_px ?? 0)} → ${esc(h1 ?? 0)}</b></span>`);
+  }
+  if (m1.logo_color_de2000 != null && m0.logo_color_de2000 != null && Math.abs(m0.logo_color_de2000 - m1.logo_color_de2000) >= 0.2) {
+    pills.push(`<span class="m-pill ${m1.logo_color_de2000 <= 5 ? "good" : "warn"}">ΔE logo: <b>${fmt(m0.logo_color_de2000, 1)} → ${fmt(m1.logo_color_de2000, 1)}</b></span>`);
+  }
+  return pills.join("");
+}
+
+function criticOneLiner(c) {
+  const pc = c.post_repair_critic;
+  if (pc) {
+    const cls = pc.verdict === "Ship" ? "ok" : pc.verdict === "Reject" ? "bad" : "";
+    const tag = badge(`Critic: ${pc.verdict}`, statusBadgeCls(pc.verdict));
+    return `<div class="critic-quote ${cls}">${tag} <span class="small">${esc(pc.summary_vi)}</span></div>`;
+  }
+  if (c.short_id === "CASE03") {
+    return `<div class="critic-quote bad">${badge("Monotonic Guard", "FAIL")} <span class="small">Đã pad logo <code>2,67:1 → 2,29:1</code> (Tier 0), nhưng bản sửa vẫn dính lỗi Safe-Zone nên Guard giữ chặn xuất &amp; leo thang.</span></div>`;
+  }
+  if (c.short_id === "CASE05") {
+    return `<div class="critic-quote bad">${badge("Từ chối gian lận", "FAIL")} <span class="small">Phát hiện <code>L1_CORNER_WATERMARK</code>. Hệ thống <b>từ chối crop/blur watermark</b> và leo thang người thật xử lý bản quyền.</span></div>`;
+  }
+  if (c.tier2_prompt && !c.media.after) {
+    return `<div class="critic-quote info">${badge("Chờ Tier 2", "INFO")} <span class="small">Chẩn đoán 8-FPS: ${esc(c.iter0.l2_summary_vi || "Lỗi vật lý nhân-quả cần regen Decoupled B-roll.")}</span></div>`;
+  }
+  return `<div class="critic-quote">${esc(c.iter0.l2_summary_vi || "Xem chi tiết trong hộp thoại truy vết.")}</div>`;
+}
+
+function cardTone(c) {
+  if (c.post_repair_critic?.verdict === "Ship") return "ok";
+  if (c.final_status === "ESCALATED_TO_HUMAN") return "fail";
+  if (c.final_status === "TIER2_PROMPT_READY_AWAITING_DREAM") return "info";
+  if (c.final.l0_status === "PASS" && c.final.l1_status === "PASS") return "ok";
+  return "warn";
+}
+
+function renderCaseCard(c, opts = {}) {
+  const isLazy = Boolean(opts.lazy);
+  const hasAfter = Boolean(c.media.after);
+  const isGuard = c.final_status === "ESCALATED_TO_HUMAN";
+  const rightLabel = isGuard ? "Bản thử bị chặn" : "Sau sửa";
+  const rightBadge = isGuard
+    ? badge("ESCALATE", "FAIL")
+    : c.post_repair_critic
+      ? badge(c.post_repair_critic.verdict, statusBadgeCls(c.post_repair_critic.verdict))
+      : badge(`${c.final.l0_status}/${c.final.l1_status}`, statusBadgeCls(c.final.l1_status));
+  const beforeBadge = c.iter0.machine_decision
+    ? badge(c.iter0.machine_decision, statusBadgeCls(c.iter0.machine_decision))
+    : badge(`${c.iter0.l0_status}/${c.iter0.l1_status}`, "FAIL");
+
+  let rightSlot = "";
+  if (hasAfter) {
+    rightSlot = `<div class="ba-slot">
+      <div class="ba-label"><span>${esc(rightLabel)}</span>${rightBadge}</div>
+      ${videoHtml(c.media.after, c.media.after_info, c.aspect_ratio, {slotCls: "vid-after", lazy: isLazy})}
+    </div>`;
+  } else if (c.short_id === "CASE05") {
+    rightSlot = `<div class="ba-slot">
+      <div class="ba-label"><span>Quyết định</span>${badge("ESCALATE", "FAIL")}</div>
+      <div class="placeholder-slot fail">
+        <div class="xs mono" style="color:var(--fail);font-weight:700">ESCALATE_WATERMARK_NO_HACK</div>
+        <div class="small">Không xuất bản sửa. Không crop hay làm mờ watermark bản quyền để lách cổng <code>L1</code>.</div>
+        <div class="xs muted">Chi phí: <b>${fmt(c.total_credits_cr, 1)} cr</b> · Thời gian: ${fmt(c.total_runtime_sec, 1)}s</div>
+      </div>
+    </div>`;
+  } else {
+    const p = c.tier2_prompt;
+    rightSlot = `<div class="ba-slot">
+      <div class="ba-label"><span>Tier 2 Prompt</span>${badge("CHỜ DREAM", "INFO")}</div>
+      <div class="placeholder-slot info">
+        <div class="xs mono" style="color:var(--info);font-weight:700">${esc(p?.recommended_model || "Seedance 2.5 Flash")} · ${esc(p?.recommended_resolution || "720p")}</div>
+        <div class="small">Decoupled B-roll (NO logo / NO text) + chuỗi Tier 1 hậu kỳ dip-to-cream.</div>
+        <div class="xs muted">Dự toán: <b>${fmt(p?.estimated_credits_cr, 0)} cr</b></div>
+        <button type="button" class="btn-sm btn-primary" data-inspect="${esc(c.short_id)}" style="align-self:flex-start">Xem prompt nhân-quả</button>
+      </div>
+    </div>`;
+  }
+
+  const syncBtns = hasAfter ? `
+    <button type="button" class="btn-sm btn-primary" data-sync="play">Phát cả 2</button>
+    <button type="button" class="btn-sm" data-sync="pause">Dừng</button>
+    <button type="button" class="btn-sm" data-sync="reset">Về 0s</button>` : "";
+  const rawBtn = c.media.regen_raw ? `<button type="button" class="btn-sm ghost" data-inspect="${esc(c.short_id)}">Raw regen</button>` : "";
+
+  return `<article class="case-card ${cardTone(c)}" data-case="${esc(c.short_id)}">
+    <div class="case-head">
+      <div style="min-width:0">
+        <h3 class="case-title">${esc(c.short_id)} · ${esc(c.title_vi)}</h3>
+        <div class="case-meta">
+          <span>${esc(c.tier_label)}</span> · <span>${esc(c.brief_id)}</span> · <span>${esc(c.aspect_ratio)} (${esc(c.platform)})</span> · <span><b>${fmt(c.total_credits_cr, 1)} cr</b></span>
+        </div>
+      </div>
+      ${badge(caseFinalStatusLabel(c.final_status), statusBadgeCls(c.final_status))}
+    </div>
+    <div class="ba-wrap">
+      <div class="ba-slot">
+        <div class="ba-label"><span>Trước (iter0)</span>${beforeBadge}</div>
+        ${videoHtml(c.media.before, c.media.before_info, c.aspect_ratio, {slotCls: "vid-before", lazy: isLazy})}
+      </div>
+      ${rightSlot}
+    </div>
+    <div class="sync-bar">
+      ${syncBtns}
+      ${rawBtn}
+      <button type="button" class="btn-sm" data-inspect="${esc(c.short_id)}" style="margin-left:auto">Xem chi tiết</button>
+    </div>
+    <div class="metric-strip">${renderMetricDelta(c)}</div>
+    ${criticOneLiner(c)}
+  </article>`;
+}
+
+{
+  const t2Done = T.tier2_completed > 0;
+  const tabDefs = [
+    {id: "tier2", label: "Tier 2 · Regen vật lý", count: 2},
+    {id: "tier1", label: "Tier 1 · Code 0 cr", count: 4},
+    {id: "guard", label: "Chốt chặn trung thực", count: 2},
+  ];
+  const defaultTab = t2Done ? "tier2" : "tier1";
+
+  $("#showcase-tabs").innerHTML = tabDefs.map(t => {
+    const sel = t.id === defaultTab;
+    return `<button type="button" role="tab" id="tab-${t.id}" aria-selected="${sel}"${sel ? " focusgroupstart" : ""} data-tab="${t.id}">${esc(t.label)}<span class="tab-count">${t.count}</span></button>`;
+  }).join("");
+
+  const tier1Primary = ["CASE01", "CASE04"].map(id => byShort[id]).filter(Boolean);
+  const tier1Extra = ["CASE02", "CASE03B"].map(id => byShort[id]).filter(Boolean);
+  const tier2Cases = ["CASE06", "CASE07"].map(id => byShort[id]).filter(Boolean);
+  const guardCases = ["CASE03", "CASE05"].map(id => byShort[id]).filter(Boolean);
+
+  const overlapNote = T.tier1_transition_overlap_count > 0
+    ? `Phát hiện <b>${T.tier1_transition_overlap_count}/${T.tier1_post_repair_checked}</b> clip Tier 1 cần kiểm tra lại đoạn chuyển cảnh; `
+    : `Chuyển cảnh dip-to-Oat-Cream đã loại bỏ hoàn toàn chồng hình end-card (<code>0/${T.tier1_post_repair_checked}</code> <code>L2_TRANSITION_OVERLAP</code>); `;
+
+  const panels = [
+    {
+      id: "tier2",
+      html: `<div class="pair-panel-inner">
+        <div class="pair-grid">${tier2Cases.map(c => renderCaseCard(c, {lazy: defaultTab !== "tier2"})).join("")}</div>
+        ${!t2Done ? `<div class="guard-banner"><b>Trạng thái hiện tại:</b> Cả 2 ca vật lý nhân-quả đã được Critic 8-FPS khoanh vùng đúng timestamp và sinh <b>targeted causal prompt</b> (Decoupled B-roll, <code>NO logo / NO text</code>). Khi <code>data.js</code> cập nhật kết quả Tier 2 mới, trình phát Before / After sẽ tự động hiển thị tại đây.</div>` : ""}
+      </div>`
+    },
+    {
+      id: "tier1",
+      html: `<div class="pair-panel-inner">
+        <div class="pair-grid">${tier1Primary.map(c => renderCaseCard(c, {lazy: defaultTab !== "tier1"})).join("")}</div>
+        <div class="more-row">
+          <span>2 ca Tier 1 khác (<code>0,0 cr</code>):</span>
+          ${tier1Extra.map(c => `<button type="button" class="btn-sm" data-inspect="${esc(c.short_id)}">${esc(c.short_id)} · ${esc(c.aspect_ratio)} (${esc(c.final.l0_status)}/${esc(c.final.l1_status)})</button>`).join("")}
+          <button type="button" class="btn-sm ghost" id="toggle-extra-t1" aria-expanded="false" style="margin-left:auto">Mở so sánh CASE02 &amp; CASE03B ▾</button>
+        </div>
+        <div class="pair-grid" id="extra-t1-grid" hidden>${tier1Extra.map(c => renderCaseCard(c, {lazy: true})).join("")}</div>
+      </div>`
+    },
+    {
+      id: "guard",
+      html: `<div class="pair-panel-inner">
+        <div class="pair-grid">${guardCases.map(c => renderCaseCard(c, {lazy: defaultTab !== "guard"})).join("")}</div>
+        <div class="guard-banner"><b>Trung thực sau hậu kiểm 8-FPS:</b> ${overlapNote}<b>${T.tier1_post_repair_fix}/${T.tier1_post_repair_checked}</b> clip Tier 1 vẫn bị Critic giữ nhãn <code>Fix</code> do các lỗi baked-in trong B-roll gốc (<code>0,0–3,4s</code>: logo AI giả, nhãn pseudo-text, banner xanh) — không bao giờ giả <code>Ship</code>.</div>
+      </div>`
+    }
+  ];
+
+  $("#showcase-panels").innerHTML = panels.map(p => {
+    const active = p.id === defaultTab;
+    return `<div role="tabpanel" id="panel-${p.id}" aria-labelledby="tab-${p.id}"${active ? ' tabindex="0"' : " hidden"}>${p.html}</div>`;
+  }).join("");
+
+  const tabs = $$('#showcase-tabs button[role="tab"]');
+  function selectTab(targetBtn, moveFocus = false) {
+    const targetId = targetBtn.dataset.tab;
+    // Pause any playing videos when switching tabs
+    $$("video").forEach(v => v.pause());
+    for (const btn of tabs) {
+      const isSel = btn === targetBtn;
+      btn.setAttribute("aria-selected", String(isSel));
+      btn.toggleAttribute("focusgroupstart", isSel);
+    }
+    for (const p of panels) {
+      const el = $(`#panel-${p.id}`);
+      const isSel = p.id === targetId;
+      el.hidden = !isSel;
+      if (isSel) el.setAttribute("tabindex", "0");
+      else el.removeAttribute("tabindex");
+    }
+    targetBtn.scrollIntoView({block: "nearest", inline: "nearest"});
+    if (moveFocus) targetBtn.focus();
+  }
+
+  tabs.forEach((btn, idx) => {
+    btn.addEventListener("click", () => selectTab(btn));
+    // Keyboard fallback when native focusgroup is unavailable
+    btn.addEventListener("keydown", e => {
+      if (Object.hasOwn(HTMLElement.prototype, "focusGroup")) return;
+      let next = null;
+      if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") next = tabs[0];
+      else if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); selectTab(next, true); }
+    });
+  });
+
+  $("#toggle-extra-t1").addEventListener("click", e => {
+    const grid = $("#extra-t1-grid");
+    const open = grid.hidden;
+    grid.hidden = !open;
+    e.target.setAttribute("aria-expanded", String(open));
+    e.target.textContent = open ? "Thu gọn CASE02 & CASE03B ▴" : "Mở so sánh CASE02 & CASE03B ▾";
+  });
+
+  $("#global-hud-btn").addEventListener("click", () => syncHudState(!globalHudOn));
+
+  // Synchronized Before / After controls (delegated)
+  document.addEventListener("click", e => {
+    const sb = e.target.closest("button[data-sync]");
+    if (!sb) return;
+    const scope = sb.closest("[data-case], .modal-ba-scope");
+    if (!scope) return;
+    const vids = $$("video", scope);
+    if (!vids.length) return;
+    const action = sb.dataset.sync;
+    if (action === "reset") {
+      vids.forEach(v => { v.pause(); v.currentTime = 0; });
+    } else if (action === "pause") {
+      vids.forEach(v => v.pause());
+    } else if (action === "play") {
+      // Align start times closely before starting playback
+      if (vids.length >= 2) {
+        const minT = Math.min(...vids.map(v => v.currentTime));
+        vids.forEach(v => { if (v.ended) v.currentTime = 0; else v.currentTime = minT; });
+      }
+      vids.forEach(v => {
+        v.play().catch(() => { /* User-agent autoplay/audio restriction fallback */ });
+      });
+    }
+  });
+}
+
+/* ==================== SECTION 4: COLLAPSIBLE TECHNICAL APPENDIX ==================== */
+{
+  const t2Done = T.tier2_completed > 0;
+  $("#appendix-summary").innerHTML =
+    `<span>Phụ lục kỹ thuật: Benchmark 3 chiều (<code>n = ${BM.n_real_clips}</code>) · Audit <code>${FP_AUD.caught_total}/${FP_AUD.of_total}</code> FP · Truy vết <code>${T.total_cases}</code> case · Tier 2 prompts · Giới hạn</span>`;
+
+  // A1: 3-Way Blind Critic Benchmark Table
+  $("#bm-n").textContent = BM.n_real_clips;
+  $("#bm-sep-note").innerHTML =
+    `Cấu hình <code>Day 4 8-FPS Raw VLM</code> giữ lại cờ trùng <code>L2_SAFEZONE_VISUAL_FAIL</code> do VLM tự ước lượng pixel. Cấu hình <code>Day 4 8-FPS Clean L1/L2</code> tách sạch vai trò: giao hình học vùng an toàn cho bộ lọc CV tất định <code>L1</code> (<code>L1_SAFEZONE_COLLISION</code>, <code>L1_LOGO_SAFEZONE_OR_MARGIN</code>), còn <code>L2</code> chuyên trách vật lý thời gian, nhất quán 3D, độ tự nhiên âm–hình và ngữ nghĩa logo/CTA (chỉ tách định tuyến, không chạy lại prompt).`;
+  const cols = [
+    ["Cấu hình Critic", m => m.label],
+    ["Cohen's κ (Ship)", m => `${sfmt(m.data.cohen_kappa_binary_ship.value, 2)} <span class="xs muted">[${sfmt(m.data.cohen_kappa_binary_ship.ci95_bootstrap[0], 2)}; ${sfmt(m.data.cohen_kappa_binary_ship.ci95_bootstrap[1], 2)}]</span>`],
+    ["FPR (duyệt nhầm)", m => `${pct(m.data.false_positive_rate.rate, 1)} (${m.data.false_positive_rate.k}/${m.data.false_positive_rate.n})`],
+    ["Precision", m => `${pct(m.data.ship_precision.rate, 1)} (${m.data.ship_precision.k}/${m.data.ship_precision.n})`],
+    ["Recall", m => `${pct(m.data.ship_recall.rate, 1)} (${m.data.ship_recall.k}/${m.data.ship_recall.n})`],
+    ["Specificity", m => `${pct(m.data.specificity.rate, 1)} (${m.data.specificity.k}/${m.data.specificity.n})`],
+    ["Accuracy", m => `${pct(m.data.binary_accuracy.rate, 1)} (${m.data.binary_accuracy.k}/${m.data.binary_accuracy.n})`],
+    ["F1 (Ship)", m => fmt(m.data.f1_ship, 2)],
+    ["Khớp 3 mức", m => `${pct(m.data.exact_3way_agreement.rate, 1)} (${m.data.exact_3way_agreement.k}/${m.data.exact_3way_agreement.n})`],
+  ];
+  const models3 = [
+    {label: "Day 3 Static (8 ảnh tĩnh)", data: D3},
+    {label: "Day 4 8-FPS Raw VLM", data: D4R},
+    {label: "Day 4 8-FPS Clean L1/L2", data: D4C},
+  ];
+  $("#bm-table").innerHTML =
+    `<thead><tr>${cols.map((c, i) => `<th scope="col"${i > 0 ? ' class="num"' : ""}>${esc(c[0])}</th>`).join("")}</tr></thead><tbody>` +
+    models3.map((m, rIdx) => `<tr><th scope="row">${esc(m.label)}</th>` +
+      cols.slice(1).map((c, cIdx) => {
+        const cls = rIdx === 2 && (cIdx === 0 || cIdx === 1 || cIdx === 4 || cIdx === 5 || cIdx === 6 || cIdx === 7) ? "num hi-ok" : "num";
+        return `<td class="${cls}" data-label="${esc(c[0])}">${c[1](m)}</td>`;
+      }).join("") + `</tr>`).join("") + `</tbody>`;
+
+  // 3 Confusion Matrices
+  $("#bm-matrices").innerHTML = models3.map(m => {
+    const cm = m.data.binary_confusion_matrix;
+    return `<div class="card">
+      <h4>${esc(m.label)}</h4>
+      <table class="cm keep-grid">
+        <thead><tr><th>Người \\ Máy</th><th>Ship</th><th>Không Ship</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ship</th><td class="hi-tp">TP = ${cm.tp}</td><td class="hi-fn">FN = ${cm.fn}</td></tr>
+          <tr><th scope="row">Không Ship</th><td class="hi-fp">FP = ${cm.fp}</td><td class="hi-tn">TN = ${cm.tn}</td></tr>
+        </tbody>
+      </table>
+    </div>`;
+  }).join("");
+
+  // 6/8 FP Audit
+  $("#fp-ratio").textContent = `${FP_AUD.caught_total}/${FP_AUD.of_total}`;
+  const fpHeaders = ["Clip ID", "Người", "Day 3", "Day 4 Clean", "Bắt được?", "Ghi chú người / Tóm tắt Critic"];
+  $("#fp-table").innerHTML =
+    `<thead><tr>${fpHeaders.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
+    FP_AUD.details.map(d => `<tr>
+      <th scope="row"><code>${esc(d.clip_id)}</code></th>
+      <td data-label="Người">${badge(d.human_verdict, statusBadgeCls(d.human_verdict))}</td>
+      <td data-label="Day 3">${badge(d.day3_verdict, statusBadgeCls(d.day3_verdict))}</td>
+      <td data-label="Day 4 Clean">${badge(d.day4_clean_verdict, statusBadgeCls(d.day4_clean_verdict))}</td>
+      <td data-label="Bắt được?">${d.caught_by_day4 ? badge("ĐÃ BẮT", "PASS") : badge("LỌT", "FAIL")}</td>
+      <td data-label="Bằng chứng"><div><b>Người:</b> ${esc(d.human_note)}</div><div class="muted small"><b>Critic:</b> ${esc(d.day4_summary_vi)}</div></td>
+    </tr>`).join("") + `</tbody>`;
+
+  // CPPRV Table by version
+  const verOrder = ["v2", "v1", "model_bench", "raw_nosandbox", "legacy"];
+  const verName = {v2: "v2 Sandbox", v1: "v1 Auto", model_bench: "model_bench", raw_nosandbox: "raw_nosandbox", legacy: "legacy (C01)"};
+  const cpFmt = v => v == null ? "∞" : `${fmt(v, 1)} cr`;
+  $("#cpprv-table").innerHTML =
+    `<thead><tr><th>Phiên bản</th><th class="num">Clip</th><th class="num">Tổng credits</th><th class="num">Day 3 CPPRV</th><th class="num">Day 4 Raw</th><th class="num">Day 4 Clean L1/L2</th><th class="num">Human CPPRV</th></tr></thead><tbody>` +
+    verOrder.filter(k => BM.cpprv_by_version[k]).map(k => {
+      const r = BM.cpprv_by_version[k];
+      const match = r.day4_clean_cpprv_cr === r.human_cpprv_cr;
+      return `<tr>
+        <th scope="row">${esc(verName[k] || k)}</th>
+        <td class="num" data-label="Clip">${r.clips}</td>
+        <td class="num" data-label="Tổng credits">${fmt(r.total_credits_cr, 1)} cr</td>
+        <td class="num" data-label="Day 3 CPPRV">${cpFmt(r.day3_cpprv_cr)} (${r.day3_ship})</td>
+        <td class="num" data-label="Day 4 Raw">${cpFmt(r.day4_raw_cpprv_cr)} (${r.day4_raw_ship})</td>
+        <td class="num${match ? " hi-ok" : ""}" data-label="Day 4 Clean">${cpFmt(r.day4_clean_cpprv_cr)} (${r.day4_clean_ship})</td>
+        <td class="num${match ? " hi-ok" : ""}" data-label="Human CPPRV">${cpFmt(r.human_cpprv_cr)} (${r.human_ship})</td>
+      </tr>`;
+    }).join("") + `</tbody>`;
+
+  // A2: Full 8-case Trace Table
+  $("#cases-table").innerHTML =
+    `<thead><tr><th>Case</th><th>Tier / Brief</th><th>Trạng thái</th><th>L0 / L1 (trước → sau)</th><th>Critic 8-FPS</th><th class="num">Credits / Time</th><th></th></tr></thead><tbody>` +
+    D.cases.map(c => {
+      const cr = c.post_repair_critic ? badge(c.post_repair_critic.verdict, statusBadgeCls(c.post_repair_critic.verdict)) : badge("—", "NA");
+      return `<tr>
+        <th scope="row"><code>${esc(c.short_id)}</code><div class="xs muted" style="font-weight:400">${esc(c.aspect_ratio)} · ${esc(c.platform)}</div></th>
+        <td data-label="Tier / Brief">${esc(c.tier_label)}<div class="xs muted">${esc(c.brief_id)} · ${esc(c.cta_text)}</div></td>
+        <td data-label="Trạng thái">${badge(caseFinalStatusLabel(c.final_status), statusBadgeCls(c.final_status))}</td>
+        <td data-label="L0 / L1">${esc(c.iter0.l0_status)}/${esc(c.iter0.l1_status)} → <b>${esc(c.final.l0_status)}/${esc(c.final.l1_status)}</b></td>
+        <td data-label="Critic 8-FPS">${cr}</td>
+        <td class="num" data-label="Credits / Time">${fmt(c.total_credits_cr, 1)} cr<div class="xs muted">${fmt(c.total_runtime_sec, 1)}s</div></td>
+        <td data-label="Chi tiết"><button type="button" class="btn-sm" data-inspect="${esc(c.short_id)}">Xem chi tiết</button></td>
+      </tr>`;
+    }).join("") + `</tbody>`;
+
+  // A3: Tier 2 Targeted Causal Prompts
+  const pCases = D.cases.filter(c => c.tier2_prompt);
+  $("#prompts-grid").innerHTML = pCases.map(c => {
+    const p = c.tier2_prompt;
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h4 style="margin:0">${esc(c.short_id)} · ${esc(p.brief_id)} (${esc(p.aspect_ratio)})</h4>
+        ${badge(t2Done && c.media.after ? "ĐÃ CHẠY" : "SẴN SÀNG", t2Done && c.media.after ? "PASS" : "INFO")}
+      </div>
+      <div class="xs muted" style="margin-top:4px">${esc(p.recommended_model)} · ${esc(p.recommended_resolution)} · ${esc(p.recommended_duration_sec)}s · ${esc(p.mode)} · Dự toán <b>${fmt(p.estimated_credits_cr, 0)} cr</b>${t2Done && c.media.after ? ` · Thực chi <b>${fmt(c.total_credits_cr, 1)} cr</b>` : ""}</div>
+      <div class="xs" style="margin-top:6px">Lỗi kích hoạt: ${(p.trigger_defect_codes || []).map(x => `<code>${esc(x)}</code>`).join(" ")}</div>
+      <pre class="prompt-box">${esc(p.targeted_prompt)}</pre>
+    </div>`;
+  }).join("");
+
+  // A4: Honest Limitations
+  const uncaughtFps = FP_AUD.details.filter(d => !d.caught_by_day4).map(d => `<code>${esc(d.clip_id)}</code>`).join(", ");
+  $("#limits-list").innerHTML = [
+    `<b>Cỡ mẫu nhỏ &amp; 1 người chấm:</b> Benchmark mù dựa trên <code>n = ${BM.n_real_clips}</code> clip thật với 1 rater (<code>${esc(BM.human_rater_id)}</code>), nên khoảng tin cậy bootstrap 95% của Cohen's κ còn rộng (<code>[${sfmt(D4C.cohen_kappa_binary_ship.ci95_bootstrap[0], 2)}; ${sfmt(D4C.cohen_kappa_binary_ship.ci95_bootstrap[1], 2)}]</code>).`,
+    `<b>Còn lọt ${FP_AUD.of_total - FP_AUD.caught_total}/${FP_AUD.of_total} FP của Day 3:</b> Critic 8-FPS vẫn duyệt nhầm ${uncaughtFps || "một số clip biên"} — cần bổ sung bộ chấm chuyển động vật lý vi mô hoặc nhiều vòng đồng thuận.`,
+    `<b>B-roll gốc Tier 1 còn lỗi baked-in:</b> Dù end-card Oat Cream (<code>#FAF5EC</code>) và âm thanh đã được sửa sạch ở <code>0,0 cr</code>, đoạn <code>0,0–3,4s</code> của video thô vẫn chứa logo AI vẽ sai hoặc banner xanh đóng cứng, nên Critic giữ đánh giá <code>Fix</code> trung thực (${T.tier1_post_repair_fix}/${T.tier1_post_repair_checked} clip).`,
+    `<b>Đánh giá mù A/B người dùng đang chờ chấm:</b> ${esc(D.local_blind_ab_note)}`,
+  ].map(x => `<li>${x}</li>`).join("");
+
+  $("#footer-text").innerHTML =
+    `Vita Roast · Day 4 Option A · Cập nhật <code>${esc(D.generated_at)}</code> · Dữ liệu đọc trực tiếp từ <code>site/data.js</code> (schema <code>${esc(D.schema_version)}</code>) · Chi phí Day 4: <b>${fmt(T.total_credits_spent_cr, 1)} cr</b> · Drift <code>${T.zero_drift_verified ? "0,0 cr" : "CHECK"}</code>.`;
+}
+
+/* ==================== MODAL DIALOG INSPECTOR (LIGHT-DISMISS + FALLBACK) ==================== */
+const dlg = $("#case-modal");
+function metricRow(label, v0, v1) {
+  return `<tr><th scope="row">${esc(label)}</th><td class="num" data-label="Trước (iter0)">${esc(v0 ?? "—")}</td><td class="num" data-label="Sau (final)"><b>${esc(v1 ?? "—")}</b></td></tr>`;
+}
+function openCaseModal(shortId) {
+  const c = byShort[shortId];
+  if (!c) return;
+  $("#modal-title").textContent = `${c.short_id} · ${c.title_vi}`;
+  const m0 = c.iter0.metrics || {};
+  const m1 = c.final.metrics || {};
+  const pc = c.post_repair_critic;
+
+  const modalVideos = `
+    <div class="modal-ba-scope">
+      <div class="sync-bar" style="margin-bottom:8px">
+        <button type="button" class="btn-sm" id="modal-hud-btn" aria-pressed="${globalHudOn}">Safe-Zone HUD: ${globalHudOn ? "Bật" : "Tắt"}</button>
+        ${c.media.after ? `<button type="button" class="btn-sm btn-primary" data-sync="play">Phát cả 2</button><button type="button" class="btn-sm" data-sync="pause">Dừng</button><button type="button" class="btn-sm" data-sync="reset">Về 0s</button>` : ""}
+        <span class="xs muted" style="margin-left:auto">${esc(c.brief_id)} · ${esc(c.aspect_ratio)} · ${fmt(c.total_credits_cr, 1)} cr · ${fmt(c.total_runtime_sec, 1)}s</span>
+      </div>
+      <div class="ba-wrap">
+        <div class="ba-slot">
+          <div class="ba-label"><span>Trước (iter0)</span>${badge(`${c.iter0.l0_status}/${c.iter0.l1_status}`, statusBadgeCls(c.iter0.l1_status))}</div>
+          ${videoHtml(c.media.before, c.media.before_info, c.aspect_ratio, {lazy: false})}
+        </div>
+        ${c.media.after ? `<div class="ba-slot">
+          <div class="ba-label"><span>Sau (final)</span>${badge(`${c.final.l0_status}/${c.final.l1_status}`, statusBadgeCls(c.final.l1_status))}</div>
+          ${videoHtml(c.media.after, c.media.after_info, c.aspect_ratio, {lazy: false})}
+        </div>` : `<div class="ba-slot">
+          <div class="ba-label"><span>Trạng thái</span>${badge(caseFinalStatusLabel(c.final_status), statusBadgeCls(c.final_status))}</div>
+          <div class="placeholder-slot ${c.final_status === "ESCALATED_TO_HUMAN" ? "fail" : "info"}">
+            <div class="small">Chưa có video hậu kỳ được xuất (<code>after = null</code>).</div>
+          </div>
+        </div>`}
+      </div>
+      ${c.media.regen_raw ? `<div style="margin-top:10px">
+        <div class="ba-label" style="margin-bottom:4px"><span>Bản thô Tier 2 (regen_raw.mp4 · trước ghép End-Card)</span>${badge("RAW B-ROLL", "INFO")}</div>
+        ${videoHtml(c.media.regen_raw, c.media.regen_raw_info, c.aspect_ratio, {lazy: false})}
+      </div>` : ""}
+    </div>`;
+
+  const metricsTbl = `
+    <div>
+      <h4>Thông số kỹ thuật Trước → Sau</h4>
+      <div class="table-wrap tall" tabindex="0" role="region" aria-label="Bảng thông số trước sau">
+        <table>
+          <thead><tr><th>Chỉ số</th><th class="num">Trước (iter0)</th><th class="num">Sau (final)</th></tr></thead>
+          <tbody>
+            ${metricRow("L0 / L1 / L2", `${c.iter0.l0_status} / ${c.iter0.l1_status} / ${c.iter0.l2_status}`, `${c.final.l0_status} / ${c.final.l1_status} / ${c.final.l2_status}`)}
+            ${metricRow("Blocking codes", (c.iter0.blocking_codes || []).join(", ") || "—", (c.final.blocking_codes || []).join(", ") || "—")}
+            ${metricRow("Warn codes", (c.iter0.warn_codes || []).join(", ") || "—", (c.final.warn_codes || []).join(", ") || "—")}
+            ${metricRow("Audio stream", m0.has_audio_stream ? "Có" : "Không (mute)", m1.has_audio_stream ? "Có" : "Không")}
+            ${metricRow("Integrated LUFS", m0.integrated_lufs != null ? fmt(m0.integrated_lufs, 2) + " LUFS" : "—", m1.integrated_lufs != null ? fmt(m1.integrated_lufs, 2) + " LUFS" : "—")}
+            ${metricRow("True Peak (dBTP)", m0.true_peak_dbtp != null ? fmt(m0.true_peak_dbtp, 2) + " dBTP" : "—", m1.true_peak_dbtp != null ? fmt(m1.true_peak_dbtp, 2) + " dBTP" : "—")}
+            ${metricRow("Logo NCC max", fmt(m0.logo_ncc_max, 4), fmt(m1.logo_ncc_max, 4))}
+            ${metricRow("Logo ΔE2000", fmt(m0.logo_color_de2000, 2), fmt(m1.logo_color_de2000, 2))}
+            ${metricRow("Material ΔE2000", fmt(m0.material_aware_de2000, 2), fmt(m1.material_aware_de2000, 2))}
+            ${metricRow("HUD overlay (px)", m0.hud_overlay_px ?? "—", m1.hud_overlay_px ?? "—")}
+            ${metricRow("Độ phân giải / Thời lượng", `${m0.width || "—"}×${m0.height || "—"} · ${fmt(m0.duration_sec, 2)}s`, `${m1.width || "—"}×${m1.height || "—"} · ${fmt(m1.duration_sec, 2)}s`)}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+
+  const criticBlock = pc ? `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h4 style="margin:0">Independent 8-FPS Critic sau sửa</h4>
+        ${badge(pc.verdict, statusBadgeCls(pc.verdict))}
+      </div>
+      <div class="flag-row">
+        <span class="flag-pill ${pc.transition_smooth_ok ? "ok" : "bad"}">Chuyển cảnh mượt: ${pc.transition_smooth_ok ? "ĐẠT" : "LỖI"}</span>
+        <span class="flag-pill ${pc.audio_pleasant_ok ? "ok" : "bad"}">Âm thanh êm: ${pc.audio_pleasant_ok ? "ĐẠT" : "LỖI"}</span>
+        <span class="flag-pill ${pc.endcard_exact_ok ? "ok" : "bad"}">End-card chuẩn: ${pc.endcard_exact_ok ? "ĐẠT" : "LỖI"}</span>
+        ${typeof pc.physics_fixed_ok === "boolean" ? `<span class="flag-pill ${pc.physics_fixed_ok ? "ok" : "bad"}">Vật lý đã sửa: ${pc.physics_fixed_ok ? "ĐẠT" : "LỖI"}</span>` : ""}
+      </div>
+      <p class="small" style="margin-top:8px">${esc(pc.summary_vi)}</p>
+      ${pc.residual_broll_defects_vi ? `<div class="small muted"><b>Lỗi tồn đọng B-roll:</b> ${esc(pc.residual_broll_defects_vi)}</div>` : ""}
+      ${(pc.defect_codes || []).length ? `<div class="xs" style="margin-top:6px">Mã lỗi: ${pc.defect_codes.map(x => `<code>${esc(x)}</code>`).join(" ")}</div>` : ""}
+      ${(pc.timestamped_evidence || []).map(ev => `<div class="ev-item"><span class="mono xs" style="color:var(--amber)">[${fmt(ev.t_start, 2)}s–${fmt(ev.t_end, 2)}s]</span> <code>${esc(ev.defect_code || "")}</code> — ${esc(ev.observation_vi || ev.note_vi || "")}</div>`).join("")}
+    </div>` : "";
+
+  const opsBlock = `
+    <div class="card">
+      <h4>Thao tác đã thực thi (Actions &amp; Executed Ops)</h4>
+      <div class="small">Actions: ${(c.actions_taken || []).map(a => `<code>${esc(a)}</code>`).join(" → ") || "—"}</div>
+      ${(c.final.executed_ops || []).map(op => `<div class="ev-item"><b class="mono">${esc(op.action_id)}</b> <span class="xs muted">(Tier ${esc(op.tier)})</span><pre class="prompt-box" style="margin-top:4px;font-size:11px">${esc(JSON.stringify(op.result, null, 2))}</pre></div>`).join("")}
+    </div>`;
+
+  const promptBlock = c.tier2_prompt ? `
+    <div class="card">
+      <h4>Tier 2 Targeted Causal Prompt</h4>
+      <div class="xs muted">${esc(c.tier2_prompt.recommended_model)} · ${esc(c.tier2_prompt.recommended_resolution)} · ${esc(c.tier2_prompt.recommended_duration_sec)}s · Dự toán ${fmt(c.tier2_prompt.estimated_credits_cr, 0)} cr</div>
+      <pre class="prompt-box">${esc(c.tier2_prompt.targeted_prompt)}</pre>
+    </div>` : "";
+
+  $("#modal-body").innerHTML = modalVideos + metricsTbl + criticBlock + opsBlock + promptBlock;
+  $("#modal-hud-btn").addEventListener("click", () => syncHudState(!globalHudOn));
+  dlg.showModal();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-inspect]");
+  if (b) openCaseModal(b.dataset.inspect);
+});
+dlg.addEventListener("close", () => {
+  $$("video", dlg).forEach(v => v.pause());
+  $("#modal-body").innerHTML = "";
+});
+
+// Fallback for browsers without native <dialog closedby="any">
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+  dlg.addEventListener("click", event => {
+    if (event.target !== dlg) return;
+    const rect = dlg.getBoundingClientRect();
+    const isDialogContent = (
+      rect.top <= event.clientY &&
+      event.clientY <= rect.top + rect.height &&
+      rect.left <= event.clientX &&
+      event.clientX <= rect.left + rect.width
+    );
+    if (isDialogContent) return;
+    dlg.close();
+  });
+}
+</script>
+</body>
+</html>

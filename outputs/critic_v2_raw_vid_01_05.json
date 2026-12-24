@@ -1,0 +1,277 @@
+{
+  "batch": "VID-01..05",
+  "fps": 8,
+  "media_resolution": "medium",
+  "results": [
+    {
+      "vid_id": "VID-01",
+      "verdict": "Fix",
+      "defect_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "checks": {
+        "causal_fluid_physics": {
+          "status": "PASS",
+          "note_vi": "Làn khói từ cốc gốm bên phải bốc lên mềm mại, tự nhiên theo chuyển động zoom-in chậm; không có hiện tượng đảo ngược hay lỗi vật lý chất lỏng."
+        },
+        "object_3d_coherence": {
+          "status": "PASS",
+          "note_vi": "Hộp quà, nắp hộp đặt chéo, dây buộc, hai túi cà phê, phễu lọc V60 xếp chồng trên cốc, cành thông và quả thông đều ổn định 3D, đổ bóng hợp lý, không xuyên vật thể hay biến dạng."
+        },
+        "audio_visual_naturalness": {
+          "status": "PASS",
+          "note_vi": "Nhạc guitar acoustic ấm áp, rõ nét, hợp không khí lễ hội; chuyển động camera mượt mà, không bị giật hay mang cảm giác AI slop."
+        },
+        "logo_integrity": {
+          "status": "FAIL",
+          "note_vi": "Logo overlay chính thức ở góc dưới trái khớp chuẩn với ref_vita_roast_logo.png, nhưng logo in trên hai túi cà phê trong hộp là huy hiệu chữ viết tay khác biệt kèm dải ruy-băng cam, không khớp mark hạt cà phê chuẩn của Vita Roast."
+        },
+        "copy_cta_legibility": {
+          "status": "FAIL",
+          "note_vi": "Thẻ CTA 'GIFT BOX 20% OFF' góc dưới phải sắc nét và đúng chính tả, tuy nhiên nhãn trắng trên hai túi cà phê và chữ nhỏ trên nắp hộp xanh đều là chữ giả AI méo mó, không đọc được."
+        },
+        "safezone_visual_fit": {
+          "status": "FAIL",
+          "note_vi": "Cả pill logo Vita Roast (góc dưới trái) và pill CTA 'GIFT BOX 20% OFF' (góc dưới phải) chỉ cách mép trái/phải khoảng 2.5–3% và cách mép dưới khoảng 3.5–4%, xâm phạm vùng an toàn 6% của định dạng 1:1 Meta Feed."
+        },
+        "brand_tone_brief_fit": {
+          "status": "PASS",
+          "note_vi": "Tông màu xanh rừng, cam hổ phách và kem yến mạch khớp bộ nhận diện; bối cảnh hộp quà lễ hội đúng brief B3."
+        }
+      },
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_LOGO_INTEGRITY",
+          "observation_vi": "Hai túi cà phê xanh đặt chính diện trong hộp mang logo huy hiệu tròn chữ script khác biệt cùng ruy-băng cam thay vì mark hạt cà phê chuẩn trong ref_vita_roast_mark.png (trong khi logo overlay góc dưới trái từ 0.625s là bản chuẩn)."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Nhãn trắng trên hai túi cà phê và chữ in nhỏ trên nắp hộp xanh hiển thị ký tự giả AI loằng ngoằng, không thể đọc rõ dù CTA 'GIFT BOX 20% OFF' hiển thị sắc nét từ 1.250s."
+        },
+        {
+          "t_start": 0.625,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Logo Vita Roast góc dưới trái và pill 'GIFT BOX 20% OFF' góc dưới phải nằm quá sát mép trái/phải (~2.5–3%) và mép dưới (~3.5–4%), vi phạm biên an toàn 6% của khung 1:1."
+        }
+      ],
+      "summary_vi": "Cảnh hộp quà lễ hội đẹp, chuyển động và nhạc guitar rất tự nhiên, CTA đúng và logo overlay chuẩn. Tuy nhiên cần sửa khoảng cách vùng an toàn cho hai thẻ dưới cùng và xử lý nhãn/logo giả AI trên bao bì hai túi cà phê cùng nắp hộp."
+    },
+    {
+      "vid_id": "VID-02",
+      "verdict": "Fix",
+      "defect_codes": [
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "checks": {
+        "causal_fluid_physics": {
+          "status": "PASS",
+          "note_vi": "Dòng nước nóng rót từ ấm cổ ngỗng liền mạch, tạo gợn sóng và bọt nở (bloom) cà phê tự nhiên; khi dừng rót (2.750–3.000s) tia nước mảnh dần rồi ngắt dứt khoát, không có hiện tượng chảy trước khi rót."
+        },
+        "object_3d_coherence": {
+          "status": "PASS",
+          "note_vi": "Ấm thép, phễu lọc gốm V60, giấy lọc, bình thủy tinh và mặt bàn gỗ nhất quán 3D; động tác nhấc và đặt ấm xuống bàn phía sau (3.000–4.875s) mượt, phản xạ ánh sáng và bokeh hợp lý."
+        },
+        "audio_visual_naturalness": {
+          "status": "PASS",
+          "note_vi": "Âm thanh foley rót nước, tiếng cà phê sủi bọt nhẹ và tiếng đặt ấm lên bàn gỗ quanh mốc ~3.9–4.0s rất chân thực, đồng bộ hình ảnh."
+        },
+        "logo_integrity": {
+          "status": "PASS",
+          "note_vi": "Logo Vita Roast ở góc trên trái khớp chính xác với ref_vita_roast_logo.png về màu sắc, viền cam, biểu tượng hạt cà phê và chữ."
+        },
+        "copy_cta_legibility": {
+          "status": "FAIL",
+          "note_vi": "Dòng chữ 'ROASTED DAILY' đúng chính tả yêu cầu, nhưng đặt màu trắng trực tiếp lên phần vành gốm V60 sáng màu (3.750–4.875s) không có nền pill/scrim hay bóng đổ đậm, làm các chữ giữa ('STED DA') giảm độ tương phản."
+        },
+        "safezone_visual_fit": {
+          "status": "FAIL",
+          "note_vi": "Pill logo Vita Roast góc trên trái chỉ cách mép trái khung 16:9 khoảng 2.8–3.2% chiều rộng, lọt vào trong biên an toàn 5% của YouTube."
+        },
+        "brand_tone_brief_fit": {
+          "status": "PASS",
+          "note_vi": "Ánh sáng sớm ấm áp, cảnh pha V60 thủ công sang trọng và đúng brief B2."
+        }
+      },
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Mép trái của logo Vita Roast nằm cách biên trái khoảng 2.8–3.2% chiều rộng khung hình 16:9, vi phạm ngưỡng safe zone 5% mỗi cạnh."
+        },
+        {
+          "t_start": 3.75,
+          "t_end": 4.875,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Chữ trắng 'ROASTED DAILY' ở phía dưới chồng trực tiếp lên viền gốm V60 màu trắng xám mà không có lớp nền hoặc viền bóng rõ, khiến đoạn giữa ('STED DA') bị chìm và tương phản yếu."
+        }
+      ],
+      "summary_vi": "Cảnh quay pha V60 xuất sắc với vật lý rót nước và âm thanh foley đồng bộ chân thực, logo chính xác. Chỉ cần dịch logo góc trên trái vào trong safe zone 5% và thêm nền/bóng đổ cho dòng 'ROASTED DAILY' để tăng độ tương phản trước khi xuất bản."
+    },
+    {
+      "vid_id": "VID-03",
+      "verdict": "Reject",
+      "defect_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "checks": {
+        "causal_fluid_physics": {
+          "status": "FAIL",
+          "note_vi": "Lỗi nhân quả chất lỏng nghiêm trọng: tại 0.000s nước chưa hề chảy ra khỏi vòi ấm và bột cà phê còn khô, nhưng dưới đáy phễu V60 đã có dòng cà phê chảy mạnh xuống bình; trong khi rót tiếp (0.000–3.625s) tia chảy dưới đáy trông tĩnh và mực nước trong bình hầu như không dâng tương ứng."
+        },
+        "object_3d_coherence": {
+          "status": "PASS",
+          "note_vi": "Ấm đen cổ ngỗng, bàn tay cầm ấm, phễu V60 và bình thủy tinh giữ nguyên kết cấu 3D ổn định, không xuyên hay biến dạng hình khối."
+        },
+        "audio_visual_naturalness": {
+          "status": "PASS",
+          "note_vi": "Nhạc piano nhẹ nhàng, sạch sẽ, không méo tiếng; chuyển động khói và camera mượt mà (trừ lỗi nhân quả chất lỏng đã ghi nhận)."
+        },
+        "logo_integrity": {
+          "status": "PASS",
+          "note_vi": "End card (4.000–4.875s) hiển thị logo chính thức Vita Roast khớp hoàn toàn ref_vita_roast_logo.png."
+        },
+        "copy_cta_legibility": {
+          "status": "PASS",
+          "note_vi": "Tagline 'ROASTED DAILY' nằm trong logo trên end card sắc nét và dễ đọc (không có lớp caption riêng nhưng vẫn hiển thị đúng cụm từ bắt buộc)."
+        },
+        "safezone_visual_fit": {
+          "status": "PASS",
+          "note_vi": "Logo đặt chính giữa end card, cách rất xa biên an toàn 5% của khung 16:9."
+        },
+        "brand_tone_brief_fit": {
+          "status": "PASS",
+          "note_vi": "Ánh nắng sớm ấm áp, end card màu kem #FAF5EC đúng bảng màu thương hiệu và chủ đề pha Pour-Over B2."
+        }
+      },
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 0.25,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Ở 0.000s vòi ấm khô hoàn toàn chưa rót nước và mặt bột cà phê còn khô, nhưng một dòng cà phê dày đã chảy xuống bình phía dưới; đến 0.125s nước mới rời vòi giữa không trung và 0.250s mới chạm mặt bột trong khi dòng dưới đã chảy liên tục từ trước."
+        },
+        {
+          "t_start": 0.5,
+          "t_end": 3.625,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Dòng cà phê chảy từ đáy V60 xuống bình gần như giữ nguyên hình dáng cố định và mực cà phê trong bình thủy tinh hầu như không tăng lên tương xứng suốt hơn 3 giây rót liên tục."
+        }
+      ],
+      "summary_vi": "Loại do lỗi vật lý nhân quả rõ ràng: cà phê đã chảy mạnh từ dưới phễu V60 trước khi nước nóng được rót ra từ vòi ấm và chạm tới bột cà phê. Dù hình ảnh end card, logo và nhạc piano ổn nhưng phải tạo lại cảnh quay."
+    },
+    {
+      "vid_id": "VID-04",
+      "verdict": "Reject",
+      "defect_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "checks": {
+        "causal_fluid_physics": {
+          "status": "PASS",
+          "note_vi": "Khói nóng từ cốc cà phê bên phải bốc lên nhẹ nhàng và tự nhiên xuyên suốt clip."
+        },
+        "object_3d_coherence": {
+          "status": "PASS",
+          "note_vi": "Hộp carton, cành thông, túi giấy kraft, túi vải bố buộc dây, thanh quế, hạt cà phê và cốc gốm ổn định khi zoom chậm, không xuyên cắt hay biến dạng."
+        },
+        "audio_visual_naturalness": {
+          "status": "PASS",
+          "note_vi": "Nhạc nền lễ hội guitar kết hợp chuông nhẹ trong trẻo, tự nhiên, không rè hay lỗi âm thanh."
+        },
+        "logo_integrity": {
+          "status": "FAIL",
+          "note_vi": "Pill xanh phía trên dùng logo sai chuẩn (thiếu viền cam, thiếu vòng tròn bao hạt cà phê, hạt bị nghiêng ngược chiều và thiếu điểm sáng trắng, thiếu vạch phân cách và dòng 'ROASTED DAILY'); nhãn túi cà phê bên trong dùng biểu tượng lạ và tên thương hiệu biến dạng ('VITARAST'/'VITARMET')."
+        },
+        "copy_cta_legibility": {
+          "status": "FAIL",
+          "note_vi": "Hoàn toàn thiếu dòng chữ bắt buộc 'GIFT BOX 20% OFF'; thay vào đó lại hiện lặp dòng chữ trắng 'VITA ROAST' ở phía dưới (0.750–4.875s). Nhãn túi cà phê còn bị chữ giả AI méo chữ qua các khung hình."
+        },
+        "safezone_visual_fit": {
+          "status": "PASS",
+          "note_vi": "Pill logo phía trên cách mép trên ~8–10% và chữ 'VITA ROAST' phía dưới cách mép dưới ~6–7%, nằm sát nhưng vẫn trong ngưỡng an toàn 6% của 1:1."
+        },
+        "brand_tone_brief_fit": {
+          "status": "PASS",
+          "note_vi": "Không khí Giáng sinh ấm cúng với bokeh đèn cây thông, quế và hộp quà cà phê phù hợp chủ đề lễ hội B3."
+        }
+      },
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_LOGO_INTEGRITY",
+          "observation_vi": "Overlay phía trên là logo tự vẽ lại không khớp ref_vita_roast_logo.png (không viền cam, không vòng tròn, hạt cà phê nghiêng ngược từ dưới-trái lên trên-phải, mất tagline). Túi cà phê trong hộp in sai emblem và biến dạng chữ thành 'VITARAST'/'VITARAET'/'VITARMET'."
+        },
+        {
+          "t_start": 0.75,
+          "t_end": 4.875,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Thiếu hoàn toàn text khuyến mãi bắt buộc 'GIFT BOX 20% OFF' theo brief B3, thay bằng chữ 'VITA ROAST' bị lặp lại ở cạnh dưới khung hình."
+        }
+      ],
+      "summary_vi": "Loại vì thiếu hoàn toàn thông điệp bắt buộc 'GIFT BOX 20% OFF' (thay bằng lặp tên thương hiệu 'VITA ROAST'), dùng logo sai nhận diện nghiêm trọng và bao bì trong hộp biến dạng tên thành 'VITARAST/VITARMET'. Cần dựng lại toàn bộ bộ nhận diện và copy."
+    },
+    {
+      "vid_id": "VID-05",
+      "verdict": "Reject",
+      "defect_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "checks": {
+        "causal_fluid_physics": {
+          "status": "FAIL",
+          "note_vi": "Lỗi bảo toàn thể tích và chuyển động đá nghiêm trọng: ly đã chứa sẵn nước lọc và đá tới ~80–83% chiều cao từ 0.000s, nhưng dù dòng cà phê dày rót liên tục suốt ~3.6 giây tốc độ thực (0.750–4.375s), mực chất lỏng chỉ nhích rất nhẹ (~83% lên ~86–87%) mà không dâng tràn; đồng thời mọi viên đá đứng yên bất động suốt clip."
+        },
+        "object_3d_coherence": {
+          "status": "PASS",
+          "note_vi": "Ly thủy tinh, giọt ngưng tụ, vòi bình rót và khăn trải bàn nhất quán hình khối, không biến dạng xuyên cắt (lưu ý phụ: lớp đồ họa 2D logo phía trên che khuất một phần vòi bình lúc bắt đầu rót 0.250–0.875s)."
+        },
+        "audio_visual_naturalness": {
+          "status": "PASS",
+          "note_vi": "Nhạc nền lo-fi êm tai kết hợp tiếng rót cà phê/đá tự nhiên, đồng bộ thời điểm rót, không rè hay giật hình."
+        },
+        "logo_integrity": {
+          "status": "PASS",
+          "note_vi": "Logo Vita Roast khớp chính xác với ref_vita_roast_logo.png."
+        },
+        "copy_cta_legibility": {
+          "status": "PASS",
+          "note_vi": "Nút CTA 'ORDER NOW · VITAROAST.VN' đúng chính tả, chữ trắng trên nền cam #D9822B rõ nét, tương phản tốt."
+        },
+        "safezone_visual_fit": {
+          "status": "PASS",
+          "note_vi": "Logo cách mép trên ~15–16% (>14%), nút CTA cách mép dưới ~23–24% (>22%), mép trái ~9% (>6%), mép phải ~20% (>18%); sát ngưỡng nhưng vẫn đạt chuẩn vùng an toàn 9:16."
+        },
+        "brand_tone_brief_fit": {
+          "status": "PASS",
+          "note_vi": "Ánh nắng sáng sảng khoái, đúng tông màu Vita Roast và hợp định dạng TikTok/Reels Cold Brew B1."
+        }
+      },
+      "timestamped_evidence": [
+        {
+          "t_start": 0.75,
+          "t_end": 4.375,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Dòng cà phê đặc rót liên tục trong ~3.6 giây ở tốc độ thực vào ly đã đầy sẵn ~80–83% nước đá, nhưng mực bọt/chất lỏng chỉ tăng không đáng kể (lên ~86–87%, không tràn ly), vi phạm bảo toàn thể tích."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Toàn bộ các viên đá trong ly giữ nguyên vị trí khóa cứng không hề nổi lên, xoay chuyển hay xê dịch dù bị dòng chất lỏng dội thẳng vào liên tục."
+        }
+      ],
+      "summary_vi": "Loại do lỗi vật lý bảo toàn thể tích: cà phê rót dày liên tục suốt 3.6 giây tốc độ thực vào ly đã gần đầy nước đá nhưng mực chất lỏng hầu như không dâng tràn và các viên đá bất động hoàn toàn. Logo, CTA, safe zone và nhạc nền đều đạt chuẩn."
+    }
+  ]
+}

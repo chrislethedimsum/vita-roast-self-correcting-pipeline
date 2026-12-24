@@ -1,0 +1,21 @@
+{
+  "brief_id": "B2",
+  "aspect_ratio": "16:9",
+  "recommended_model": "Seedance 2.5 Flash",
+  "recommended_resolution": "720p",
+  "recommended_duration_sec": 5,
+  "mode": "Decoupled B-roll only (NO logo attachment, NO embedded text)",
+  "estimated_credits_cr": 3950.0,
+  "post_chain_tier1": [
+    "REPAIR_LOUDNORM_2PASS (-16.0 LUFS / -1.5 dBTP)",
+    "REPAIR_CANONICAL_ENDCARD (official vita_roast_logo.png + 'ROASTED DAILY' in 16:9 safe zone)"
+  ],
+  "trigger_defect_codes": [
+    "L2_CAUSAL_PHYSICS_FAIL"
+  ],
+  "critic_diagnosis_evidence": [
+    "[0.0s–0.2s] L2_CAUSAL_PHYSICS_FAIL: Ở 0.000s vòi ấm khô hoàn toàn chưa rót nước và mặt bột cà phê còn khô, nhưng một dòng cà phê dày đã chảy xuống bình phía dưới; đến 0.125s nước mới rời vòi giữa không trung và 0.250s mới chạm mặt bột trong khi dòng dưới đã chảy liên tục từ trước.",
+    "[0.5s–3.6s] L2_CAUSAL_PHYSICS_FAIL: Dòng cà phê chảy từ đáy V60 xuống bình gần như giữ nguyên hình dáng cố định và mực cà phê trong bình thủy tinh hầu như không tăng lên tương xứng suốt hơn 3 giây rót liên tục."
+  ],
+  "targeted_prompt": "5-second 16:9 photorealistic specialty coffee pour-over B-roll ONLY (NO logo, NO text, NO end-card, NO watermarks). Brand tone: warm morning light, walnut wood table, ceramic V60 dripper on clear glass server, matte black gooseneck kettle, Forest Pine (#1B3B2B) and Oat Cream (#FAF5EC) natural accents. STRICT CAUSAL TIMELINE: 0.0s–1.1s: Clear glass server underneath the V60 dripper is COMPLETELY EMPTY and DRY — zero drops, zero coffee liquid, zero steam from carafe. Kettle spout is upright and NOT pouring. 1.2s–1.6s: Kettle slowly tilts; hot water stream enters the coffee grounds in a gentle spiral. 1.7s–2.2s: Coffee grounds bloom softly inside the paper filter; first tiny drops appear at the dripper tip ONLY AFTER water saturates grounds. 2.3s–5.0s: Steady thin amber coffee stream drips smoothly from the filter cone into the glass server; liquid level rises slowly and continuously from 0% to ~35%. Natural quiet pouring water & ceramic café room ambience audio. NEGATIVE CONSTRAINTS: NO liquid dripping before kettle pours, NO pre-filled carafe at 0s, NO floating/warped spout, NO text or logos anywhere."
+}

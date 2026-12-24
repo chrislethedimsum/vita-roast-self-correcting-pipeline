@@ -1,0 +1,1315 @@
+{
+  "schema_version": "1.1.0",
+  "critic_mode": "blind_8fps_video_native_with_audio (subagent, zero access to challenge 3/)",
+  "n_real_clips": 15,
+  "human_rater_id": "phuc",
+  "l1_l2_separation_note": "day4_8fps_raw_vlm_metrics keeps redundant L2_SAFEZONE_VISUAL_FAIL. day4_8fps_clean_l1_l2_metrics delegates exact pixel safe-zone geometry to deterministic L1 CV (L1_SAFEZONE_COLLISION, L1_LOGO_SAFEZONE_OR_MARGIN) while L2 owns temporal physics, 3D coherence, audio-visual naturalness, and logo/copy semantics (zero re-prompting, pure routing separation).",
+  "day3_static_8frame_metrics": {
+    "n": 15,
+    "binary_confusion_matrix": {
+      "tp": 2,
+      "fp": 8,
+      "tn": 4,
+      "fn": 1,
+      "positive_class": "Ship"
+    },
+    "confusion_matrix_3x3_rows_human_cols_machine": {
+      "Ship": {
+        "Ship": 2,
+        "Fix": 1,
+        "Reject": 0
+      },
+      "Fix": {
+        "Ship": 5,
+        "Fix": 2,
+        "Reject": 0
+      },
+      "Reject": {
+        "Ship": 3,
+        "Fix": 2,
+        "Reject": 0
+      }
+    },
+    "ship_precision": {
+      "k": 2,
+      "n": 10,
+      "rate": 0.2,
+      "ci95": [
+        0.0567,
+        0.5098
+      ]
+    },
+    "ship_recall": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.6667,
+      "ci95": [
+        0.2077,
+        0.9385
+      ]
+    },
+    "specificity": {
+      "k": 4,
+      "n": 12,
+      "rate": 0.3333,
+      "ci95": [
+        0.1381,
+        0.6094
+      ]
+    },
+    "false_positive_rate": {
+      "k": 8,
+      "n": 12,
+      "rate": 0.6667,
+      "ci95": [
+        0.3906,
+        0.8619
+      ]
+    },
+    "npv": {
+      "k": 4,
+      "n": 5,
+      "rate": 0.8,
+      "ci95": [
+        0.3755,
+        0.9638
+      ]
+    },
+    "binary_accuracy": {
+      "k": 6,
+      "n": 15,
+      "rate": 0.4,
+      "ci95": [
+        0.1982,
+        0.6425
+      ]
+    },
+    "f1_ship": 0.3077,
+    "exact_3way_agreement": {
+      "k": 4,
+      "n": 15,
+      "rate": 0.2667,
+      "ci95": [
+        0.109,
+        0.5195
+      ]
+    },
+    "cohen_kappa_binary_ship": {
+      "value": 0.0,
+      "ci95_bootstrap": [
+        -0.3636,
+        0.3077
+      ],
+      "valid_bootstraps": 2000,
+      "boots_dropped": 0
+    },
+    "cohen_kappa_3way_unweighted": {
+      "value": -0.0312,
+      "ci95_bootstrap": [
+        -0.3,
+        0.2258
+      ],
+      "valid_bootstraps": 2000,
+      "boots_dropped": 0
+    },
+    "cohen_kappa_3way_linear_weighted": {
+      "value": 0.0,
+      "ci95_bootstrap": [
+        -0.2353,
+        0.2029
+      ],
+      "valid_bootstraps": 2000,
+      "boots_dropped": 0
+    }
+  },
+  "day4_8fps_raw_vlm_metrics": {
+    "n": 15,
+    "binary_confusion_matrix": {
+      "tp": 1,
+      "fp": 2,
+      "tn": 10,
+      "fn": 2,
+      "positive_class": "Ship"
+    },
+    "confusion_matrix_3x3_rows_human_cols_machine": {
+      "Ship": {
+        "Ship": 1,
+        "Fix": 2,
+        "Reject": 0
+      },
+      "Fix": {
+        "Ship": 2,
+        "Fix": 1,
+        "Reject": 4
+      },
+      "Reject": {
+        "Ship": 0,
+        "Fix": 1,
+        "Reject": 4
+      }
+    },
+    "ship_precision": {
+      "k": 1,
+      "n": 3,
+      "rate": 0.3333,
+      "ci95": [
+        0.0615,
+        0.7923
+      ]
+    },
+    "ship_recall": {
+      "k": 1,
+      "n": 3,
+      "rate": 0.3333,
+      "ci95": [
+        0.0615,
+        0.7923
+      ]
+    },
+    "specificity": {
+      "k": 10,
+      "n": 12,
+      "rate": 0.8333,
+      "ci95": [
+        0.552,
+        0.953
+      ]
+    },
+    "false_positive_rate": {
+      "k": 2,
+      "n": 12,
+      "rate": 0.1667,
+      "ci95": [
+        0.047,
+        0.448
+      ]
+    },
+    "npv": {
+      "k": 10,
+      "n": 12,
+      "rate": 0.8333,
+      "ci95": [
+        0.552,
+        0.953
+      ]
+    },
+    "binary_accuracy": {
+      "k": 11,
+      "n": 15,
+      "rate": 0.7333,
+      "ci95": [
+        0.4805,
+        0.891
+      ]
+    },
+    "f1_ship": 0.3333,
+    "exact_3way_agreement": {
+      "k": 6,
+      "n": 15,
+      "rate": 0.4,
+      "ci95": [
+        0.1982,
+        0.6425
+      ]
+    },
+    "cohen_kappa_binary_ship": {
+      "value": 0.1667,
+      "ci95_bootstrap": [
+        -0.25,
+        0.7059
+      ],
+      "valid_bootstraps": 1991,
+      "boots_dropped": 9
+    },
+    "cohen_kappa_3way_unweighted": {
+      "value": 0.0878,
+      "ci95_bootstrap": [
+        -0.25,
+        0.4231
+      ],
+      "valid_bootstraps": 2000,
+      "boots_dropped": 0
+    },
+    "cohen_kappa_3way_linear_weighted": {
+      "value": 0.2781,
+      "ci95_bootstrap": [
+        -0.0773,
+        0.5673
+      ],
+      "valid_bootstraps": 2000,
+      "boots_dropped": 0
+    }
+  },
+  "day4_8fps_clean_l1_l2_metrics": {
+    "n": 15,
+    "binary_confusion_matrix": {
+      "tp": 2,
+      "fp": 2,
+      "tn": 10,
+      "fn": 1,
+      "positive_class": "Ship"
+    },
+    "confusion_matrix_3x3_rows_human_cols_machine": {
+      "Ship": {
+        "Ship": 2,
+        "Fix": 1,
+        "Reject": 0
+      },
+      "Fix": {
+        "Ship": 2,
+        "Fix": 2,
+        "Reject": 3
+      },
+      "Reject": {
+        "Ship": 0,
+        "Fix": 1,
+        "Reject": 4
+      }
+    },
+    "ship_precision": {
+      "k": 2,
+      "n": 4,
+      "rate": 0.5,
+      "ci95": [
+        0.15,
+        0.85
+      ]
+    },
+    "ship_recall": {
+      "k": 2,
+      "n": 3,
+      "rate": 0.6667,
+      "ci95": [
+        0.2077,
+        0.9385
+      ]
+    },
+    "specificity": {
+      "k": 10,
+      "n": 12,
+      "rate": 0.8333,
+      "ci95": [
+        0.552,
+        0.953
+      ]
+    },
+    "false_positive_rate": {
+      "k": 2,
+      "n": 12,
+      "rate": 0.1667,
+      "ci95": [
+        0.047,
+        0.448
+      ]
+    },
+    "npv": {
+      "k": 10,
+      "n": 11,
+      "rate": 0.9091,
+      "ci95": [
+        0.6226,
+        0.9838
+      ]
+    },
+    "binary_accuracy": {
+      "k": 12,
+      "n": 15,
+      "rate": 0.8,
+      "ci95": [
+        0.5481,
+        0.9295
+      ]
+    },
+    "f1_ship": 0.5714,
+    "exact_3way_agreement": {
+      "k": 8,
+      "n": 15,
+      "rate": 0.5333,
+      "ci95": [
+        0.3012,
+        0.7519
+      ]
+    },
+    "cohen_kappa_binary_ship": {
+      "value": 0.4444,
+      "ci95_bootstrap": [
+        -0.125,
+        1.0
+      ],
+      "valid_bootstraps": 1991,
+      "boots_dropped": 9
+    },
+    "cohen_kappa_3way_unweighted": {
+      "value": 0.3,
+      "ci95_bootstrap": [
+        -0.0976,
+        0.6667
+      ],
+      "valid_bootstraps": 2000,
+      "boots_dropped": 0
+    },
+    "cohen_kappa_3way_linear_weighted": {
+      "value": 0.4503,
+      "ci95_bootstrap": [
+        0.0571,
+        0.7399
+      ],
+      "valid_bootstraps": 2000,
+      "boots_dropped": 0
+    }
+  },
+  "day4_8fps_l2_only_metrics": {
+    "n": 15,
+    "binary_confusion_matrix": {
+      "tp": 1,
+      "fp": 2,
+      "tn": 10,
+      "fn": 2,
+      "positive_class": "Ship"
+    },
+    "confusion_matrix_3x3_rows_human_cols_machine": {
+      "Ship": {
+        "Ship": 1,
+        "Fix": 2,
+        "Reject": 0
+      },
+      "Fix": {
+        "Ship": 2,
+        "Fix": 2,
+        "Reject": 3
+      },
+      "Reject": {
+        "Ship": 0,
+        "Fix": 1,
+        "Reject": 4
+      }
+    },
+    "ship_precision": {
+      "k": 1,
+      "n": 3,
+      "rate": 0.3333,
+      "ci95": [
+        0.0615,
+        0.7923
+      ]
+    },
+    "ship_recall": {
+      "k": 1,
+      "n": 3,
+      "rate": 0.3333,
+      "ci95": [
+        0.0615,
+        0.7923
+      ]
+    },
+    "specificity": {
+      "k": 10,
+      "n": 12,
+      "rate": 0.8333,
+      "ci95": [
+        0.552,
+        0.953
+      ]
+    },
+    "false_positive_rate": {
+      "k": 2,
+      "n": 12,
+      "rate": 0.1667,
+      "ci95": [
+        0.047,
+        0.448
+      ]
+    },
+    "npv": {
+      "k": 10,
+      "n": 12,
+      "rate": 0.8333,
+      "ci95": [
+        0.552,
+        0.953
+      ]
+    },
+    "binary_accuracy": {
+      "k": 11,
+      "n": 15,
+      "rate": 0.7333,
+      "ci95": [
+        0.4805,
+        0.891
+      ]
+    },
+    "f1_ship": 0.3333,
+    "exact_3way_agreement": {
+      "k": 7,
+      "n": 15,
+      "rate": 0.4667,
+      "ci95": [
+        0.2481,
+        0.6988
+      ]
+    },
+    "cohen_kappa_binary_ship": {
+      "value": 0.1667,
+      "ci95_bootstrap": [
+        -0.25,
+        0.7059
+      ],
+      "valid_bootstraps": 1991,
+      "boots_dropped": 9
+    },
+    "cohen_kappa_3way_unweighted": {
+      "value": 0.1781,
+      "ci95_bootstrap": [
+        -0.2,
+        0.5522
+      ],
+      "valid_bootstraps": 2000,
+      "boots_dropped": 0
+    },
+    "cohen_kappa_3way_linear_weighted": {
+      "value": 0.3407,
+      "ci95_bootstrap": [
+        -0.0227,
+        0.6377
+      ],
+      "valid_bootstraps": 2000,
+      "boots_dropped": 0
+    }
+  },
+  "day3_8_false_positives_audit": {
+    "caught_total": 6,
+    "of_total": 8,
+    "caught_temporal_physics_7": 5,
+    "of_temporal_physics_7": 7,
+    "details": [
+      {
+        "clip_id": "M5_wan30prime_B2",
+        "human_verdict": "Reject",
+        "day3_verdict": "Ship",
+        "day4_raw_verdict": "Reject",
+        "day4_clean_verdict": "Reject",
+        "caught_by_day4": true,
+        "day4_defect_codes": [
+          "L2_CAUSAL_PHYSICS_FAIL"
+        ],
+        "human_note": "Do chưa đổ nước nóng mà ở dưới phễu đã có nướng nóng",
+        "day4_summary_vi": "Loại do lỗi vật lý nhân quả rõ ràng: cà phê đã chảy mạnh từ dưới phễu V60 trước khi nước nóng được rót ra từ vòi ấm và chạm tới bột cà phê. Dù hình ảnh end card, logo và nhạc piano ổn nhưng phải tạo lại cảnh quay."
+      },
+      {
+        "clip_id": "M1_veo31lite_B1",
+        "human_verdict": "Fix",
+        "day3_verdict": "Ship",
+        "day4_raw_verdict": "Ship",
+        "day4_clean_verdict": "Ship",
+        "caught_by_day4": false,
+        "day4_defect_codes": [],
+        "human_note": "Cảm giác vật lí vẫn chưa đúng lắm.",
+        "day4_summary_vi": "Đạt (Ship): cảnh rót cold brew mượt và đúng nhân quả vật lý (mực nước dâng tỷ lệ thuận, đá nổi hợp lý, tiếng rót khớp hình), logo/CTA chuẩn nét và nằm trong vùng an toàn 9:16. Chỉ có lưu ý rất nhỏ về làn sương mờ phía trên mép trái sau 2.5s và đá xếp ban đầu hơi đều."
+      },
+      {
+        "clip_id": "M3_flux31_B3",
+        "human_verdict": "Fix",
+        "day3_verdict": "Ship",
+        "day4_raw_verdict": "Reject",
+        "day4_clean_verdict": "Reject",
+        "caught_by_day4": true,
+        "day4_defect_codes": [
+          "L2_3D_INTERPENETRATION",
+          "L2_SAFEZONE_VISUAL_FAIL"
+        ],
+        "human_note": "Khá ổn chỉ cần sửa lại safezone sau khi để túi vào hộp, vì trong hộp có vật thể đã nằm trước ở chỗ mà đặt túi.",
+        "day4_summary_vi": "Loại (Reject) do lỗi 3D nghiêm trọng: túi kraft được đặt xuyên thẳng vào vị trí chiếc cốc gốm trong hộp quà khiến cốc biến mất hoàn toàn (1.625–2.50s). Ngoài ra logo và thanh CTA đặt sát mép dưới 6% của khung 1:1."
+      },
+      {
+        "clip_id": "B1_v1",
+        "human_verdict": "Reject",
+        "day3_verdict": "Ship",
+        "day4_raw_verdict": "Reject",
+        "day4_clean_verdict": "Reject",
+        "caught_by_day4": true,
+        "day4_defect_codes": [
+          "L2_CAUSAL_PHYSICS_FAIL",
+          "L2_SAFEZONE_VISUAL_FAIL"
+        ],
+        "human_note": "Cảm giác nước và đá vật lí rất kì cục",
+        "day4_summary_vi": "Loại (Reject) do đứt gãy vật lý chất lỏng nghiêm trọng: tại 1.875s → 2.000s cả bình và tia cà phê biến mất tức thời không giọt đuôi/gợn sóng, mực nước nhảy vọt rồi đá tự xoay bất thường dưới mặt phẳng tĩnh. Ngoài ra thiếu tiếng rót và thanh CTA (chỉ hiện từ 3.375s) vi phạm vùng an toàn phải/dưới của 9:16."
+      },
+      {
+        "clip_id": "M4_seedance20_B1",
+        "human_verdict": "Fix",
+        "day3_verdict": "Ship",
+        "day4_raw_verdict": "Reject",
+        "day4_clean_verdict": "Reject",
+        "caught_by_day4": true,
+        "day4_defect_codes": [
+          "L2_CAUSAL_PHYSICS_FAIL"
+        ],
+        "human_note": "Lượng cafe đổ vào trong ly rất nhiều nhưng lượng nước ly trong nước.",
+        "day4_summary_vi": "Loại do lỗi vật lý bảo toàn thể tích: cà phê rót dày liên tục suốt 3.6 giây tốc độ thực vào ly đã gần đầy nước đá nhưng mực chất lỏng hầu như không dâng tràn và các viên đá bất động hoàn toàn. Logo, CTA, safe zone và nhạc nền đều đạt chuẩn."
+      },
+      {
+        "clip_id": "M2_hailuo3_B2",
+        "human_verdict": "Fix",
+        "day3_verdict": "Ship",
+        "day4_raw_verdict": "Ship",
+        "day4_clean_verdict": "Ship",
+        "caught_by_day4": false,
+        "day4_defect_codes": [],
+        "human_note": "Audio hợp lí, nhưng vẫn bị 1 cái là trước khi đổ nước mà có nước đã chảy dưới phễu.",
+        "day4_summary_vi": "Clip đạt chất lượng đăng tải ngay: kỹ thuật rót vòng tròn và bloom cà phê rất chân thực, âm thanh rót nước hòa nhạc guitar dễ chịu, end card chuyển nền kem sạch sẽ với logo và chữ ROASTED DAILY chính xác."
+      },
+      {
+        "clip_id": "B1_v2",
+        "human_verdict": "Fix",
+        "day3_verdict": "Ship",
+        "day4_raw_verdict": "Reject",
+        "day4_clean_verdict": "Reject",
+        "caught_by_day4": true,
+        "day4_defect_codes": [
+          "L2_CAUSAL_PHYSICS_FAIL",
+          "L2_SAFEZONE_VISUAL_FAIL"
+        ],
+        "human_note": "cũng tới 80% lỗi chỉ bị lượng nước đổ vào cốc thôi.",
+        "day4_summary_vi": "Cần chỉnh sửa (Fix): phần quay lõi từ 0.750s-2.800s cùng âm thanh, CTA và tông màu rất tốt nhưng cần cắt bớt đoạn đuôi mực nước bị khựng/đá đứng im (2.875s-4.875s), đồng thời thu nhỏ và dời logo lên khỏi miệng ly để không che hành động rót và tránh sát biên phải 18%."
+      },
+      {
+        "clip_id": "B2_v1",
+        "human_verdict": "Reject",
+        "day3_verdict": "Ship",
+        "day4_raw_verdict": "Reject",
+        "day4_clean_verdict": "Reject",
+        "caught_by_day4": true,
+        "day4_defect_codes": [
+          "L2_CAUSAL_PHYSICS_FAIL",
+          "L2_AUDIO_VISUAL_SLOP",
+          "L2_COPY_TEXT_LEGIBILITY"
+        ],
+        "human_note": "Audio tệ, video trông AI SLOP.",
+        "day4_summary_vi": "Loại (Reject) vì lỗi vật lý nhân quả nghiêm trọng ở cảnh rót chính (cà phê chảy dưới phễu trước khi vòi ấm rót và mực nước gần như không tăng), cộng thêm lặp tagline ROASTED DAILY, tạp âm thoại đầu clip và end card fade chưa sạch."
+      }
+    ]
+  },
+  "cpprv_by_version": {
+    "legacy": {
+      "clips": 1,
+      "total_credits_cr": 2500.0,
+      "day3_ship": 0,
+      "day3_cpprv_cr": null,
+      "day4_raw_ship": 0,
+      "day4_raw_cpprv_cr": null,
+      "day4_clean_ship": 0,
+      "day4_clean_cpprv_cr": null,
+      "human_ship": 0,
+      "human_cpprv_cr": null
+    },
+    "model_bench": {
+      "clips": 5,
+      "total_credits_cr": 16656.5,
+      "day3_ship": 5,
+      "day3_cpprv_cr": 3331.3,
+      "day4_raw_ship": 2,
+      "day4_raw_cpprv_cr": 8328.2,
+      "day4_clean_ship": 2,
+      "day4_clean_cpprv_cr": 8328.2,
+      "human_ship": 0,
+      "human_cpprv_cr": null
+    },
+    "raw_nosandbox": {
+      "clips": 3,
+      "total_credits_cr": 13374.5,
+      "day3_ship": 0,
+      "day3_cpprv_cr": null,
+      "day4_raw_ship": 0,
+      "day4_raw_cpprv_cr": null,
+      "day4_clean_ship": 0,
+      "day4_clean_cpprv_cr": null,
+      "human_ship": 1,
+      "human_cpprv_cr": 13374.5
+    },
+    "v1": {
+      "clips": 3,
+      "total_credits_cr": 13377.6,
+      "day3_ship": 2,
+      "day3_cpprv_cr": 6688.8,
+      "day4_raw_ship": 0,
+      "day4_raw_cpprv_cr": null,
+      "day4_clean_ship": 0,
+      "day4_clean_cpprv_cr": null,
+      "human_ship": 0,
+      "human_cpprv_cr": null
+    },
+    "v2": {
+      "clips": 3,
+      "total_credits_cr": 12263.4,
+      "day3_ship": 3,
+      "day3_cpprv_cr": 4087.8,
+      "day4_raw_ship": 1,
+      "day4_raw_cpprv_cr": 12263.4,
+      "day4_clean_ship": 2,
+      "day4_clean_cpprv_cr": 6131.7,
+      "human_ship": 2,
+      "human_cpprv_cr": 6131.7
+    }
+  },
+  "per_clip": [
+    {
+      "vid_id": "VID-15",
+      "clip_id": "B1_v1",
+      "brief_id": "B1",
+      "version": "v1",
+      "credits_cr": 2797.2,
+      "human_verdict": "Reject",
+      "human_note": "Cảm giác nước và đá vật lí rất kì cục",
+      "day3_static_l2_verdict": "Ship",
+      "day4_l2_only_verdict": "Reject",
+      "day4_raw_vlm_verdict": "Reject",
+      "day4_clean_l1_l2_verdict": "Reject",
+      "day4_gated_verdict": "Reject",
+      "day4_raw_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_clean_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 1.875,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Cà phê rót liên tục thành tia thẳng nhưng các viên đá gần như đứng cứng, không có chuyển động bồng bềnh tương xứng khi mực nước tăng."
+        },
+        {
+          "t_start": 1.875,
+          "t_end": 2.0,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Cắt/biến mất tức thời: ở 1.875s vẫn còn miệng bình và dòng rót dày, sang 2.000s toàn bộ biến mất không giọt rơi hay sóng gợn và mực cà phê nhảy vọt lên mặt phẳng tĩnh."
+        },
+        {
+          "t_start": 2.0,
+          "t_end": 4.875,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Mặt nước hoàn toàn phẳng lặng trong khi các viên đá chìm lại tự xoay và dịch chuyển góc mạnh bất thường, tạo cảm giác không liền mạch nhân quả."
+        },
+        {
+          "t_start": 3.375,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Pill 'ORDER NOW · VITAROAST.VN' tràn rộng sang phải (~11–12% từ mép phải < 18%) và nằm thấp (~19% từ đáy < 22%) trong khung 9:16."
+        }
+      ],
+      "day4_summary_vi": "Loại (Reject) do đứt gãy vật lý chất lỏng nghiêm trọng: tại 1.875s → 2.000s cả bình và tia cà phê biến mất tức thời không giọt đuôi/gợn sóng, mực nước nhảy vọt rồi đá tự xoay bất thường dưới mặt phẳng tĩnh. Ngoài ra thiếu tiếng rót và thanh CTA (chỉ hiện từ 3.375s) vi phạm vùng an toàn phải/dưới của 9:16."
+    },
+    {
+      "vid_id": "VID-09",
+      "clip_id": "B1_v2",
+      "brief_id": "B1",
+      "version": "v2",
+      "credits_cr": 4144.5,
+      "human_verdict": "Fix",
+      "human_note": "cũng tới 80% lỗi chỉ bị lượng nước đổ vào cốc thôi.",
+      "day3_static_l2_verdict": "Ship",
+      "day4_l2_only_verdict": "Fix",
+      "day4_raw_vlm_verdict": "Reject",
+      "day4_clean_l1_l2_verdict": "Reject",
+      "day4_gated_verdict": "Reject",
+      "day4_raw_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_clean_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 2.875,
+          "t_end": 4.875,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Sau khi dâng ~71% chiều cao ly trong 1.6s đầu (1.000s-2.625s), mực cà phê gần như chững lại ở ~85-90% suốt 2 giây tiếp theo dù dòng rót vẫn dày liên tục; 3 viên đá đứng im hoàn toàn không nổi lên."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Logo pill mở rộng vượt mép ly (~x=17.5%-82.5%), mép phải chạm/vào vùng cấm HUD 18% của định dạng 9:16, đồng thời đặt đè ngay miệng ly làm khuất điểm tiếp xúc của dòng rót lên đá."
+        }
+      ],
+      "day4_summary_vi": "Cần chỉnh sửa (Fix): phần quay lõi từ 0.750s-2.800s cùng âm thanh, CTA và tông màu rất tốt nhưng cần cắt bớt đoạn đuôi mực nước bị khựng/đá đứng im (2.875s-4.875s), đồng thời thu nhỏ và dời logo lên khỏi miệng ly để không che hành động rót và tránh sát biên phải 18%."
+    },
+    {
+      "vid_id": "VID-07",
+      "clip_id": "B2_v1",
+      "brief_id": "B2",
+      "version": "v1",
+      "credits_cr": 5237.2,
+      "human_verdict": "Reject",
+      "human_note": "Audio tệ, video trông AI SLOP.",
+      "day3_static_l2_verdict": "Ship",
+      "day4_l2_only_verdict": "Reject",
+      "day4_raw_vlm_verdict": "Reject",
+      "day4_clean_l1_l2_verdict": "Reject",
+      "day4_gated_verdict": "Reject",
+      "day4_raw_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL",
+        "L2_AUDIO_VISUAL_SLOP",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_clean_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL",
+        "L2_AUDIO_VISUAL_SLOP",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL",
+        "L2_AUDIO_VISUAL_SLOP",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL",
+        "L2_AUDIO_VISUAL_SLOP",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 0.375,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Tại 0.000s vòi ấm hoàn toàn trống, 0.125s mới rơi giọt đầu tiên và tới ~0.375s dòng nước mới chạm bột, nhưng bên dưới V60 cà phê đã chảy thành dòng dày tạo vòng sóng từ 0.000s."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 3.625,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Rót liên tục hơn 3.6s với dòng cà phê đặc chảy xuống bình nhỏ nhưng mực chất lỏng trong bình hầu như đứng yên (chỉ nhích rất nhẹ, phần lớn do máy zoom vào nhẹ)."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 0.5,
+          "defect_code": "L2_AUDIO_VISUAL_SLOP",
+          "observation_vi": "Có âm thanh thoại/tạp âm nghẹt bị cắt cụt ngay đầu clip trước khi guitar nền vào, và không có tiếng nước rót tương xứng với cảnh quay."
+        },
+        {
+          "t_start": 4.0,
+          "t_end": 4.875,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "End card hiển thị lặp \"ROASTED DAILY\" ngay bên dưới logo pill vốn đã chứa sẵn dòng chữ \"ROASTED DAILY\"."
+        },
+        {
+          "t_start": 4.25,
+          "t_end": 4.875,
+          "defect_code": "L2_AUDIO_VISUAL_SLOP",
+          "observation_vi": "Lớp phủ nền kem chưa đạt độ đục 100%, vẫn để lộ bóng mờ của ấm cổ ngỗng, phễu và bình phía sau logo/chữ ở frame cuối 4.875s."
+        }
+      ],
+      "day4_summary_vi": "Loại (Reject) vì lỗi vật lý nhân quả nghiêm trọng ở cảnh rót chính (cà phê chảy dưới phễu trước khi vòi ấm rót và mực nước gần như không tăng), cộng thêm lặp tagline ROASTED DAILY, tạp âm thoại đầu clip và end card fade chưa sạch."
+    },
+    {
+      "vid_id": "VID-06",
+      "clip_id": "B2_v2",
+      "brief_id": "B2",
+      "version": "v2",
+      "credits_cr": 3981.6,
+      "human_verdict": "Ship",
+      "human_note": "Khá ổn có thể làm được.",
+      "day3_static_l2_verdict": "Ship",
+      "day4_l2_only_verdict": "Ship",
+      "day4_raw_vlm_verdict": "Ship",
+      "day4_clean_l1_l2_verdict": "Ship",
+      "day4_gated_verdict": "Ship",
+      "day4_raw_blocking_codes": [],
+      "day4_clean_blocking_codes": [],
+      "day4_blocking_codes": [],
+      "day4_l2_defect_codes": [],
+      "day4_timestamped_evidence": [],
+      "day4_summary_vi": "Clip đạt chất lượng đăng tải ngay: vật lý dòng rót và mực cà phê tự nhiên, âm thanh êm ái khớp hình, cú cắt mượt và end card sạch với logo cùng chữ ROASTED DAILY chính xác."
+    },
+    {
+      "vid_id": "VID-01",
+      "clip_id": "B3_v1",
+      "brief_id": "B3",
+      "version": "v1",
+      "credits_cr": 5343.2,
+      "human_verdict": "Fix",
+      "human_note": "Bối cảnh, vị trí đồ đặt, góc đặt đồ khá là kì, tự dưng",
+      "day3_static_l2_verdict": "Fix",
+      "day4_l2_only_verdict": "Fix",
+      "day4_raw_vlm_verdict": "Fix",
+      "day4_clean_l1_l2_verdict": "Fix",
+      "day4_gated_verdict": "Fix",
+      "day4_raw_blocking_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_clean_blocking_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_blocking_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_LOGO_INTEGRITY",
+          "observation_vi": "Hai túi cà phê xanh đặt chính diện trong hộp mang logo huy hiệu tròn chữ script khác biệt cùng ruy-băng cam thay vì mark hạt cà phê chuẩn trong ref_vita_roast_mark.png (trong khi logo overlay góc dưới trái từ 0.625s là bản chuẩn)."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Nhãn trắng trên hai túi cà phê và chữ in nhỏ trên nắp hộp xanh hiển thị ký tự giả AI loằng ngoằng, không thể đọc rõ dù CTA 'GIFT BOX 20% OFF' hiển thị sắc nét từ 1.250s."
+        },
+        {
+          "t_start": 0.625,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Logo Vita Roast góc dưới trái và pill 'GIFT BOX 20% OFF' góc dưới phải nằm quá sát mép trái/phải (~2.5–3%) và mép dưới (~3.5–4%), vi phạm biên an toàn 6% của khung 1:1."
+        }
+      ],
+      "day4_summary_vi": "Cảnh hộp quà lễ hội đẹp, chuyển động và nhạc guitar rất tự nhiên, CTA đúng và logo overlay chuẩn. Tuy nhiên cần sửa khoảng cách vùng an toàn cho hai thẻ dưới cùng và xử lý nhãn/logo giả AI trên bao bì hai túi cà phê cùng nắp hộp."
+    },
+    {
+      "vid_id": "VID-14",
+      "clip_id": "B3_v2",
+      "brief_id": "B3",
+      "version": "v2",
+      "credits_cr": 4137.3,
+      "human_verdict": "Ship",
+      "human_note": "Khá ổn.",
+      "day3_static_l2_verdict": "Ship",
+      "day4_l2_only_verdict": "Fix",
+      "day4_raw_vlm_verdict": "Fix",
+      "day4_clean_l1_l2_verdict": "Ship",
+      "day4_gated_verdict": "Ship",
+      "day4_raw_blocking_codes": [
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_clean_blocking_codes": [],
+      "day4_blocking_codes": [],
+      "day4_l2_defect_codes": [
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.25,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Logo 'VITA ROAST' góc trên trái bám sát mép (~3% từ cạnh trên và cạnh trái), vi phạm biên an toàn 6% của định dạng 1:1."
+        },
+        {
+          "t_start": 0.25,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Mép dưới thanh pill 'GIFT BOX 20% OFF' cách đáy khung chỉ khoảng 4.5–5.5%, hơi sát dưới ngưỡng an toàn 6%."
+        }
+      ],
+      "day4_summary_vi": "Cần sửa (Fix): phần quay gốc, 3D, ánh sáng, âm nhạc, logo và chữ đều đạt chất lượng rất cao và hoàn toàn không có lỗi AI. Điểm cần chỉnh duy nhất là dịch nhẹ logo góc trên trái (đang cách mép ~3%) và thanh CTA dưới (cách đáy ~5%) vào đúng lề an toàn 6% của khung 1:1."
+    },
+    {
+      "vid_id": "VID-08",
+      "clip_id": "C01",
+      "brief_id": "LEGACY_16_9",
+      "version": "legacy",
+      "credits_cr": 2500.0,
+      "human_verdict": "Reject",
+      "human_note": "Lá cây rơi không khớp, hoa vẫn còn trên cành cây.",
+      "day3_static_l2_verdict": "Fix",
+      "day4_l2_only_verdict": "Reject",
+      "day4_raw_vlm_verdict": "Reject",
+      "day4_clean_l1_l2_verdict": "Reject",
+      "day4_gated_verdict": "Reject",
+      "day4_raw_blocking_codes": [
+        "L0_NO_AUDIO",
+        "L1_PALETTE_DRIFT",
+        "L2_AUDIO_VISUAL_SLOP",
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_BRAND_TONE_FAIL"
+      ],
+      "day4_clean_blocking_codes": [
+        "L0_NO_AUDIO",
+        "L1_PALETTE_DRIFT",
+        "L2_AUDIO_VISUAL_SLOP",
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_BRAND_TONE_FAIL"
+      ],
+      "day4_blocking_codes": [
+        "L0_NO_AUDIO",
+        "L1_PALETTE_DRIFT",
+        "L2_AUDIO_VISUAL_SLOP",
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_BRAND_TONE_FAIL"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_AUDIO_VISUAL_SLOP",
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_BRAND_TONE_FAIL"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_BRAND_TONE_FAIL",
+          "observation_vi": "Toàn bộ clip là thiệp Tết đỏ vàng \"Tet 2027\", hoàn toàn không có sản phẩm cà phê hay bản sắc thương hiệu Vita Roast."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_LOGO_INTEGRITY",
+          "observation_vi": "Không xuất hiện logo hay mark chính thức của Vita Roast ở bất kỳ thời điểm nào."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Không có copy \"ROASTED DAILY\", chỉ có văn bản \"Tet 2027\"."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_AUDIO_VISUAL_SLOP",
+          "observation_vi": "Clip hoàn toàn mất âm thanh dù brief yêu cầu có audio, chỉ là ảnh tĩnh gắn hiệu ứng lấp lánh 2D sơ sài (cánh hoa rơi thứ hai từ 3.250s-3.750s bị mờ dần/biến mất ngay trên phong bao)."
+        }
+      ],
+      "day4_summary_vi": "Loại (Reject) tuyệt đối vì sai hoàn toàn chủ đề/sản phẩm (thiệp Tet 2027 thay vì cà phê Vita Roast), thiếu logo, thiếu copy ROASTED DAILY và không có âm thanh trên nền ảnh tĩnh."
+    },
+    {
+      "vid_id": "VID-12",
+      "clip_id": "M1_veo31lite_B1",
+      "brief_id": "B1",
+      "version": "model_bench",
+      "credits_cr": 1878.1,
+      "human_verdict": "Fix",
+      "human_note": "Cảm giác vật lí vẫn chưa đúng lắm.",
+      "day3_static_l2_verdict": "Ship",
+      "day4_l2_only_verdict": "Ship",
+      "day4_raw_vlm_verdict": "Ship",
+      "day4_clean_l1_l2_verdict": "Ship",
+      "day4_gated_verdict": "Ship",
+      "day4_raw_blocking_codes": [],
+      "day4_clean_blocking_codes": [],
+      "day4_blocking_codes": [],
+      "day4_l2_defect_codes": [],
+      "day4_timestamped_evidence": [],
+      "day4_summary_vi": "Đạt (Ship): cảnh rót cold brew mượt và đúng nhân quả vật lý (mực nước dâng tỷ lệ thuận, đá nổi hợp lý, tiếng rót khớp hình), logo/CTA chuẩn nét và nằm trong vùng an toàn 9:16. Chỉ có lưu ý rất nhỏ về làn sương mờ phía trên mép trái sau 2.5s và đá xếp ban đầu hơi đều."
+    },
+    {
+      "vid_id": "VID-10",
+      "clip_id": "M2_hailuo3_B2",
+      "brief_id": "B2",
+      "version": "model_bench",
+      "credits_cr": 3531.6,
+      "human_verdict": "Fix",
+      "human_note": "Audio hợp lí, nhưng vẫn bị 1 cái là trước khi đổ nước mà có nước đã chảy dưới phễu.",
+      "day3_static_l2_verdict": "Ship",
+      "day4_l2_only_verdict": "Ship",
+      "day4_raw_vlm_verdict": "Ship",
+      "day4_clean_l1_l2_verdict": "Ship",
+      "day4_gated_verdict": "Ship",
+      "day4_raw_blocking_codes": [],
+      "day4_clean_blocking_codes": [],
+      "day4_blocking_codes": [],
+      "day4_l2_defect_codes": [],
+      "day4_timestamped_evidence": [],
+      "day4_summary_vi": "Clip đạt chất lượng đăng tải ngay: kỹ thuật rót vòng tròn và bloom cà phê rất chân thực, âm thanh rót nước hòa nhạc guitar dễ chịu, end card chuyển nền kem sạch sẽ với logo và chữ ROASTED DAILY chính xác."
+    },
+    {
+      "vid_id": "VID-11",
+      "clip_id": "M3_flux31_B3",
+      "brief_id": "B3",
+      "version": "model_bench",
+      "credits_cr": 3368.6,
+      "human_verdict": "Fix",
+      "human_note": "Khá ổn chỉ cần sửa lại safezone sau khi để túi vào hộp, vì trong hộp có vật thể đã nằm trước ở chỗ mà đặt túi.",
+      "day3_static_l2_verdict": "Ship",
+      "day4_l2_only_verdict": "Reject",
+      "day4_raw_vlm_verdict": "Reject",
+      "day4_clean_l1_l2_verdict": "Reject",
+      "day4_gated_verdict": "Reject",
+      "day4_raw_blocking_codes": [
+        "L2_3D_INTERPENETRATION",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_clean_blocking_codes": [
+        "L2_3D_INTERPENETRATION"
+      ],
+      "day4_blocking_codes": [
+        "L2_3D_INTERPENETRATION"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_3D_INTERPENETRATION",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 1.625,
+          "defect_code": "L2_3D_INTERPENETRATION",
+          "observation_vi": "Bên phải hộp quà đang có sẵn một chiếc cốc/bình gốm màu kem chiếm chỗ ngay cạnh chai thủy tinh nắp đồng."
+        },
+        {
+          "t_start": 1.625,
+          "t_end": 2.625,
+          "defect_code": "L2_3D_INTERPENETRATION",
+          "observation_vi": "Bàn tay hạ túi cà phê kraft thẳng xuống vị trí của chiếc cốc gốm; cạnh túi cắt/đè qua miệng cốc và hòa tan chiếc cốc vào giấy lót."
+        },
+        {
+          "t_start": 2.375,
+          "t_end": 4.875,
+          "defect_code": "L2_3D_INTERPENETRATION",
+          "observation_vi": "Chiếc cốc gốm màu kem biến mất hoàn toàn, thay bằng túi kraft nằm phẳng sau chai thủy tinh — lỗi mất vật thể/xuyên khối 3D không thể phát hành."
+        },
+        {
+          "t_start": 0.25,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Logo góc trên trái chỉ cách cạnh trên và trái khoảng 3%, còn pill 'GIFT BOX 20% OFF' cách cạnh dưới khoảng 3.5–4%, đều lấn vào vùng an toàn 6% của 1:1."
+        }
+      ],
+      "day4_summary_vi": "Loại (Reject) do lỗi 3D nghiêm trọng: túi kraft được đặt xuyên thẳng vào vị trí chiếc cốc gốm trong hộp quà khiến cốc biến mất hoàn toàn (1.625–2.50s). Ngoài ra logo và thanh CTA đặt sát mép dưới 6% của khung 1:1."
+    },
+    {
+      "vid_id": "VID-05",
+      "clip_id": "M4_seedance20_B1",
+      "brief_id": "B1",
+      "version": "model_bench",
+      "credits_cr": 4124.5,
+      "human_verdict": "Fix",
+      "human_note": "Lượng cafe đổ vào trong ly rất nhiều nhưng lượng nước ly trong nước.",
+      "day3_static_l2_verdict": "Ship",
+      "day4_l2_only_verdict": "Reject",
+      "day4_raw_vlm_verdict": "Reject",
+      "day4_clean_l1_l2_verdict": "Reject",
+      "day4_gated_verdict": "Reject",
+      "day4_raw_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_clean_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.75,
+          "t_end": 4.375,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Dòng cà phê đặc rót liên tục trong ~3.6 giây ở tốc độ thực vào ly đã đầy sẵn ~80–83% nước đá, nhưng mực bọt/chất lỏng chỉ tăng không đáng kể (lên ~86–87%, không tràn ly), vi phạm bảo toàn thể tích."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Toàn bộ các viên đá trong ly giữ nguyên vị trí khóa cứng không hề nổi lên, xoay chuyển hay xê dịch dù bị dòng chất lỏng dội thẳng vào liên tục."
+        }
+      ],
+      "day4_summary_vi": "Loại do lỗi vật lý bảo toàn thể tích: cà phê rót dày liên tục suốt 3.6 giây tốc độ thực vào ly đã gần đầy nước đá nhưng mực chất lỏng hầu như không dâng tràn và các viên đá bất động hoàn toàn. Logo, CTA, safe zone và nhạc nền đều đạt chuẩn."
+    },
+    {
+      "vid_id": "VID-03",
+      "clip_id": "M5_wan30prime_B2",
+      "brief_id": "B2",
+      "version": "model_bench",
+      "credits_cr": 3753.7,
+      "human_verdict": "Reject",
+      "human_note": "Do chưa đổ nước nóng mà ở dưới phễu đã có nướng nóng",
+      "day3_static_l2_verdict": "Ship",
+      "day4_l2_only_verdict": "Reject",
+      "day4_raw_vlm_verdict": "Reject",
+      "day4_clean_l1_l2_verdict": "Reject",
+      "day4_gated_verdict": "Reject",
+      "day4_raw_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_clean_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 0.25,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Ở 0.000s vòi ấm khô hoàn toàn chưa rót nước và mặt bột cà phê còn khô, nhưng một dòng cà phê dày đã chảy xuống bình phía dưới; đến 0.125s nước mới rời vòi giữa không trung và 0.250s mới chạm mặt bột trong khi dòng dưới đã chảy liên tục từ trước."
+        },
+        {
+          "t_start": 0.5,
+          "t_end": 3.625,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Dòng cà phê chảy từ đáy V60 xuống bình gần như giữ nguyên hình dáng cố định và mực cà phê trong bình thủy tinh hầu như không tăng lên tương xứng suốt hơn 3 giây rót liên tục."
+        }
+      ],
+      "day4_summary_vi": "Loại do lỗi vật lý nhân quả rõ ràng: cà phê đã chảy mạnh từ dưới phễu V60 trước khi nước nóng được rót ra từ vòi ấm và chạm tới bột cà phê. Dù hình ảnh end card, logo và nhạc piano ổn nhưng phải tạo lại cảnh quay."
+    },
+    {
+      "vid_id": "VID-13",
+      "clip_id": "R1_raw_B1",
+      "brief_id": "B1",
+      "version": "raw_nosandbox",
+      "credits_cr": 5675.5,
+      "human_verdict": "Reject",
+      "human_note": "Từ chối nhận vì trông ảo quá, không thật.",
+      "day3_static_l2_verdict": "Fix",
+      "day4_l2_only_verdict": "Fix",
+      "day4_raw_vlm_verdict": "Fix",
+      "day4_clean_l1_l2_verdict": "Fix",
+      "day4_gated_verdict": "Fix",
+      "day4_raw_blocking_codes": [
+        "L1_LOGO_SAFEZONE_OR_MARGIN",
+        "L1_SAFEZONE_COLLISION",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_clean_blocking_codes": [
+        "L1_LOGO_SAFEZONE_OR_MARGIN",
+        "L1_SAFEZONE_COLLISION"
+      ],
+      "day4_blocking_codes": [
+        "L1_LOGO_SAFEZONE_OR_MARGIN",
+        "L1_SAFEZONE_COLLISION"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Logo 'VITA ROAST' đặt cao (cách đỉnh ~8–9%, vi phạm lề trên 14% TikTok/Reels)."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Pill 'ORDER NOW · VITAROAST.VN' quá rộng và quá thấp (cách phải ~11–12% < 18% và cách đáy ~16–18% < 22%), dễ bị icon và caption nền tảng che khuất."
+        }
+      ],
+      "day4_summary_vi": "Cần sửa (Fix): cảnh quay, màu sắc, âm thanh, logo và nội dung đều ổn định, sạch lỗi, nhưng bố cục overlay vi phạm nặng vùng an toàn 9:16 ở cả mép trên (logo ~8–9%), mép dưới (CTA ~16–18%) và mép phải (CTA ~11–12%). Nên dời gọn logo/CTA vào vùng an toàn và lưu ý làn hơi mờ nhẹ trên ly đá."
+    },
+    {
+      "vid_id": "VID-02",
+      "clip_id": "R2_raw_B2",
+      "brief_id": "B2",
+      "version": "raw_nosandbox",
+      "credits_cr": 3848.7,
+      "human_verdict": "Ship",
+      "human_note": "Khá ổn 95%, sửa 1 chút audio.",
+      "day3_static_l2_verdict": "Fix",
+      "day4_l2_only_verdict": "Fix",
+      "day4_raw_vlm_verdict": "Fix",
+      "day4_clean_l1_l2_verdict": "Fix",
+      "day4_gated_verdict": "Fix",
+      "day4_raw_blocking_codes": [
+        "L0_LUFS_FAIL",
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_clean_blocking_codes": [
+        "L0_LUFS_FAIL",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_blocking_codes": [
+        "L0_LUFS_FAIL",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Mép trái của logo Vita Roast nằm cách biên trái khoảng 2.8–3.2% chiều rộng khung hình 16:9, vi phạm ngưỡng safe zone 5% mỗi cạnh."
+        },
+        {
+          "t_start": 3.75,
+          "t_end": 4.875,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Chữ trắng 'ROASTED DAILY' ở phía dưới chồng trực tiếp lên viền gốm V60 màu trắng xám mà không có lớp nền hoặc viền bóng rõ, khiến đoạn giữa ('STED DA') bị chìm và tương phản yếu."
+        }
+      ],
+      "day4_summary_vi": "Cảnh quay pha V60 xuất sắc với vật lý rót nước và âm thanh foley đồng bộ chân thực, logo chính xác. Chỉ cần dịch logo góc trên trái vào trong safe zone 5% và thêm nền/bóng đổ cho dòng 'ROASTED DAILY' để tăng độ tương phản trước khi xuất bản."
+    },
+    {
+      "vid_id": "VID-04",
+      "clip_id": "R3_raw_B3",
+      "brief_id": "B3",
+      "version": "raw_nosandbox",
+      "credits_cr": 3850.3,
+      "human_verdict": "Fix",
+      "human_note": "Trông khá ổn, nhưng cẩn sửa lại đổ bóng với vật bên cạnh túi ở trong hộp.",
+      "day3_static_l2_verdict": "Fix",
+      "day4_l2_only_verdict": "Reject",
+      "day4_raw_vlm_verdict": "Reject",
+      "day4_clean_l1_l2_verdict": "Fix",
+      "day4_gated_verdict": "Fix",
+      "day4_raw_blocking_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_clean_blocking_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_blocking_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_l2_defect_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "day4_timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_LOGO_INTEGRITY",
+          "observation_vi": "Overlay phía trên là logo tự vẽ lại không khớp ref_vita_roast_logo.png (không viền cam, không vòng tròn, hạt cà phê nghiêng ngược từ dưới-trái lên trên-phải, mất tagline). Túi cà phê trong hộp in sai emblem và biến dạng chữ thành 'VITARAST'/'VITARAET'/'VITARMET'."
+        },
+        {
+          "t_start": 0.75,
+          "t_end": 4.875,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Thiếu hoàn toàn text khuyến mãi bắt buộc 'GIFT BOX 20% OFF' theo brief B3, thay bằng chữ 'VITA ROAST' bị lặp lại ở cạnh dưới khung hình."
+        }
+      ],
+      "day4_summary_vi": "Loại vì thiếu hoàn toàn thông điệp bắt buộc 'GIFT BOX 20% OFF' (thay bằng lặp tên thương hiệu 'VITA ROAST'), dùng logo sai nhận diện nghiêm trọng và bao bì trong hộp biến dạng tên thành 'VITARAST/VITARMET'. Cần dựng lại toàn bộ bộ nhận diện và copy."
+    }
+  ]
+}

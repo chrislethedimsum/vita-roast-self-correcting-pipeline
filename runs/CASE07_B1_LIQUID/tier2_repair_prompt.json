@@ -1,0 +1,20 @@
+{
+  "brief_id": "B1",
+  "aspect_ratio": "9:16",
+  "recommended_model": "Seedance 2.5 Flash",
+  "recommended_resolution": "720p",
+  "recommended_duration_sec": 5,
+  "mode": "Decoupled B-roll only (NO logo attachment, NO embedded text)",
+  "estimated_credits_cr": 3950.0,
+  "post_chain_tier1": [
+    "REPAIR_LOUDNORM_2PASS (-16.0 LUFS / -1.5 dBTP)",
+    "REPAIR_CANONICAL_ENDCARD (official vita_roast_logo.png + 'ORDER NOW · VITAROAST.VN' in 9:16 safe zone)"
+  ],
+  "trigger_defect_codes": [
+    "L2_CAUSAL_PHYSICS_FAIL"
+  ],
+  "critic_diagnosis_evidence": [
+    "[2.9s–4.9s] L2_CAUSAL_PHYSICS_FAIL: Sau khi dâng ~71% chiều cao ly trong 1.6s đầu (1.000s-2.625s), mực cà phê gần như chững lại ở ~85-90% suốt 2 giây tiếp theo dù dòng rót vẫn dày liên tục; 3 viên đá đứng im hoàn toàn không nổi lên."
+  ],
+  "targeted_prompt": "5-second 9:16 vertical photorealistic iced cold brew B-roll ONLY (NO logo, NO text, NO end-card, NO watermarks). Brand tone: warm sunlit café table, clear tall ribbed glass filled with solid clear ice cubes, dark amber cold brew carafe, subtle Forest Pine (#1B3B2B) linen napkin and Roasted Amber (#D9822B) reflections. STRICT LIQUID MASS & ICE PHYSICS: 0.0s–0.8s: Tall glass holds solid ice cubes resting naturally on the bottom with ~20% amber cold brew already settled. 0.9s–4.2s: A slow, thin, continuous stream of cold brew pours smoothly into the glass; the liquid meniscus RISES PROPORTIONALLY and steadily from 20% to 70% height in exact lockstep with the incoming stream. Ice cubes bob gently upward with buoyancy — never freeze in mid-air, never clip through glass walls, never shrink/disappear. 4.2s–5.0s: Pour slows cleanly to a stop; liquid settles gently with realistic meniscus and light condensation droplets. Natural crisp ice clink and realistic gentle pouring liquid SFX. NEGATIVE CONSTRAINTS: NO disappearing liquid, NO mismatched pour-to-level volume, NO teleporting ice cubes, NO text or logos anywhere."
+}

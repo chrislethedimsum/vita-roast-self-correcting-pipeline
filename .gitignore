@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+critic_blind/
+outputs/ab_key_private.json
+outputs/ab_media/
+outputs/ab_test_sheet.html
+runs/*/iter0_input.mp4
+runs/*/iter1_repaired.mp4
+runs/*/iter1_regen_raw.mp4
+runs/*/regen_raw.mp4
+runs/*/iter2_final.mp4
+runs/*/frames/

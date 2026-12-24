@@ -1,0 +1,9 @@
+{
+  "verdict": "Fix",
+  "defect_codes": ["L2_LOGO_INTEGRITY", "L2_COPY_TEXT_LEGIBILITY"],
+  "timestamped_evidence": [
+    {"t_start": 3.5, "t_end": 5.0, "defect_code": "L2_LOGO_INTEGRITY", "observation_vi": "Logo chính thức bị AI vẽ lại (Day 3 NCC=0.52)."},
+    {"t_start": 0.0, "t_end": 5.0, "defect_code": "L2_COPY_TEXT_LEGIBILITY", "observation_vi": "Thiếu dòng CTA bắt buộc 'GIFT BOX 20% OFF'."}
+  ],
+  "summary_vi": "Thiếu CTA bắt buộc, logo bị vẽ lại và âm lượng hơi nhỏ (-21.38 LUFS)."
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE02_R3_raw_B3",
+  "brief_id": "B3",
+  "generated_at": "2026-12-24T10:18:45+07:00",
+  "total_runtime_sec": 19.081,
+  "total_credits_cr": 0.0,
+  "final_status": "PASS_AUTO_REPAIRED",
+  "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE02_R3_raw_B3/iter1_repaired.mp4",
+  "final_publish_ready_l0_l1_l2": true,
+  "l2_reverification_present": false,
+  "iterations": [
+    {
+      "iteration": 0,
+      "timestamp": "2026-12-24T10:18:35+07:00",
+      "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE02_R3_raw_B3/iter0_input.mp4",
+      "ffprobe": {
+        "width": 960,
+        "height": 960,
+        "fps": 24.0,
+        "duration_sec": 5.0417,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "has_audio": true,
+        "audio_codec": "aac",
+        "sample_rate": 32000
+      },
+      "detection": {
+        "clip_id": "CASE02_R3_raw_B3_iter0",
+        "brief_id": "B3",
+        "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE02_R3_raw_B3/iter0_input.mp4",
+        "l0_status": "WARN",
+        "l1_status": "WARN",
+        "l2_status": "FAIL",
+        "machine_decision": "Fix",
+        "publish_ready": false,
+        "blocking_codes": [
+          "L2_LOGO_INTEGRITY",
+          "L2_COPY_TEXT_LEGIBILITY"
+        ],
+        "warn_codes": [
+          "L0_LUFS_WARN",
+          "L1_LOGO_UNVERIFIED_OR_MODIFIED"
+        ],
+        "preflight_checks": [],
+        "metrics_summary": {
+          "width": 960,
+          "height": 960,
+          "fps": 24.0,
+          "duration_sec": 5.042,
+          "aspect_ratio": "1:1",
+          "video_codec": "h264",
+          "has_audio_stream": true,
+          "integrated_lufs": -21.38,
+          "true_peak_dbtp": -9.18,
+          "loudness_range_lu": 1.8,
+          "audio_noise_bed_flag": null,
+          "hud_overlay_px": 0,
+          "hud_overlay_ratio": 0.0,
+          "logo_in_hud": false,
+          "logo_detected": false,
+          "logo_ncc_max": 0.5165,
+          "logo_color_de2000": 31.56,
+          "material_aware_de2000": 8.94,
+          "off_brand_chroma_ratio": 0.0166,
+          "watermark_detected": null,
+          "max_mid_freeze_sec": null
+        },
+        "l2_evidence": [
+          {
+            "t_start": 3.5,
+            "t_end": 5.0,
+            "defect_code": "L2_LOGO_INTEGRITY",
+            "observation_vi": "Logo chính thức bị AI vẽ lại (Day 3 NCC=0.52)."
+          },
+          {
+            "t_start": 0.0,
+            "t_end": 5.0,
+            "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+            "observation_vi": "Thiếu dòng CTA bắt buộc 'GIFT BOX 20% OFF'."
+          }
+        ],
+        "l2_summary_vi": "Thiếu CTA bắt buộc, logo bị vẽ lại và âm lượng hơi nhỏ (-21.38 LUFS)."
+      },
+      "route_status": "APPLY_REPAIRS",
+      "planned_actions": [
+        {
+          "tier": 1,
+          "action_id": "REPAIR_LOUDNORM_2PASS",
+          "target_codes": [
+            "L0_LUFS_WARN"
+          ],
+          "cost_estimate_cr": 0.0,
+          "description_vi": "Chuẩn hóa âm lượng 2-pass ffmpeg loudnorm (EBU R128: -16.0 LUFS, -1.5 dBTP).",
+          "params": {
+            "target_lufs": -16.0,
+            "target_tp": -1.5,
+            "target_lra": 7.0
+          }
+        },
+        {
+          "tier": 1,
+          "action_id": "REPAIR_CANONICAL_ENDCARD",
+          "target_codes": [
+            "L2_COPY_TEXT_LEGIBILITY",
+            "L2_LOGO_INTEGRITY"
+          ],
+          "cost_estimate_cr": 0.0,
+          "description_vi": "Thay đoạn kết 3.55s–5.0s bằng end-card chuẩn Oat Cream (#FAF5EC) ghép logo gốc + CTA pill nằm gọn trong Safe-Zone HUD.",
+          "params": {
+            "broll_end_sec": 3.55,
+            "fade_sec": 0.3
+          }
+        }
+      ],
+      "executed_ops": [],
+      "credits_cr": 0.0
+    },
+    {
+      "iteration": 1,
+      "timestamp": "2026-12-24T10:18:45+07:00",
+      "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE02_R3_raw_B3/iter1_repaired.mp4",
+      "ffprobe": {
+        "width": 960,
+        "height": 960,
+        "fps": 24.0,
+        "duration_sec": 5.0833,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "has_audio": true,
+        "audio_codec": "aac",
+        "sample_rate": 48000
+      },
+      "executed_ops": [
+        {
+          "action_id": "REPAIR_CANONICAL_ENDCARD",
+          "tier": 1,
+          "result": {
+            "op": "REPAIR_CANONICAL_ENDCARD",
+            "transition": "dip_to_oat_cream",
+            "dip_color": "#FAF5EC",
+            "dip_out_sec": 0.12,
+            "dip_in_sec": 0.12,
+            "dip_out_start_sec": 3.43,
+            "broll_end_sec": 3.55,
+            "card_start_sec": 3.592,
+            "solid_hold_sec": 0.042,
+            "fade_sec": 0.12,
+            "total_duration_sec": 5.042,
+            "resolution": "960x960",
+            "fps": 24.0,
+            "endcard": {
+              "endcard_png": "/var/folders/xr/_ssn3grn67s21h8vtmdhxjhw0000gn/T/vr_endcard_krnwhd86/endcard.png",
+              "safe_box_px": [
+                86,
+                86,
+                874,
+                874
+              ],
+              "logo_bbox_px": [
+                260,
+                300,
+                701,
+                465
+              ],
+              "cta_pill_bbox_px": [
+                150,
+                550,
+                810,
+                660
+              ],
+              "cta_text": "GIFT BOX 20% OFF",
+              "font_size_px": 57
+            }
+          }
+        },
+        {
+          "action_id": "REPAIR_LOUDNORM_2PASS",
+          "tier": 1,
+          "result": {
+            "op": "REPAIR_LOUDNORM_2PASS",
+            "measured_input_i": "-21.42",
+            "measured_input_tp": "-9.20",
+            "target_lufs": -16.0,
+            "target_tp": -1.5
+          }
+        }
+      ],
+      "repair_runtime_sec": 0.965,
+      "detection": {
+        "clip_id": "CASE02_R3_raw_B3_iter1",
+        "brief_id": "B3",
+        "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE02_R3_raw_B3/iter1_repaired.mp4",
+        "l0_status": "PASS",
+        "l1_status": "WARN",
+        "l2_status": "NOT_RUN",
+        "machine_decision": "Ship",
+        "publish_ready": true,
+        "blocking_codes": [],
+        "warn_codes": [
+          "L1_TEMPORAL_FLICKER_WARN"
+        ],
+        "preflight_checks": [],
+        "metrics_summary": {
+          "width": 960,
+          "height": 960,
+          "fps": 24.0,
+          "duration_sec": 5.083,
+          "aspect_ratio": "1:1",
+          "video_codec": "h264",
+          "has_audio_stream": true,
+          "integrated_lufs": -16.03,
+          "true_peak_dbtp": -3.84,
+          "loudness_range_lu": 1.8,
+          "audio_noise_bed_flag": null,
+          "hud_overlay_px": 0,
+          "hud_overlay_ratio": 0.0,
+          "logo_in_hud": false,
+          "logo_detected": true,
+          "logo_ncc_max": 0.8705,
+          "logo_color_de2000": 0.86,
+          "material_aware_de2000": 7.11,
+          "off_brand_chroma_ratio": 0.0125,
+          "watermark_detected": null,
+          "max_mid_freeze_sec": null
+        },
+        "l2_evidence": [],
+        "l2_summary_vi": null
+      },
+      "route_status": "PASS_CLEAN",
+      "planned_actions": [],
+      "credits_cr": 0.0
+    }
+  ]
+}

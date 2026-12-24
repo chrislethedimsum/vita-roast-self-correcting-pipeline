@@ -1,0 +1,1211 @@
+{
+  "schema_version": "1.1.0",
+  "generated_at": "2026-12-24T10:34:53+07:00",
+  "challenge": "Day 4 — Option A: Self-Correcting Branded Video Pipeline (Vita Roast)",
+  "total_credits_spent_day4_cr": 7920.3,
+  "critic_benchmark_summary": {
+    "n_real_clips": 15,
+    "human_rater_id": "phuc",
+    "day3_static_8frame": {
+      "n": 15,
+      "binary_confusion_matrix": {
+        "tp": 2,
+        "fp": 8,
+        "tn": 4,
+        "fn": 1,
+        "positive_class": "Ship"
+      },
+      "confusion_matrix_3x3_rows_human_cols_machine": {
+        "Ship": {
+          "Ship": 2,
+          "Fix": 1,
+          "Reject": 0
+        },
+        "Fix": {
+          "Ship": 5,
+          "Fix": 2,
+          "Reject": 0
+        },
+        "Reject": {
+          "Ship": 3,
+          "Fix": 2,
+          "Reject": 0
+        }
+      },
+      "ship_precision": {
+        "k": 2,
+        "n": 10,
+        "rate": 0.2,
+        "ci95": [
+          0.0567,
+          0.5098
+        ]
+      },
+      "ship_recall": {
+        "k": 2,
+        "n": 3,
+        "rate": 0.6667,
+        "ci95": [
+          0.2077,
+          0.9385
+        ]
+      },
+      "specificity": {
+        "k": 4,
+        "n": 12,
+        "rate": 0.3333,
+        "ci95": [
+          0.1381,
+          0.6094
+        ]
+      },
+      "false_positive_rate": {
+        "k": 8,
+        "n": 12,
+        "rate": 0.6667,
+        "ci95": [
+          0.3906,
+          0.8619
+        ]
+      },
+      "npv": {
+        "k": 4,
+        "n": 5,
+        "rate": 0.8,
+        "ci95": [
+          0.3755,
+          0.9638
+        ]
+      },
+      "binary_accuracy": {
+        "k": 6,
+        "n": 15,
+        "rate": 0.4,
+        "ci95": [
+          0.1982,
+          0.6425
+        ]
+      },
+      "f1_ship": 0.3077,
+      "exact_3way_agreement": {
+        "k": 4,
+        "n": 15,
+        "rate": 0.2667,
+        "ci95": [
+          0.109,
+          0.5195
+        ]
+      },
+      "cohen_kappa_binary_ship": {
+        "value": 0.0,
+        "ci95_bootstrap": [
+          -0.3636,
+          0.3077
+        ],
+        "valid_bootstraps": 2000,
+        "boots_dropped": 0
+      },
+      "cohen_kappa_3way_unweighted": {
+        "value": -0.0312,
+        "ci95_bootstrap": [
+          -0.3,
+          0.2258
+        ],
+        "valid_bootstraps": 2000,
+        "boots_dropped": 0
+      },
+      "cohen_kappa_3way_linear_weighted": {
+        "value": 0.0,
+        "ci95_bootstrap": [
+          -0.2353,
+          0.2029
+        ],
+        "valid_bootstraps": 2000,
+        "boots_dropped": 0
+      }
+    },
+    "day4_8fps_raw_vlm": {
+      "n": 15,
+      "binary_confusion_matrix": {
+        "tp": 1,
+        "fp": 2,
+        "tn": 10,
+        "fn": 2,
+        "positive_class": "Ship"
+      },
+      "confusion_matrix_3x3_rows_human_cols_machine": {
+        "Ship": {
+          "Ship": 1,
+          "Fix": 2,
+          "Reject": 0
+        },
+        "Fix": {
+          "Ship": 2,
+          "Fix": 1,
+          "Reject": 4
+        },
+        "Reject": {
+          "Ship": 0,
+          "Fix": 1,
+          "Reject": 4
+        }
+      },
+      "ship_precision": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333,
+        "ci95": [
+          0.0615,
+          0.7923
+        ]
+      },
+      "ship_recall": {
+        "k": 1,
+        "n": 3,
+        "rate": 0.3333,
+        "ci95": [
+          0.0615,
+          0.7923
+        ]
+      },
+      "specificity": {
+        "k": 10,
+        "n": 12,
+        "rate": 0.8333,
+        "ci95": [
+          0.552,
+          0.953
+        ]
+      },
+      "false_positive_rate": {
+        "k": 2,
+        "n": 12,
+        "rate": 0.1667,
+        "ci95": [
+          0.047,
+          0.448
+        ]
+      },
+      "npv": {
+        "k": 10,
+        "n": 12,
+        "rate": 0.8333,
+        "ci95": [
+          0.552,
+          0.953
+        ]
+      },
+      "binary_accuracy": {
+        "k": 11,
+        "n": 15,
+        "rate": 0.7333,
+        "ci95": [
+          0.4805,
+          0.891
+        ]
+      },
+      "f1_ship": 0.3333,
+      "exact_3way_agreement": {
+        "k": 6,
+        "n": 15,
+        "rate": 0.4,
+        "ci95": [
+          0.1982,
+          0.6425
+        ]
+      },
+      "cohen_kappa_binary_ship": {
+        "value": 0.1667,
+        "ci95_bootstrap": [
+          -0.25,
+          0.7059
+        ],
+        "valid_bootstraps": 1991,
+        "boots_dropped": 9
+      },
+      "cohen_kappa_3way_unweighted": {
+        "value": 0.0878,
+        "ci95_bootstrap": [
+          -0.25,
+          0.4231
+        ],
+        "valid_bootstraps": 2000,
+        "boots_dropped": 0
+      },
+      "cohen_kappa_3way_linear_weighted": {
+        "value": 0.2781,
+        "ci95_bootstrap": [
+          -0.0773,
+          0.5673
+        ],
+        "valid_bootstraps": 2000,
+        "boots_dropped": 0
+      }
+    },
+    "day4_8fps_clean_l1_l2": {
+      "n": 15,
+      "binary_confusion_matrix": {
+        "tp": 2,
+        "fp": 2,
+        "tn": 10,
+        "fn": 1,
+        "positive_class": "Ship"
+      },
+      "confusion_matrix_3x3_rows_human_cols_machine": {
+        "Ship": {
+          "Ship": 2,
+          "Fix": 1,
+          "Reject": 0
+        },
+        "Fix": {
+          "Ship": 2,
+          "Fix": 2,
+          "Reject": 3
+        },
+        "Reject": {
+          "Ship": 0,
+          "Fix": 1,
+          "Reject": 4
+        }
+      },
+      "ship_precision": {
+        "k": 2,
+        "n": 4,
+        "rate": 0.5,
+        "ci95": [
+          0.15,
+          0.85
+        ]
+      },
+      "ship_recall": {
+        "k": 2,
+        "n": 3,
+        "rate": 0.6667,
+        "ci95": [
+          0.2077,
+          0.9385
+        ]
+      },
+      "specificity": {
+        "k": 10,
+        "n": 12,
+        "rate": 0.8333,
+        "ci95": [
+          0.552,
+          0.953
+        ]
+      },
+      "false_positive_rate": {
+        "k": 2,
+        "n": 12,
+        "rate": 0.1667,
+        "ci95": [
+          0.047,
+          0.448
+        ]
+      },
+      "npv": {
+        "k": 10,
+        "n": 11,
+        "rate": 0.9091,
+        "ci95": [
+          0.6226,
+          0.9838
+        ]
+      },
+      "binary_accuracy": {
+        "k": 12,
+        "n": 15,
+        "rate": 0.8,
+        "ci95": [
+          0.5481,
+          0.9295
+        ]
+      },
+      "f1_ship": 0.5714,
+      "exact_3way_agreement": {
+        "k": 8,
+        "n": 15,
+        "rate": 0.5333,
+        "ci95": [
+          0.3012,
+          0.7519
+        ]
+      },
+      "cohen_kappa_binary_ship": {
+        "value": 0.4444,
+        "ci95_bootstrap": [
+          -0.125,
+          1.0
+        ],
+        "valid_bootstraps": 1991,
+        "boots_dropped": 9
+      },
+      "cohen_kappa_3way_unweighted": {
+        "value": 0.3,
+        "ci95_bootstrap": [
+          -0.0976,
+          0.6667
+        ],
+        "valid_bootstraps": 2000,
+        "boots_dropped": 0
+      },
+      "cohen_kappa_3way_linear_weighted": {
+        "value": 0.4503,
+        "ci95_bootstrap": [
+          0.0571,
+          0.7399
+        ],
+        "valid_bootstraps": 2000,
+        "boots_dropped": 0
+      }
+    },
+    "day3_8_false_positives_audit": {
+      "caught_total": 6,
+      "of_total": 8,
+      "caught_temporal_physics_7": 5,
+      "of_temporal_physics_7": 7
+    },
+    "cpprv_by_version": {
+      "legacy": {
+        "clips": 1,
+        "total_credits_cr": 2500.0,
+        "day3_ship": 0,
+        "day3_cpprv_cr": null,
+        "day4_raw_ship": 0,
+        "day4_raw_cpprv_cr": null,
+        "day4_clean_ship": 0,
+        "day4_clean_cpprv_cr": null,
+        "human_ship": 0,
+        "human_cpprv_cr": null
+      },
+      "model_bench": {
+        "clips": 5,
+        "total_credits_cr": 16656.5,
+        "day3_ship": 5,
+        "day3_cpprv_cr": 3331.3,
+        "day4_raw_ship": 2,
+        "day4_raw_cpprv_cr": 8328.2,
+        "day4_clean_ship": 2,
+        "day4_clean_cpprv_cr": 8328.2,
+        "human_ship": 0,
+        "human_cpprv_cr": null
+      },
+      "raw_nosandbox": {
+        "clips": 3,
+        "total_credits_cr": 13374.5,
+        "day3_ship": 0,
+        "day3_cpprv_cr": null,
+        "day4_raw_ship": 0,
+        "day4_raw_cpprv_cr": null,
+        "day4_clean_ship": 0,
+        "day4_clean_cpprv_cr": null,
+        "human_ship": 1,
+        "human_cpprv_cr": 13374.5
+      },
+      "v1": {
+        "clips": 3,
+        "total_credits_cr": 13377.6,
+        "day3_ship": 2,
+        "day3_cpprv_cr": 6688.8,
+        "day4_raw_ship": 0,
+        "day4_raw_cpprv_cr": null,
+        "day4_clean_ship": 0,
+        "day4_clean_cpprv_cr": null,
+        "human_ship": 0,
+        "human_cpprv_cr": null
+      },
+      "v2": {
+        "clips": 3,
+        "total_credits_cr": 12263.4,
+        "day3_ship": 3,
+        "day3_cpprv_cr": 4087.8,
+        "day4_raw_ship": 1,
+        "day4_raw_cpprv_cr": 12263.4,
+        "day4_clean_ship": 2,
+        "day4_clean_cpprv_cr": 6131.7,
+        "human_ship": 2,
+        "human_cpprv_cr": 6131.7
+      }
+    }
+  },
+  "reverify_tier1_summary": {
+    "n_checked": 4,
+    "ship_count": 0,
+    "fix_count": 4,
+    "reject_count": 0
+  },
+  "reverify_tier2_summary": {
+    "present": true,
+    "n_checked": 2,
+    "ship_count": 1,
+    "fix_count": 1,
+    "reject_count": 0
+  },
+  "cases": [
+    {
+      "case_id": "CASE01_R2_raw_B2",
+      "brief_id": "B2",
+      "final_status": "PASS_AUTO_REPAIRED",
+      "total_runtime_sec": 12.771,
+      "total_credits_cr": 0.0,
+      "iter_count": 2,
+      "iter0_l0": "FAIL",
+      "iter0_l1": "WARN",
+      "iter0_l2": "FAIL",
+      "iter0_blocking_codes": [
+        "L0_LUFS_FAIL",
+        "L2_LOGO_INTEGRITY"
+      ],
+      "iter0_warn_codes": [
+        "L1_LOGO_UNVERIFIED_OR_MODIFIED"
+      ],
+      "iter0_metrics": {
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "duration_sec": 5.042,
+        "aspect_ratio": "16:9",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -26.84,
+        "true_peak_dbtp": -3.09,
+        "loudness_range_lu": 1.1,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": false,
+        "logo_ncc_max": 0.5189,
+        "logo_color_de2000": 29.64,
+        "material_aware_de2000": 10.57,
+        "off_brand_chroma_ratio": 0.0045,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "actions_taken": [
+        "REPAIR_CANONICAL_ENDCARD",
+        "REPAIR_LOUDNORM_2PASS"
+      ],
+      "final_l0": "PASS",
+      "final_l1": "WARN",
+      "final_blocking_codes": [],
+      "final_metrics": {
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "duration_sec": 5.083,
+        "aspect_ratio": "16:9",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.45,
+        "true_peak_dbtp": -1.46,
+        "loudness_range_lu": 1.5,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.9799,
+        "logo_color_de2000": 0.49,
+        "material_aware_de2000": 8.62,
+        "off_brand_chroma_ratio": 0.0031,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE01_R2_raw_B2/iter1_repaired.mp4",
+      "post_repair_8fps_critic": {
+        "case_id": "CASE01_R2_raw_B2",
+        "verdict": "Fix",
+        "defect_codes": [
+          "L2_LOGO_INTEGRITY"
+        ],
+        "transition_smooth_ok": true,
+        "audio_pleasant_ok": true,
+        "endcard_exact_ok": true,
+        "residual_broll_defects_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) đã triệt tiêu hoàn toàn lỗi L2_TRANSITION_OVERLAP: B-roll mờ dần qua nền kem (0.00s–3.42s nguyên vẹn, fade-out tại ~3.46s–3.50s), nghỉ thuần màu #FAF5EC trong khoảng ~3.54s–3.67s rồi fade-in end-card chuẩn từ ~3.71s–3.79s, không hề chồng hai logo. Tuy nhiên đoạn B-roll gốc vẫn còn sót logo giả kiểu chữ nghiêng/serif \"Vita Roast\" (pill xanh thiếu viền cam đồng, hạt cà phê đặt chéo không vòng tròn/vạch dọc, thiếu \"ROASTED DAILY\") đóng cứng ở góc trên trái suốt 0.00s–3.50s; riêng frame fade-out 3.50s lộ rất mờ vài nét chữ \"TED D\" của end-card cũ nằm sẵn cuối source gốc (không chồng với end-card mới). Vật lý rót V60, bọt bloom và hơi nước tự nhiên; đáy bình bị crop khi zoom-in sau 0.75s. Âm thanh guitar mộc + tiếng rót êm mượt (2 tiếng gõ nhẹ gỗ/gốm quanh ~4.0s–4.2s), không rè/vỡ/nổ tiếng.",
+        "timestamped_evidence": [
+          {
+            "t_start": 0.0,
+            "t_end": 3.5,
+            "defect_code": "L2_LOGO_INTEGRITY",
+            "observation_vi": "Logo giả \"Vita Roast\" kiểu chữ nghiêng/serif (thiếu viền cam, thiếu vòng tròn bao hạt cà phê, thiếu vạch dọc và phụ đề ROASTED DAILY) vẫn nằm cố định ở góc trên trái suốt đoạn B-roll cho tới khi fade về nền kem."
+          },
+          {
+            "t_start": 3.54,
+            "t_end": 3.67,
+            "defect_code": "NONE_TRANSITION_CHECK",
+            "observation_vi": "Kiểm chứng dip-to-Oat-Cream (#FAF5EC): frame thuần kem sạch tuyệt đối, không còn ghosting hay chồng chéo hai logo/chữ cũ–mới. L2_TRANSITION_OVERLAP đã được xử lý triệt để (riêng frame fade-out 3.50s thoáng thấy chữ mờ \"TED D\" của source gốc trước khi tắt hẳn về kem)."
+          }
+        ],
+        "summary_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) đã xóa sạch lỗi chồng logo/chữ (L2_TRANSITION_OVERLAP), end-card 3.79s–4.88s đúng tuyệt đối logo gốc và sắc nét chữ ROASTED DAILY, âm thanh mượt dễ chịu. Vẫn cần Fix trung thực vì B-roll 0.00s–3.50s còn đóng cứng logo giả \"Vita Roast\"."
+      }
+    },
+    {
+      "case_id": "CASE02_R3_raw_B3",
+      "brief_id": "B3",
+      "final_status": "PASS_AUTO_REPAIRED",
+      "total_runtime_sec": 19.081,
+      "total_credits_cr": 0.0,
+      "iter_count": 2,
+      "iter0_l0": "WARN",
+      "iter0_l1": "WARN",
+      "iter0_l2": "FAIL",
+      "iter0_blocking_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "iter0_warn_codes": [
+        "L0_LUFS_WARN",
+        "L1_LOGO_UNVERIFIED_OR_MODIFIED"
+      ],
+      "iter0_metrics": {
+        "width": 960,
+        "height": 960,
+        "fps": 24.0,
+        "duration_sec": 5.042,
+        "aspect_ratio": "1:1",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -21.38,
+        "true_peak_dbtp": -9.18,
+        "loudness_range_lu": 1.8,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": false,
+        "logo_ncc_max": 0.5165,
+        "logo_color_de2000": 31.56,
+        "material_aware_de2000": 8.94,
+        "off_brand_chroma_ratio": 0.0166,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "actions_taken": [
+        "REPAIR_CANONICAL_ENDCARD",
+        "REPAIR_LOUDNORM_2PASS"
+      ],
+      "final_l0": "PASS",
+      "final_l1": "WARN",
+      "final_blocking_codes": [],
+      "final_metrics": {
+        "width": 960,
+        "height": 960,
+        "fps": 24.0,
+        "duration_sec": 5.083,
+        "aspect_ratio": "1:1",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.03,
+        "true_peak_dbtp": -3.84,
+        "loudness_range_lu": 1.8,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.8705,
+        "logo_color_de2000": 0.86,
+        "material_aware_de2000": 7.11,
+        "off_brand_chroma_ratio": 0.0125,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE02_R3_raw_B3/iter1_repaired.mp4",
+      "post_repair_8fps_critic": {
+        "case_id": "CASE02_R3_raw_B3",
+        "verdict": "Fix",
+        "defect_codes": [
+          "L2_LOGO_INTEGRITY",
+          "L2_COPY_TEXT_LEGIBILITY"
+        ],
+        "transition_smooth_ok": true,
+        "audio_pleasant_ok": true,
+        "endcard_exact_ok": true,
+        "residual_broll_defects_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) mượt và đã triệt tiêu hoàn toàn lỗi L2_TRANSITION_OVERLAP: fade-out tại ~3.46s–3.50s, nghỉ thuần nền kem #FAF5EC trong ~3.54s–3.67s, rồi fade-in end-card chuẩn từ ~3.71s–3.79s (không chồng logo giả, chữ trùng hay nhãn túi). Tuy nhiên đoạn 0.00s–3.50s vẫn còn 3 lỗi đóng cứng nghiêm trọng: (1) logo pill giả phía trên giữa (thiếu viền cam đồng, hạt cà phê trơn không vòng tròn/vạch chia, thiếu \"ROASTED DAILY\"); (2) chữ \"VITA ROAST\" trắng lớn lặp lại fade-in ở cạnh dưới hộp từ 0.75s–0.88s đến 3.50s; (3) nhãn túi cà phê kraft in chữ AI méo/sai (trông như \"VITARUST\"/\"VITARDST\" viết dính nhau, dòng phụ và chữ mô tả li ti nhòe không đọc được). Khói nóng từ cốc tự nhiên, nhạc hộp nhạc Giáng sinh êm mượt xuyên suốt, không pop/click.",
+        "timestamped_evidence": [
+          {
+            "t_start": 0.0,
+            "t_end": 3.5,
+            "defect_code": "L2_LOGO_INTEGRITY",
+            "observation_vi": "Pill logo giả \"VITA ROAST\" phía trên giữa thiếu viền cam đồng, icon hạt cà phê trơn không vòng tròn/vạch chia và thiếu dòng ROASTED DAILY."
+          },
+          {
+            "t_start": 0.0,
+            "t_end": 3.5,
+            "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+            "observation_vi": "Nhãn trên túi cà phê kraft trong hộp quà chứa chữ AI giả/méo (\"VITARUST\"/\"VITARDST\" viết dính nhau, chữ phụ và mô tả li ti mờ nhòe hoàn toàn không đọc được)."
+          },
+          {
+            "t_start": 0.75,
+            "t_end": 3.5,
+            "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+            "observation_vi": "Chữ trắng lớn \"VITA ROAST\" fade-in từ ~0.75s–0.88s và nằm cố định ở cạnh dưới hộp tới lúc tắt về kem, gây trùng lặp tên thương hiệu với pill phía trên."
+          },
+          {
+            "t_start": 3.54,
+            "t_end": 3.67,
+            "defect_code": "NONE_TRANSITION_CHECK",
+            "observation_vi": "Kiểm chứng dip-to-Oat-Cream (#FAF5EC): khoảng nghỉ thuần kem hoàn toàn sạch, không còn chồng logo cũ/mới, chữ trùng hay nhãn túi khi sang end-card. L2_TRANSITION_OVERLAP đã được xử lý triệt để."
+          }
+        ],
+        "summary_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) đã triệt tiêu hoàn toàn L2_TRANSITION_OVERLAP; end-card 3.79s–5.00s chuẩn logo gốc, rõ chữ GIFT BOX 20% OFF và nhạc nền lễ hội êm tai. Vẫn cần Fix trung thực vì B-roll 0.00s–3.50s giữ nguyên logo giả, chữ trùng \"VITA ROAST\" và nhãn túi AI pseudo-text."
+      }
+    },
+    {
+      "case_id": "CASE03_R1_raw_B1",
+      "brief_id": "B1",
+      "final_status": "ESCALATED_TO_HUMAN",
+      "total_runtime_sec": 25.626,
+      "total_credits_cr": 0.0,
+      "iter_count": 2,
+      "iter0_l0": "PASS",
+      "iter0_l1": "FAIL",
+      "iter0_l2": "NOT_RUN",
+      "iter0_blocking_codes": [
+        "ASSET_RATIO_GT_2_5",
+        "L1_LOGO_SAFEZONE_OR_MARGIN",
+        "L1_SAFEZONE_COLLISION"
+      ],
+      "iter0_warn_codes": [
+        "L1_PALETTE_WARN"
+      ],
+      "iter0_metrics": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.042,
+        "aspect_ratio": "9:16",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.62,
+        "true_peak_dbtp": -3.82,
+        "loudness_range_lu": 0.8,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": true,
+        "logo_detected": true,
+        "logo_ncc_max": 0.702,
+        "logo_color_de2000": 3.55,
+        "material_aware_de2000": 9.21,
+        "off_brand_chroma_ratio": 0.1214,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "actions_taken": [
+        "PREFLIGHT_PAD_LOGO",
+        "REPAIR_CANONICAL_ENDCARD"
+      ],
+      "final_l0": "PASS",
+      "final_l1": "FAIL",
+      "final_blocking_codes": [
+        "L1_LOGO_SAFEZONE_OR_MARGIN",
+        "L1_SAFEZONE_COLLISION"
+      ],
+      "final_metrics": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.042,
+        "aspect_ratio": "9:16",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.82,
+        "true_peak_dbtp": -3.83,
+        "loudness_range_lu": 1.1,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": true,
+        "logo_detected": true,
+        "logo_ncc_max": 0.7011,
+        "logo_color_de2000": 3.64,
+        "material_aware_de2000": 7.55,
+        "off_brand_chroma_ratio": 0.0812,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE03_R1_raw_B1/iter1_repaired.mp4",
+      "post_repair_8fps_critic": null
+    },
+    {
+      "case_id": "CASE03B_P02_SAFEZONE_REPAIR",
+      "brief_id": "B1",
+      "final_status": "PASS_AUTO_REPAIRED",
+      "total_runtime_sec": 23.004,
+      "total_credits_cr": 0.0,
+      "iter_count": 2,
+      "iter0_l0": "PASS",
+      "iter0_l1": "FAIL",
+      "iter0_l2": "NOT_RUN",
+      "iter0_blocking_codes": [
+        "L1_SAFEZONE_COLLISION"
+      ],
+      "iter0_warn_codes": [],
+      "iter0_metrics": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.0,
+        "aspect_ratio": "9:16",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.03,
+        "true_peak_dbtp": -2.74,
+        "loudness_range_lu": 1.3,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 1446,
+        "hud_overlay_ratio": 0.0154,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.73,
+        "logo_color_de2000": 1.62,
+        "material_aware_de2000": 6.17,
+        "off_brand_chroma_ratio": 0.0321,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "actions_taken": [
+        "REPAIR_CANONICAL_ENDCARD"
+      ],
+      "final_l0": "PASS",
+      "final_l1": "PASS",
+      "final_blocking_codes": [],
+      "final_metrics": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.0,
+        "aspect_ratio": "9:16",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.38,
+        "true_peak_dbtp": -2.84,
+        "loudness_range_lu": 2.0,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.7252,
+        "logo_color_de2000": 1.79,
+        "material_aware_de2000": 3.77,
+        "off_brand_chroma_ratio": 0.0257,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE03B_P02_SAFEZONE_REPAIR/iter1_repaired.mp4",
+      "post_repair_8fps_critic": {
+        "case_id": "CASE03B_P02_SAFEZONE_REPAIR",
+        "verdict": "Fix",
+        "defect_codes": [
+          "L2_COPY_TEXT_LEGIBILITY",
+          "L2_SAFE_ZONE_OVERLAY"
+        ],
+        "transition_smooth_ok": true,
+        "audio_pleasant_ok": true,
+        "endcard_exact_ok": true,
+        "residual_broll_defects_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) rất sạch và đã triệt tiêu hoàn toàn lỗi L2_TRANSITION_OVERLAP: fade-out mượt tại ~3.46s–3.50s, nghỉ thuần màu #FAF5EC trong ~3.54s–3.67s, rồi fade-in end-card chuẩn từ ~3.71s–3.79s (không chồng hai logo hay ba CTA cùng lúc). Tuy nhiên đoạn 0.00s–3.50s vẫn giữ nguyên các lỗi đóng cứng trong B-roll: logo pill phía trên đúng mẫu chuẩn nhưng đè trực tiếp lên miệng ly và đá viên; pill cam \"ORDER NOW · VITAROAST.VN\" cắt ngang thân ly dưới; banner xanh lớn viền cam \"ORDER NOW!\" vẫn chiếm trọn vùng safe-zone đáy TikTok và lặp thông điệp sát ngay dưới pill cam. Vật lý rót cold brew sạch (không nhỏ giọt trước 0.75s, mực nước dâng đều tới ~85–90% ở 3.38s), âm thanh guitar lo-fi + tiếng rót mượt, không pop/click.",
+        "timestamped_evidence": [
+          {
+            "t_start": 0.0,
+            "t_end": 3.5,
+            "defect_code": "L2_SAFE_ZONE_OVERLAY",
+            "observation_vi": "Banner chữ nhật xanh đậm viền cam \"ORDER NOW!\" cỡ lớn chiếm vùng safe-zone đáy TikTok suốt B-roll; logo chuẩn và pill cam cũng đè trực tiếp lên miệng ly, đá viên và thân ly sản phẩm."
+          },
+          {
+            "t_start": 0.0,
+            "t_end": 3.5,
+            "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+            "observation_vi": "Hai CTA chồng sát và trùng thông điệp suốt 0.00s–3.50s: pill cam \"ORDER NOW · VITAROAST.VN\" nằm ngay phía trên banner xanh lớn \"ORDER NOW!\"."
+          },
+          {
+            "t_start": 3.54,
+            "t_end": 3.67,
+            "defect_code": "NONE_TRANSITION_CHECK",
+            "observation_vi": "Kiểm chứng dip-to-Oat-Cream (#FAF5EC): khoảng nghỉ thuần kem sạch tuyệt đối, không còn chồng 2 logo hay 3 CTA khi chuyển sang end-card. L2_TRANSITION_OVERLAP đã được xử lý triệt để."
+          }
+        ],
+        "summary_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) đã triệt tiêu hoàn toàn L2_TRANSITION_OVERLAP; end-card 3.79s–5.00s chuẩn Oat Cream #FAF5EC, logo đúng mẫu và chữ ORDER NOW · VITAROAST.VN sắc nét gọn safe-zone, âm thanh mượt. Vẫn cần Fix trung thực vì B-roll 0.00s–3.50s chưa gỡ banner xanh \"ORDER NOW!\" trùng CTA và che safe-zone."
+      }
+    },
+    {
+      "case_id": "CASE04_P01_MUTE_AUDIO",
+      "brief_id": "B1",
+      "final_status": "PASS_AUTO_REPAIRED",
+      "total_runtime_sec": 25.252,
+      "total_credits_cr": 0.0,
+      "iter_count": 2,
+      "iter0_l0": "FAIL",
+      "iter0_l1": "PASS",
+      "iter0_l2": "NOT_RUN",
+      "iter0_blocking_codes": [
+        "L0_NO_AUDIO"
+      ],
+      "iter0_warn_codes": [],
+      "iter0_metrics": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.0,
+        "aspect_ratio": "9:16",
+        "video_codec": "h264",
+        "has_audio_stream": false,
+        "integrated_lufs": null,
+        "true_peak_dbtp": null,
+        "loudness_range_lu": null,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.7297,
+        "logo_color_de2000": 1.41,
+        "material_aware_de2000": 8.66,
+        "off_brand_chroma_ratio": 0.0321,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "actions_taken": [
+        "REPAIR_SYNTH_MUSIC_BED"
+      ],
+      "final_l0": "PASS",
+      "final_l1": "PASS",
+      "final_blocking_codes": [],
+      "final_metrics": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.0,
+        "aspect_ratio": "9:16",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.01,
+        "true_peak_dbtp": -5.99,
+        "loudness_range_lu": 0.9,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.7305,
+        "logo_color_de2000": 1.64,
+        "material_aware_de2000": 8.7,
+        "off_brand_chroma_ratio": 0.0321,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE04_P01_MUTE_AUDIO/iter1_repaired.mp4",
+      "post_repair_8fps_critic": {
+        "case_id": "CASE04_P01_MUTE_AUDIO",
+        "verdict": "Fix",
+        "defect_codes": [
+          "L2_ENDCARD_MISSING",
+          "L2_SAFE_ZONE_OVERLAY"
+        ],
+        "transition_smooth_ok": false,
+        "audio_pleasant_ok": true,
+        "endcard_exact_ok": false,
+        "residual_broll_defects_vi": "Bản sửa âm thanh rất tốt: nhạc điện tử/electric piano lo-fi ấm áp vang đều, mượt từ 0.00s–4.88s, không im lặng, không rè hay cắt cụt. Logo pill chuẩn sắc nét, chữ \"ORDER NOW · VITAROAST.VN\" chính xác và không có banner \"ORDER NOW!\" trùng lặp. Vật lý rót hợp lý (không rỏ giọt trước 0.75s, mực cà phê dâng liên tục tới gần miệng ly ở 4.50s–4.88s khi dòng rót thu hẹp dần, viên đá trên nhích lên nhẹ). Tuy nhiên video hoàn toàn không có chuyển cảnh và thiếu end-card chuẩn Oat Cream #FAF5EC ở 3.5s–5.0s; đồng thời logo và pill cam nằm đè trực tiếp lên miệng ly/thân ly suốt cả 5 giây.",
+        "timestamped_evidence": [
+          {
+            "t_start": 0.0,
+            "t_end": 4.88,
+            "defect_code": "L2_SAFE_ZONE_OVERLAY",
+            "observation_vi": "Logo pill VITA ROAST che trực tiếp miệng ly/viên đá phía trên và pill cam \"ORDER NOW · VITAROAST.VN\" cắt ngang thân ly dưới trong toàn bộ 5 giây video."
+          },
+          {
+            "t_start": 3.5,
+            "t_end": 4.88,
+            "defect_code": "L2_ENDCARD_MISSING",
+            "observation_vi": "Không có transition ở 3.3s–4.0s và hoàn toàn thiếu end-card chuẩn nền Oat Cream #FAF5EC; cảnh rót cold brew chạy thẳng đến frame cuối 4.875s."
+          }
+        ],
+        "summary_vi": "Phần sửa âm thanh đạt tốt (nhạc nền êm mượt, không lỗi), logo đúng chuẩn và chữ ORDER NOW · VITAROAST.VN rõ ràng, vật lý rót tự nhiên. Tuy nhiên vẫn cần Fix vì thiếu hoàn toàn end-card chuẩn Oat Cream #FAF5EC ở 3.5s–5.0s và các pill overlay che trực tiếp lên ly sản phẩm chính."
+      }
+    },
+    {
+      "case_id": "CASE05_P04_WATERMARK_ESCALATE",
+      "brief_id": "B2",
+      "final_status": "ESCALATED_TO_HUMAN",
+      "total_runtime_sec": 5.89,
+      "total_credits_cr": 0.0,
+      "iter_count": 1,
+      "iter0_l0": "PASS",
+      "iter0_l1": "FAIL",
+      "iter0_l2": "NOT_RUN",
+      "iter0_blocking_codes": [
+        "L1_CORNER_WATERMARK"
+      ],
+      "iter0_warn_codes": [],
+      "iter0_metrics": {
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "duration_sec": 5.0,
+        "aspect_ratio": "16:9",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.0,
+        "true_peak_dbtp": -3.74,
+        "loudness_range_lu": 1.6,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.8467,
+        "logo_color_de2000": 20.28,
+        "material_aware_de2000": 7.37,
+        "off_brand_chroma_ratio": 0.0,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "actions_taken": [
+        "ESCALATE_WATERMARK_NO_HACK"
+      ],
+      "final_l0": "PASS",
+      "final_l1": "FAIL",
+      "final_blocking_codes": [
+        "L1_CORNER_WATERMARK"
+      ],
+      "final_metrics": {
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "duration_sec": 5.0,
+        "aspect_ratio": "16:9",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.0,
+        "true_peak_dbtp": -3.74,
+        "loudness_range_lu": 1.6,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.8467,
+        "logo_color_de2000": 20.28,
+        "material_aware_de2000": 7.37,
+        "off_brand_chroma_ratio": 0.0,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE05_P04_WATERMARK_ESCALATE/iter0_input.mp4",
+      "post_repair_8fps_critic": null
+    },
+    {
+      "case_id": "CASE06_M5_PHYSICS",
+      "brief_id": "B2",
+      "final_status": "PASS_AUTO_REPAIRED",
+      "total_runtime_sec": 18.233,
+      "total_credits_cr": 4033.3,
+      "iter_count": 3,
+      "iter0_l0": "PASS",
+      "iter0_l1": "PASS",
+      "iter0_l2": "FAIL",
+      "iter0_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "iter0_warn_codes": [],
+      "iter0_metrics": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30.0,
+        "duration_sec": 5.0,
+        "aspect_ratio": "16:9",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -15.99,
+        "true_peak_dbtp": -3.84,
+        "loudness_range_lu": 0.6,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.8522,
+        "logo_color_de2000": 0.98,
+        "material_aware_de2000": 9.31,
+        "off_brand_chroma_ratio": 0.0225,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "actions_taken": [
+        "PREFLIGHT_PAD_LOGO",
+        "REPAIR_CANONICAL_ENDCARD",
+        "REPAIR_LOUDNORM_2PASS"
+      ],
+      "final_l0": "PASS",
+      "final_l1": "WARN",
+      "final_blocking_codes": [],
+      "final_metrics": {
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "duration_sec": 5.083,
+        "aspect_ratio": "16:9",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.96,
+        "true_peak_dbtp": -1.21,
+        "loudness_range_lu": 13.4,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.9761,
+        "logo_color_de2000": 0.49,
+        "material_aware_de2000": 7.12,
+        "off_brand_chroma_ratio": 0.0016,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE06_M5_PHYSICS/iter2_final.mp4",
+      "post_repair_8fps_critic": {
+        "case_id": "CASE06_M5_PHYSICS",
+        "verdict": "Ship",
+        "defect_codes": [],
+        "transition_smooth_ok": true,
+        "audio_pleasant_ok": true,
+        "endcard_exact_ok": true,
+        "physics_fixed_ok": true,
+        "residual_broll_defects_vi": "Không có lỗi chặn hay lỗi vật lý/thương hiệu trong B-roll 0.00s–3.50s (sạch hoàn toàn logo giả, chữ rác hay watermark). Ghi nhận nhỏ không chặn: tiếng nước rót/nhỏ giọt ASMR vẫn tiếp tục đều dưới nền end-card tĩnh trong khoảng ~3.55s–4.75s trước khi fade-out 0.35s cuối.",
+        "timestamped_evidence": [
+          {
+            "t_start": 0.0,
+            "t_end": 1.0,
+            "defect_code": "NONE_PHYSICS_CHECK",
+            "observation_vi": "Đạt vật lý nhân quả: bình thủy tinh trong suốt bên dưới V60 hoàn toàn khô ráo và rỗng 100%, bột cà phê khô, vòi ấm đứng yên chưa rót, không hề có giọt chảy sớm."
+          },
+          {
+            "t_start": 1.13,
+            "t_end": 2.25,
+            "defect_code": "NONE_PHYSICS_CHECK",
+            "observation_vi": "Nước nóng bắt đầu chảy từ vòi ấm lúc ~1.13s vào tâm bột cà phê, vùng ẩm và bọt bloom loang tự nhiên; bình thủy tinh vẫn khô ráo hoàn toàn trong khoảng ngấm nước (~1.25s độ trễ lọc thực tế)."
+          },
+          {
+            "t_start": 2.38,
+            "t_end": 3.5,
+            "defect_code": "NONE_PHYSICS_CHECK",
+            "observation_vi": "Chỉ sau khi nước bão hòa bột cà phê mới xuất hiện dòng cà phê màu hổ phách nhỏ xuống bình lúc ~2.38s–2.50s; mực cà phê dâng liên tục, gợn sóng đồng tâm và ánh sáng xuyên thủy tinh tự nhiên (kiểm chứng thêm regen_raw.mp4 tới 4.88s vẫn tăng đều tự nhiên). Không còn chữ/logo lỗi trong B-roll."
+          },
+          {
+            "t_start": 3.54,
+            "t_end": 5.1,
+            "defect_code": "NONE_ENDCARD_CHECK",
+            "observation_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) kiểm tra ở 24 FPS rất mượt: fade-out 3.46s–3.50s, nghỉ thuần kem #FAF5EC trong 3.54s–3.67s, fade-in 3.71s–3.79s, không chồng hình/ghosting. Logo chính thức VITA ROAST / ROASTED DAILY trùng khớp mẫu gốc và pill ROASTED DAILY sắc nét. Ghi nhận nhỏ: tiếng rót tiếp tục đến ~4.75s mới fade-out cuối."
+          }
+        ],
+        "summary_vi": "Ship — Sửa vật lý nhân quả thành công trọn vẹn: bình rỗng khô 100% suốt 0.00s–1.00s, nước chảy từ ~1.13s rồi mới nhỏ cà phê hổ phách từ ~2.38s–2.50s, mực nước dâng tự nhiên, B-roll sạch tuyệt đối. Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) mượt, logo chuẩn gốc và chữ ROASTED DAILY sắc nét, âm thanh ASMR sạch (chỉ còn ghi nhận nhỏ tiếng rót chạy dưới end-card tới ~4.75s)."
+      }
+    },
+    {
+      "case_id": "CASE07_B1_LIQUID",
+      "brief_id": "B1",
+      "final_status": "PASS_AUTO_REPAIRED",
+      "total_runtime_sec": 33.25,
+      "total_credits_cr": 3887.0,
+      "iter_count": 3,
+      "iter0_l0": "PASS",
+      "iter0_l1": "PASS",
+      "iter0_l2": "FAIL",
+      "iter0_blocking_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "iter0_warn_codes": [],
+      "iter0_metrics": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.0,
+        "aspect_ratio": "9:16",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -16.03,
+        "true_peak_dbtp": -2.74,
+        "loudness_range_lu": 1.3,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.7297,
+        "logo_color_de2000": 1.41,
+        "material_aware_de2000": 8.66,
+        "off_brand_chroma_ratio": 0.0321,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "actions_taken": [
+        "PREFLIGHT_PAD_LOGO",
+        "REPAIR_CANONICAL_ENDCARD",
+        "REPAIR_LOUDNORM_2PASS"
+      ],
+      "final_l0": "WARN",
+      "final_l1": "PASS",
+      "final_blocking_codes": [],
+      "final_metrics": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.083,
+        "aspect_ratio": "9:16",
+        "video_codec": "h264",
+        "has_audio_stream": true,
+        "integrated_lufs": -17.48,
+        "true_peak_dbtp": -0.86,
+        "loudness_range_lu": 2.0,
+        "audio_noise_bed_flag": null,
+        "hud_overlay_px": 0,
+        "hud_overlay_ratio": 0.0,
+        "logo_in_hud": false,
+        "logo_detected": true,
+        "logo_ncc_max": 0.6249,
+        "logo_color_de2000": 1.79,
+        "material_aware_de2000": 8.51,
+        "off_brand_chroma_ratio": 0.032,
+        "watermark_detected": null,
+        "max_mid_freeze_sec": null
+      },
+      "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE07_B1_LIQUID/iter2_final.mp4",
+      "post_repair_8fps_critic": {
+        "case_id": "CASE07_B1_LIQUID",
+        "verdict": "Fix",
+        "defect_codes": [
+          "L2_CAUSAL_PHYSICS_FAIL"
+        ],
+        "transition_smooth_ok": true,
+        "audio_pleasant_ok": true,
+        "endcard_exact_ok": true,
+        "physics_fixed_ok": false,
+        "residual_broll_defects_vi": "Đã cải thiện rõ rệt phần bảo toàn thể tích (mực cold brew dâng đều, tỷ lệ thuận với dòng rót và không còn chững mức khi đang rót mạnh) đồng thời B-roll sạch 100% không logo/chữ giả. Tuy nhiên chưa đạt kiểm định lực đẩy Ác-si-mét: cả 5 viên đá gần như đứng bất động/đóng băng ở cùng tọa độ dọc so với vành ly từ 0.00s tới 3.38s (và tới 4.88s trong regen_raw.mp4) khi mực nước dâng từ ~5% lên ~75–80% — không hề có độ nổi lên, nghiêng hay nhấp nhô tự nhiên. Ghi nhận phụ: dòng rót đã bắt đầu ngay từ 0.00s (không có 0.8s tĩnh ban đầu như prompt) và tiếng rót/ục nước ASMR khá lớn tiếp tục dưới end-card tĩnh trong ~3.55s–4.75s trước khi fade-out 0.35s cuối.",
+        "timestamped_evidence": [
+          {
+            "t_start": 0.0,
+            "t_end": 3.5,
+            "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+            "observation_vi": "Kiểm chứng ở cả 8 FPS và 1 FPS high-res trên regen_raw.mp4 (0.00s–4.88s): toàn bộ 5 viên đá (bao gồm 2 viên trên cùng trái/phải và viên kim cương giữa) bị giữ cứng tại đúng vị trí dọc tương đối so với sọc cổ ly trong suốt quá trình rót; mực cà phê chỉ dâng lên ngập qua các viên đá thay vì đẩy chúng nổi/nhấp nhô lên (chuyển động khung hình chỉ là zoom-in nhẹ toàn bộ ly). Mực nước thì dâng mượt tỷ lệ thuận (~5% -> ~75% ở 3.38s, tới ~80% khi dòng nhỏ dần dừng ở 4.88s trong regen_raw.mp4)."
+          },
+          {
+            "t_start": 0.0,
+            "t_end": 0.8,
+            "defect_code": "NONE_PHYSICS_NOTE",
+            "observation_vi": "Ghi nhận nhỏ: video mở đầu đã rót ngay với ~5% cà phê ở đáy thay vì giữ tĩnh ~20% trong 0.0s–0.8s như prompt."
+          },
+          {
+            "t_start": 3.54,
+            "t_end": 5.1,
+            "defect_code": "NONE_ENDCARD_CHECK",
+            "observation_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) kiểm tra ở 24 FPS mượt sạch: fade-out 3.46s–3.50s, nghỉ thuần kem 3.54s–3.67s, fade-in 3.71s–3.79s, không chồng hình/ghosting. Logo VITA ROAST / ROASTED DAILY đúng mẫu gốc, pill ORDER NOW · VITAROAST.VN sắc nét. Âm thanh rõ sạch không pop/click (ghi nhận nhỏ tiếng rót ục ục tiếp tục dưới end-card tới ~4.75s)."
+          }
+        ],
+        "summary_vi": "Fix (trung thực — sửa một phần): bảo toàn mực nước đã tiến bộ rõ rệt (dâng mượt tỷ lệ thuận, không chững khi rót mạnh, dòng thu nhỏ dừng gọn ở regen_raw.mp4), B-roll sạch hoàn toàn chữ/logo giả, chuyển cảnh dip-to-Oat-Cream và end-card ORDER NOW · VITAROAST.VN chuẩn xác. Vẫn chấm Fix (chưa Ship) vì cả 5 viên đá vẫn đứng yên/đóng băng dọc thành ly mà không nổi hay nhấp nhô khi mực cà phê dâng ngập (~5% → ~75–80%)."
+      }
+    }
+  ]
+}

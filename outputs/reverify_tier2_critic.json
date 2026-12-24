@@ -1,0 +1,76 @@
+{
+  "critic_role": "independent_post_repair_8fps",
+  "fps": 8,
+  "results": [
+    {
+      "case_id": "CASE06_M5_PHYSICS",
+      "verdict": "Ship",
+      "defect_codes": [],
+      "transition_smooth_ok": true,
+      "audio_pleasant_ok": true,
+      "endcard_exact_ok": true,
+      "physics_fixed_ok": true,
+      "residual_broll_defects_vi": "Không có lỗi chặn hay lỗi vật lý/thương hiệu trong B-roll 0.00s–3.50s (sạch hoàn toàn logo giả, chữ rác hay watermark). Ghi nhận nhỏ không chặn: tiếng nước rót/nhỏ giọt ASMR vẫn tiếp tục đều dưới nền end-card tĩnh trong khoảng ~3.55s–4.75s trước khi fade-out 0.35s cuối.",
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 1.0,
+          "defect_code": "NONE_PHYSICS_CHECK",
+          "observation_vi": "Đạt vật lý nhân quả: bình thủy tinh trong suốt bên dưới V60 hoàn toàn khô ráo và rỗng 100%, bột cà phê khô, vòi ấm đứng yên chưa rót, không hề có giọt chảy sớm."
+        },
+        {
+          "t_start": 1.13,
+          "t_end": 2.25,
+          "defect_code": "NONE_PHYSICS_CHECK",
+          "observation_vi": "Nước nóng bắt đầu chảy từ vòi ấm lúc ~1.13s vào tâm bột cà phê, vùng ẩm và bọt bloom loang tự nhiên; bình thủy tinh vẫn khô ráo hoàn toàn trong khoảng ngấm nước (~1.25s độ trễ lọc thực tế)."
+        },
+        {
+          "t_start": 2.38,
+          "t_end": 3.5,
+          "defect_code": "NONE_PHYSICS_CHECK",
+          "observation_vi": "Chỉ sau khi nước bão hòa bột cà phê mới xuất hiện dòng cà phê màu hổ phách nhỏ xuống bình lúc ~2.38s–2.50s; mực cà phê dâng liên tục, gợn sóng đồng tâm và ánh sáng xuyên thủy tinh tự nhiên (kiểm chứng thêm regen_raw.mp4 tới 4.88s vẫn tăng đều tự nhiên). Không còn chữ/logo lỗi trong B-roll."
+        },
+        {
+          "t_start": 3.54,
+          "t_end": 5.1,
+          "defect_code": "NONE_ENDCARD_CHECK",
+          "observation_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) kiểm tra ở 24 FPS rất mượt: fade-out 3.46s–3.50s, nghỉ thuần kem #FAF5EC trong 3.54s–3.67s, fade-in 3.71s–3.79s, không chồng hình/ghosting. Logo chính thức VITA ROAST / ROASTED DAILY trùng khớp mẫu gốc và pill ROASTED DAILY sắc nét. Ghi nhận nhỏ: tiếng rót tiếp tục đến ~4.75s mới fade-out cuối."
+        }
+      ],
+      "summary_vi": "Ship — Sửa vật lý nhân quả thành công trọn vẹn: bình rỗng khô 100% suốt 0.00s–1.00s, nước chảy từ ~1.13s rồi mới nhỏ cà phê hổ phách từ ~2.38s–2.50s, mực nước dâng tự nhiên, B-roll sạch tuyệt đối. Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) mượt, logo chuẩn gốc và chữ ROASTED DAILY sắc nét, âm thanh ASMR sạch (chỉ còn ghi nhận nhỏ tiếng rót chạy dưới end-card tới ~4.75s)."
+    },
+    {
+      "case_id": "CASE07_B1_LIQUID",
+      "verdict": "Fix",
+      "defect_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL"
+      ],
+      "transition_smooth_ok": true,
+      "audio_pleasant_ok": true,
+      "endcard_exact_ok": true,
+      "physics_fixed_ok": false,
+      "residual_broll_defects_vi": "Đã cải thiện rõ rệt phần bảo toàn thể tích (mực cold brew dâng đều, tỷ lệ thuận với dòng rót và không còn chững mức khi đang rót mạnh) đồng thời B-roll sạch 100% không logo/chữ giả. Tuy nhiên chưa đạt kiểm định lực đẩy Ác-si-mét: cả 5 viên đá gần như đứng bất động/đóng băng ở cùng tọa độ dọc so với vành ly từ 0.00s tới 3.38s (và tới 4.88s trong regen_raw.mp4) khi mực nước dâng từ ~5% lên ~75–80% — không hề có độ nổi lên, nghiêng hay nhấp nhô tự nhiên. Ghi nhận phụ: dòng rót đã bắt đầu ngay từ 0.00s (không có 0.8s tĩnh ban đầu như prompt) và tiếng rót/ục nước ASMR khá lớn tiếp tục dưới end-card tĩnh trong ~3.55s–4.75s trước khi fade-out 0.35s cuối.",
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 3.5,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Kiểm chứng ở cả 8 FPS và 1 FPS high-res trên regen_raw.mp4 (0.00s–4.88s): toàn bộ 5 viên đá (bao gồm 2 viên trên cùng trái/phải và viên kim cương giữa) bị giữ cứng tại đúng vị trí dọc tương đối so với sọc cổ ly trong suốt quá trình rót; mực cà phê chỉ dâng lên ngập qua các viên đá thay vì đẩy chúng nổi/nhấp nhô lên (chuyển động khung hình chỉ là zoom-in nhẹ toàn bộ ly). Mực nước thì dâng mượt tỷ lệ thuận (~5% -> ~75% ở 3.38s, tới ~80% khi dòng nhỏ dần dừng ở 4.88s trong regen_raw.mp4)."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 0.8,
+          "defect_code": "NONE_PHYSICS_NOTE",
+          "observation_vi": "Ghi nhận nhỏ: video mở đầu đã rót ngay với ~5% cà phê ở đáy thay vì giữ tĩnh ~20% trong 0.0s–0.8s như prompt."
+        },
+        {
+          "t_start": 3.54,
+          "t_end": 5.1,
+          "defect_code": "NONE_ENDCARD_CHECK",
+          "observation_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) kiểm tra ở 24 FPS mượt sạch: fade-out 3.46s–3.50s, nghỉ thuần kem 3.54s–3.67s, fade-in 3.71s–3.79s, không chồng hình/ghosting. Logo VITA ROAST / ROASTED DAILY đúng mẫu gốc, pill ORDER NOW · VITAROAST.VN sắc nét. Âm thanh rõ sạch không pop/click (ghi nhận nhỏ tiếng rót ục ục tiếp tục dưới end-card tới ~4.75s)."
+        }
+      ],
+      "summary_vi": "Fix (trung thực — sửa một phần): bảo toàn mực nước đã tiến bộ rõ rệt (dâng mượt tỷ lệ thuận, không chững khi rót mạnh, dòng thu nhỏ dừng gọn ở regen_raw.mp4), B-roll sạch hoàn toàn chữ/logo giả, chuyển cảnh dip-to-Oat-Cream và end-card ORDER NOW · VITAROAST.VN chuẩn xác. Vẫn chấm Fix (chưa Ship) vì cả 5 viên đá vẫn đứng yên/đóng băng dọc thành ly mà không nổi hay nhấp nhô khi mực cà phê dâng ngập (~5% → ~75–80%)."
+    }
+  ]
+}

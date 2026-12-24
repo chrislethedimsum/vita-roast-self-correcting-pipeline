@@ -1,0 +1,8 @@
+{
+  "verdict": "Fix",
+  "defect_codes": ["L2_LOGO_INTEGRITY"],
+  "timestamped_evidence": [
+    {"t_start": 3.5, "t_end": 5.0, "defect_code": "L2_LOGO_INTEGRITY", "observation_vi": "Logo AI tự vẽ lại dạng chữ viết tay cursive khác logo chính thức Vita Roast (Day 3 NCC=0.52)."}
+  ],
+  "summary_vi": "B-roll đẹp nhưng logo bị AI vẽ lại và âm lượng quá nhỏ (-26.84 LUFS)."
+}

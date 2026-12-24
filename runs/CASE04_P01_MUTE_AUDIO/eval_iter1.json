@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.1.0",
+  "generated_at": "2026-12-24T02:08:44+07:00",
+  "brief_suite_path": "brand_kit/brief_suite.json",
+  "audio_meter": "ffmpeg_loudnorm_ebu_r128",
+  "ffmpeg_version": "ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "thresholds": {
+    "l0": {
+      "aspect_error_pct_fail": 3.0,
+      "short_side_pass": 720,
+      "short_side_warn": 480,
+      "fps_pass": 23.0,
+      "fps_warn": 15.0,
+      "duration_pass_min": 4.5,
+      "duration_pass_max": 9.0,
+      "duration_warn_min": 3.0,
+      "duration_warn_max": 12.0,
+      "silent_lufs_floor": -45.0,
+      "lufs_pass_min": -20.0,
+      "lufs_pass_max": -11.0,
+      "lufs_warn_min": -24.0,
+      "lufs_warn_max": -9.0,
+      "true_peak_pass_max_exclusive": -1.0,
+      "true_peak_warn_max": -0.3,
+      "audio_active_block_dbfs": -45.0,
+      "audio_active_coverage_fail": 0.5
+    },
+    "l1": {
+      "audio_noise_lra_max": 1.5,
+      "audio_noise_flatness_min": 0.55,
+      "audio_noise_diff_flatness_min": 0.35,
+      "audio_noise_rms_std_db_max": 1.2,
+      "palette_on_de2000": 18.0,
+      "palette_off_brand_chroma_min": 35.0,
+      "palette_off_brand_de2000_min": 24.0,
+      "palette_off_brand_warn": 0.08,
+      "palette_off_brand_fail": 0.18,
+      "palette_median_de_warn": 24.0,
+      "palette_median_de_fail": 32.0,
+      "sobel_definition": "normalized_hypot_div4_on_0_255",
+      "safezone_std_max": 10.0,
+      "safezone_edge_grad_min": 55.0,
+      "safezone_local_contrast_min": 105.0,
+      "safezone_pine_de_max": 12.0,
+      "safezone_amber_de_max": 14.0,
+      "safezone_cream_l_min": 82.0,
+      "safezone_cream_c_max": 22.0,
+      "safezone_espresso_l_max": 20.0,
+      "safezone_overlay_ratio_warn": 0.004,
+      "safezone_overlay_ratio_fail": 0.008,
+      "safezone_overlay_min_px": 40,
+      "logo_eval_width": 480,
+      "logo_wordmark_scales_count": 32,
+      "logo_mark_scales_count": 22,
+      "logo_ncc_detect": 0.58,
+      "logo_ncc_recolor_fail": 0.65,
+      "logo_ncc_strong_suspicion": 0.35,
+      "logo_margin_min": 0.055,
+      "logo_area_min_frac": 0.004,
+      "logo_color_de_max": 22.0,
+      "watermark_corner_w_frac": 0.16,
+      "watermark_corner_h_frac": 0.12,
+      "watermark_std_max": 8.0,
+      "watermark_grad_min": 55.0,
+      "watermark_local_contrast_min": 100.0,
+      "watermark_min_cluster_px": 180,
+      "watermark_min_width_px": 14,
+      "watermark_max_cluster_px": 450,
+      "watermark_max_bbox_frac": 0.75,
+      "watermark_max_interior_touch_px": 3,
+      "watermark_ring_contrast_min": 55.0,
+      "temporal_freeze_mad_max": 0.8,
+      "temporal_endcard_exempt_tail_sec": 2.5,
+      "temporal_mid_freeze_warn_sec": 0.5,
+      "temporal_mid_freeze_fail_sec": 1.0,
+      "temporal_total_freeze_frac_fail": 0.65,
+      "temporal_flicker_dl_min": 14.0,
+      "temporal_flicker_warn_events": 1,
+      "temporal_flicker_fail_events": 3,
+      "temporal_scene_cut_hist_l1": 0.35,
+      "temporal_scene_cut_mad": 32.0
+    }
+  },
+  "clip_count": 1,
+  "summary": {
+    "l0_pass": 1,
+    "l0_warn": 0,
+    "l0_fail": 0,
+    "l1_pass": 1,
+    "l1_warn": 0,
+    "l1_fail": 0,
+    "l0_hard_blocked": 0,
+    "prelim_pass_to_l2": 1,
+    "prelim_fix": 0,
+    "prelim_reject": 0
+  },
+  "clips": [
+    {
+      "clip_id": "CASE04_P01_MUTE_AUDIO_iter1",
+      "brief_id": "B1",
+      "file_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE04_P01_MUTE_AUDIO/iter1_repaired.mp4",
+      "meta": {},
+      "l0": {
+        "status": "PASS",
+        "hard_blocked": false,
+        "metrics": {
+          "decode_ok": true,
+          "container_format": "mov,mp4,m4a,3gp,3g2,mj2",
+          "file_size_bytes": 1898777,
+          "bit_rate_bps": 3038043,
+          "video_codec": "h264",
+          "pix_fmt": "yuv420p",
+          "width": 720,
+          "height": 1280,
+          "storage_width": 720,
+          "storage_height": 1280,
+          "rotation_deg": 0,
+          "display_aspect_ratio": null,
+          "actual_aspect_ratio": 0.5625,
+          "target_aspect_ratio": "9:16",
+          "aspect_error_pct": 0.0,
+          "short_side_px": 720,
+          "fps": 24.0,
+          "duration_sec": 5.0,
+          "brief_duration_ok": true,
+          "has_audio_stream": true,
+          "audio_stream_count": 1,
+          "audio_codec": "aac",
+          "integrated_lufs": -16.01,
+          "true_peak_dbtp": -5.99,
+          "loudness_range_lu": 0.9,
+          "audio_content": {
+            "ok": true,
+            "blocks_400ms": 12,
+            "audio_active_coverage_ratio": 1.0,
+            "active_rms_std_db": 1.964,
+            "spectral_flatness": 0.0,
+            "spectral_flatness_diff": 0.0,
+            "mean_rms_dbfs": -15.46
+          }
+        },
+        "checks": [
+          {
+            "code": "L0_DECODE_OK",
+            "status": "PASS",
+            "value": true,
+            "rule": "clean ffmpeg decode",
+            "detail": "h264 720x1280 decodes cleanly.",
+            "hard_block": false
+          },
+          {
+            "code": "L0_ASPECT_RATIO",
+            "status": "PASS",
+            "value": 0.0,
+            "rule": "<= 3.0% error vs 9:16",
+            "detail": "720x1280 (0.5625) matches 9:16 within 0.00%.",
+            "hard_block": false
+          },
+          {
+            "code": "L0_RESOLUTION",
+            "status": "PASS",
+            "value": 720,
+            "rule": "short side >= 720px",
+            "detail": "720x1280 (short side 720px).",
+            "hard_block": false
+          },
+          {
+            "code": "L0_FPS",
+            "status": "PASS",
+            "value": 24.0,
+            "rule": ">= 23.0 fps",
+            "detail": "24.00 fps.",
+            "hard_block": false
+          },
+          {
+            "code": "L0_DURATION",
+            "status": "PASS",
+            "value": 5.0,
+            "rule": "[4.5, 9.0] s",
+            "detail": "5.00 s within ad delivery window.",
+            "hard_block": false
+          },
+          {
+            "code": "L0_AUDIO_COVERAGE",
+            "status": "PASS",
+            "value": {
+              "active_coverage_ratio": 1.0
+            },
+            "rule": ">= 0.5",
+            "detail": "Active audio covers 100.0% of clip duration.",
+            "hard_block": false
+          },
+          {
+            "code": "L0_LUFS",
+            "status": "PASS",
+            "value": -16.01,
+            "rule": "[-20.0, -11.0] LUFS",
+            "detail": "Integrated loudness -16.01 LUFS in target window.",
+            "hard_block": false
+          },
+          {
+            "code": "L0_TRUE_PEAK",
+            "status": "PASS",
+            "value": -5.99,
+            "rule": "< -1.0 dBTP",
+            "detail": "True peak -5.99 dBTP safely below -1.0 dBTP.",
+            "hard_block": false
+          }
+        ],
+        "fault_attributions": []
+      },
+      "l1": {
+        "status": "PASS",
+        "metrics": {
+          "sampled_frames": 20,
+          "sample_fps": 4.0,
+          "palette": {
+            "median_delta_e2000": 8.7,
+            "strict_4token_median_delta_e2000": 12.95,
+            "material_aware_median_delta_e2000": 8.7,
+            "p25_delta_e2000": 3.76,
+            "on_palette_ratio": 0.7435,
+            "material_aware_on_palette_ratio": 0.8929,
+            "off_brand_chroma_ratio": 0.0321,
+            "permitted_natural_materials": {
+              "crema_brown": "#6F4E37",
+              "warm_wood": "#8B5A2B"
+            },
+            "token_presence_ratio": {
+              "forest_pine": 0.3971,
+              "roasted_amber": 0.1806,
+              "oat_cream": 0.0445,
+              "espresso_ink": 0.1786
+            }
+          },
+          "safe_zone": {
+            "platform": "TikTok / Reels",
+            "bounds": {
+              "top": 0.14,
+              "bottom": 0.22,
+              "left": 0.06,
+              "right": 0.18
+            },
+            "hud_overlay_ratio": 0.0,
+            "hud_overlay_px": 0,
+            "per_edge_overlay": {
+              "top": 0.0,
+              "bottom": 0.0,
+              "left": 0.0,
+              "right": 0.0
+            },
+            "detected_logo_in_hud": false
+          },
+          "logo": {
+            "logo_ncc_max": 0.7305,
+            "logo_matched_asset": "vita_roast_mark.png",
+            "logo_best_time_sec": 4.75,
+            "logo_bbox_norm": [
+              0.2542,
+              0.1559,
+              0.3979,
+              0.2368
+            ],
+            "logo_area_frac": 0.01163,
+            "logo_color_de2000": 1.64,
+            "logo_detected": true,
+            "logo_shape_only_match": false,
+            "logo_strong_suspicion": false,
+            "logo_margin_ok": true,
+            "logo_in_safe_zone": true,
+            "logo_size_ok": true,
+            "min_edge_margin_norm": 0.1559
+          },
+          "corner_watermark": {
+            "flagged_corner": null,
+            "flagged_cluster": null,
+            "corners": {
+              "top_left": {
+                "static_hc_ratio": 0.0,
+                "isolated_clusters": 0,
+                "best_cluster": null
+              },
+              "top_right": {
+                "static_hc_ratio": 0.0,
+                "isolated_clusters": 0,
+                "best_cluster": null
+              },
+              "bottom_left": {
+                "static_hc_ratio": 0.0,
+                "isolated_clusters": 0,
+                "best_cluster": null
+              },
+              "bottom_right": {
+                "static_hc_ratio": 0.0,
+                "isolated_clusters": 0,
+                "best_cluster": null
+              }
+            }
+          },
+          "temporal": {
+            "mid_clip_max_freeze_sec": 0.0,
+            "total_max_freeze_sec": 0.0,
+            "total_freeze_frac": 0.0,
+            "flicker_events": 0,
+            "scene_cut_count": 0,
+            "mean_frame_mad": 5.9
+          }
+        },
+        "artifacts": {
+          "strip_png": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE04_P01_MUTE_AUDIO/frames/CASE04_P01_MUTE_AUDIO_iter1_strip.png",
+          "safezone_png": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE04_P01_MUTE_AUDIO/frames/CASE04_P01_MUTE_AUDIO_iter1_safezone.png"
+        },
+        "checks": [
+          {
+            "code": "L1_PALETTE",
+            "status": "PASS",
+            "value": {
+              "median_delta_e2000": 8.7,
+              "strict_4token_median_delta_e2000": 12.95,
+              "material_aware_median_delta_e2000": 8.7,
+              "off_brand_chroma_ratio": 0.0321
+            },
+            "rule": "within Vita Roast tolerance (eval_config natural materials enabled)",
+            "detail": "Palette aligned (material-aware dE2000=8.70, strict 4-token=12.95, off-brand chroma=3.2%).",
+            "hard_block": false
+          },
+          {
+            "code": "L1_LOGO",
+            "status": "PASS",
+            "value": {
+              "ncc": 0.7305,
+              "asset": "vita_roast_mark.png",
+              "color_de2000": 1.64,
+              "area_frac": 0.01163
+            },
+            "rule": "official logo verified, color-faithful & safe",
+            "detail": "Verified vita_roast_mark.png at t=4.75s (NCC=0.73, color dE=1.6).",
+            "hard_block": false
+          },
+          {
+            "code": "L1_SAFEZONE",
+            "status": "PASS",
+            "value": {
+              "hud_overlay_ratio": 0.0,
+              "hud_overlay_px": 0,
+              "detected_logo_in_hud": false,
+              "per_edge_overlay": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              }
+            },
+            "rule": "graphics kept inside platform safe box",
+            "detail": "Safe zone clear on TikTok / Reels (persistent overlay=0.00%, px=0).",
+            "hard_block": false
+          },
+          {
+            "code": "L1_CORNER_WATERMARK",
+            "status": "PASS",
+            "value": {
+              "max_static_hc_ratio": 0.0,
+              "corners": {
+                "top_left": {
+                  "static_hc_ratio": 0.0,
+                  "isolated_clusters": 0,
+                  "best_cluster": null
+                },
+                "top_right": {
+                  "static_hc_ratio": 0.0,
+                  "isolated_clusters": 0,
+                  "best_cluster": null
+                },
+                "bottom_left": {
+                  "static_hc_ratio": 0.0,
+                  "isolated_clusters": 0,
+                  "best_cluster": null
+                },
+                "bottom_right": {
+                  "static_hc_ratio": 0.0,
+                  "isolated_clusters": 0,
+                  "best_cluster": null
+                }
+              }
+            },
+            "rule": "0 isolated static corner watermark clusters",
+            "detail": "No isolated non-logo corner watermark detected (max raw static_hc=0.00%).",
+            "hard_block": false
+          },
+          {
+            "code": "L1_TEMPORAL_FREEZE",
+            "status": "PASS",
+            "value": {
+              "mid_clip_max_freeze_sec": 0.0,
+              "total_max_freeze_sec": 0.0,
+              "total_freeze_frac": 0.0
+            },
+            "rule": "no severe mid-clip freeze (<=2.5s end-card exempt)",
+            "detail": "Motion continuity OK (mid-freeze=0.00s, total_hold=0.00s, frac=0.0%).",
+            "hard_block": false
+          },
+          {
+            "code": "L1_TEMPORAL_FLICKER",
+            "status": "PASS",
+            "value": {
+              "flicker_events": 0
+            },
+            "rule": "0 reversals",
+            "detail": "No exposure flicker reversals detected.",
+            "hard_block": false
+          }
+        ],
+        "fault_attributions": []
+      },
+      "l0_hard_blocked": false,
+      "self_qa_missed": false,
+      "l0_l1_decision": "PASS_TO_L2",
+      "fault_attributions": []
+    }
+  ]
+}

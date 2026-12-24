@@ -1,0 +1,23 @@
+{
+  "source": "blind_8fps_critic_v2",
+  "source_clip_id": "M5_wan30prime_B2",
+  "verdict": "Reject",
+  "defect_codes": [
+    "L2_CAUSAL_PHYSICS_FAIL"
+  ],
+  "timestamped_evidence": [
+    {
+      "t_start": 0.0,
+      "t_end": 0.25,
+      "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+      "observation_vi": "Ở 0.000s vòi ấm khô hoàn toàn chưa rót nước và mặt bột cà phê còn khô, nhưng một dòng cà phê dày đã chảy xuống bình phía dưới; đến 0.125s nước mới rời vòi giữa không trung và 0.250s mới chạm mặt bột trong khi dòng dưới đã chảy liên tục từ trước."
+    },
+    {
+      "t_start": 0.5,
+      "t_end": 3.625,
+      "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+      "observation_vi": "Dòng cà phê chảy từ đáy V60 xuống bình gần như giữ nguyên hình dáng cố định và mực cà phê trong bình thủy tinh hầu như không tăng lên tương xứng suốt hơn 3 giây rót liên tục."
+    }
+  ],
+  "summary_vi": "Loại do lỗi vật lý nhân quả rõ ràng: cà phê đã chảy mạnh từ dưới phễu V60 trước khi nước nóng được rót ra từ vòi ấm và chạm tới bột cà phê. Dù hình ảnh end card, logo và nhạc piano ổn nhưng phải tạo lại cảnh quay."
+}

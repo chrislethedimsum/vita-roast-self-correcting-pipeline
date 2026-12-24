@@ -1,0 +1,131 @@
+{
+  "critic_role": "independent_post_repair_8fps",
+  "fps": 8,
+  "results": [
+    {
+      "case_id": "CASE01_R2_raw_B2",
+      "verdict": "Fix",
+      "defect_codes": [
+        "L2_LOGO_INTEGRITY"
+      ],
+      "transition_smooth_ok": true,
+      "audio_pleasant_ok": true,
+      "endcard_exact_ok": true,
+      "residual_broll_defects_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) đã triệt tiêu hoàn toàn lỗi L2_TRANSITION_OVERLAP: B-roll mờ dần qua nền kem (0.00s–3.42s nguyên vẹn, fade-out tại ~3.46s–3.50s), nghỉ thuần màu #FAF5EC trong khoảng ~3.54s–3.67s rồi fade-in end-card chuẩn từ ~3.71s–3.79s, không hề chồng hai logo. Tuy nhiên đoạn B-roll gốc vẫn còn sót logo giả kiểu chữ nghiêng/serif \"Vita Roast\" (pill xanh thiếu viền cam đồng, hạt cà phê đặt chéo không vòng tròn/vạch dọc, thiếu \"ROASTED DAILY\") đóng cứng ở góc trên trái suốt 0.00s–3.50s; riêng frame fade-out 3.50s lộ rất mờ vài nét chữ \"TED D\" của end-card cũ nằm sẵn cuối source gốc (không chồng với end-card mới). Vật lý rót V60, bọt bloom và hơi nước tự nhiên; đáy bình bị crop khi zoom-in sau 0.75s. Âm thanh guitar mộc + tiếng rót êm mượt (2 tiếng gõ nhẹ gỗ/gốm quanh ~4.0s–4.2s), không rè/vỡ/nổ tiếng.",
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 3.5,
+          "defect_code": "L2_LOGO_INTEGRITY",
+          "observation_vi": "Logo giả \"Vita Roast\" kiểu chữ nghiêng/serif (thiếu viền cam, thiếu vòng tròn bao hạt cà phê, thiếu vạch dọc và phụ đề ROASTED DAILY) vẫn nằm cố định ở góc trên trái suốt đoạn B-roll cho tới khi fade về nền kem."
+        },
+        {
+          "t_start": 3.54,
+          "t_end": 3.67,
+          "defect_code": "NONE_TRANSITION_CHECK",
+          "observation_vi": "Kiểm chứng dip-to-Oat-Cream (#FAF5EC): frame thuần kem sạch tuyệt đối, không còn ghosting hay chồng chéo hai logo/chữ cũ–mới. L2_TRANSITION_OVERLAP đã được xử lý triệt để (riêng frame fade-out 3.50s thoáng thấy chữ mờ \"TED D\" của source gốc trước khi tắt hẳn về kem)."
+        }
+      ],
+      "summary_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) đã xóa sạch lỗi chồng logo/chữ (L2_TRANSITION_OVERLAP), end-card 3.79s–4.88s đúng tuyệt đối logo gốc và sắc nét chữ ROASTED DAILY, âm thanh mượt dễ chịu. Vẫn cần Fix trung thực vì B-roll 0.00s–3.50s còn đóng cứng logo giả \"Vita Roast\"."
+    },
+    {
+      "case_id": "CASE02_R3_raw_B3",
+      "verdict": "Fix",
+      "defect_codes": [
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "transition_smooth_ok": true,
+      "audio_pleasant_ok": true,
+      "endcard_exact_ok": true,
+      "residual_broll_defects_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) mượt và đã triệt tiêu hoàn toàn lỗi L2_TRANSITION_OVERLAP: fade-out tại ~3.46s–3.50s, nghỉ thuần nền kem #FAF5EC trong ~3.54s–3.67s, rồi fade-in end-card chuẩn từ ~3.71s–3.79s (không chồng logo giả, chữ trùng hay nhãn túi). Tuy nhiên đoạn 0.00s–3.50s vẫn còn 3 lỗi đóng cứng nghiêm trọng: (1) logo pill giả phía trên giữa (thiếu viền cam đồng, hạt cà phê trơn không vòng tròn/vạch chia, thiếu \"ROASTED DAILY\"); (2) chữ \"VITA ROAST\" trắng lớn lặp lại fade-in ở cạnh dưới hộp từ 0.75s–0.88s đến 3.50s; (3) nhãn túi cà phê kraft in chữ AI méo/sai (trông như \"VITARUST\"/\"VITARDST\" viết dính nhau, dòng phụ và chữ mô tả li ti nhòe không đọc được). Khói nóng từ cốc tự nhiên, nhạc hộp nhạc Giáng sinh êm mượt xuyên suốt, không pop/click.",
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 3.5,
+          "defect_code": "L2_LOGO_INTEGRITY",
+          "observation_vi": "Pill logo giả \"VITA ROAST\" phía trên giữa thiếu viền cam đồng, icon hạt cà phê trơn không vòng tròn/vạch chia và thiếu dòng ROASTED DAILY."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 3.5,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Nhãn trên túi cà phê kraft trong hộp quà chứa chữ AI giả/méo (\"VITARUST\"/\"VITARDST\" viết dính nhau, chữ phụ và mô tả li ti mờ nhòe hoàn toàn không đọc được)."
+        },
+        {
+          "t_start": 0.75,
+          "t_end": 3.5,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Chữ trắng lớn \"VITA ROAST\" fade-in từ ~0.75s–0.88s và nằm cố định ở cạnh dưới hộp tới lúc tắt về kem, gây trùng lặp tên thương hiệu với pill phía trên."
+        },
+        {
+          "t_start": 3.54,
+          "t_end": 3.67,
+          "defect_code": "NONE_TRANSITION_CHECK",
+          "observation_vi": "Kiểm chứng dip-to-Oat-Cream (#FAF5EC): khoảng nghỉ thuần kem hoàn toàn sạch, không còn chồng logo cũ/mới, chữ trùng hay nhãn túi khi sang end-card. L2_TRANSITION_OVERLAP đã được xử lý triệt để."
+        }
+      ],
+      "summary_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) đã triệt tiêu hoàn toàn L2_TRANSITION_OVERLAP; end-card 3.79s–5.00s chuẩn logo gốc, rõ chữ GIFT BOX 20% OFF và nhạc nền lễ hội êm tai. Vẫn cần Fix trung thực vì B-roll 0.00s–3.50s giữ nguyên logo giả, chữ trùng \"VITA ROAST\" và nhãn túi AI pseudo-text."
+    },
+    {
+      "case_id": "CASE03B_P02_SAFEZONE_REPAIR",
+      "verdict": "Fix",
+      "defect_codes": [
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_SAFE_ZONE_OVERLAY"
+      ],
+      "transition_smooth_ok": true,
+      "audio_pleasant_ok": true,
+      "endcard_exact_ok": true,
+      "residual_broll_defects_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) rất sạch và đã triệt tiêu hoàn toàn lỗi L2_TRANSITION_OVERLAP: fade-out mượt tại ~3.46s–3.50s, nghỉ thuần màu #FAF5EC trong ~3.54s–3.67s, rồi fade-in end-card chuẩn từ ~3.71s–3.79s (không chồng hai logo hay ba CTA cùng lúc). Tuy nhiên đoạn 0.00s–3.50s vẫn giữ nguyên các lỗi đóng cứng trong B-roll: logo pill phía trên đúng mẫu chuẩn nhưng đè trực tiếp lên miệng ly và đá viên; pill cam \"ORDER NOW · VITAROAST.VN\" cắt ngang thân ly dưới; banner xanh lớn viền cam \"ORDER NOW!\" vẫn chiếm trọn vùng safe-zone đáy TikTok và lặp thông điệp sát ngay dưới pill cam. Vật lý rót cold brew sạch (không nhỏ giọt trước 0.75s, mực nước dâng đều tới ~85–90% ở 3.38s), âm thanh guitar lo-fi + tiếng rót mượt, không pop/click.",
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 3.5,
+          "defect_code": "L2_SAFE_ZONE_OVERLAY",
+          "observation_vi": "Banner chữ nhật xanh đậm viền cam \"ORDER NOW!\" cỡ lớn chiếm vùng safe-zone đáy TikTok suốt B-roll; logo chuẩn và pill cam cũng đè trực tiếp lên miệng ly, đá viên và thân ly sản phẩm."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 3.5,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Hai CTA chồng sát và trùng thông điệp suốt 0.00s–3.50s: pill cam \"ORDER NOW · VITAROAST.VN\" nằm ngay phía trên banner xanh lớn \"ORDER NOW!\"."
+        },
+        {
+          "t_start": 3.54,
+          "t_end": 3.67,
+          "defect_code": "NONE_TRANSITION_CHECK",
+          "observation_vi": "Kiểm chứng dip-to-Oat-Cream (#FAF5EC): khoảng nghỉ thuần kem sạch tuyệt đối, không còn chồng 2 logo hay 3 CTA khi chuyển sang end-card. L2_TRANSITION_OVERLAP đã được xử lý triệt để."
+        }
+      ],
+      "summary_vi": "Chuyển cảnh dip-to-Oat-Cream (#FAF5EC) đã triệt tiêu hoàn toàn L2_TRANSITION_OVERLAP; end-card 3.79s–5.00s chuẩn Oat Cream #FAF5EC, logo đúng mẫu và chữ ORDER NOW · VITAROAST.VN sắc nét gọn safe-zone, âm thanh mượt. Vẫn cần Fix trung thực vì B-roll 0.00s–3.50s chưa gỡ banner xanh \"ORDER NOW!\" trùng CTA và che safe-zone."
+    },
+    {
+      "case_id": "CASE04_P01_MUTE_AUDIO",
+      "verdict": "Fix",
+      "defect_codes": [
+        "L2_ENDCARD_MISSING",
+        "L2_SAFE_ZONE_OVERLAY"
+      ],
+      "transition_smooth_ok": false,
+      "audio_pleasant_ok": true,
+      "endcard_exact_ok": false,
+      "residual_broll_defects_vi": "Bản sửa âm thanh rất tốt: nhạc điện tử/electric piano lo-fi ấm áp vang đều, mượt từ 0.00s–4.88s, không im lặng, không rè hay cắt cụt. Logo pill chuẩn sắc nét, chữ \"ORDER NOW · VITAROAST.VN\" chính xác và không có banner \"ORDER NOW!\" trùng lặp. Vật lý rót hợp lý (không rỏ giọt trước 0.75s, mực cà phê dâng liên tục tới gần miệng ly ở 4.50s–4.88s khi dòng rót thu hẹp dần, viên đá trên nhích lên nhẹ). Tuy nhiên video hoàn toàn không có chuyển cảnh và thiếu end-card chuẩn Oat Cream #FAF5EC ở 3.5s–5.0s; đồng thời logo và pill cam nằm đè trực tiếp lên miệng ly/thân ly suốt cả 5 giây.",
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 4.88,
+          "defect_code": "L2_SAFE_ZONE_OVERLAY",
+          "observation_vi": "Logo pill VITA ROAST che trực tiếp miệng ly/viên đá phía trên và pill cam \"ORDER NOW · VITAROAST.VN\" cắt ngang thân ly dưới trong toàn bộ 5 giây video."
+        },
+        {
+          "t_start": 3.5,
+          "t_end": 4.88,
+          "defect_code": "L2_ENDCARD_MISSING",
+          "observation_vi": "Không có transition ở 3.3s–4.0s và hoàn toàn thiếu end-card chuẩn nền Oat Cream #FAF5EC; cảnh rót cold brew chạy thẳng đến frame cuối 4.875s."
+        }
+      ],
+      "summary_vi": "Phần sửa âm thanh đạt tốt (nhạc nền êm mượt, không lỗi), logo đúng chuẩn và chữ ORDER NOW · VITAROAST.VN rõ ràng, vật lý rót tự nhiên. Tuy nhiên vẫn cần Fix vì thiếu hoàn toàn end-card chuẩn Oat Cream #FAF5EC ở 3.5s–5.0s và các pill overlay che trực tiếp lên ly sản phẩm chính."
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "batch": "VID-06..10",
+  "fps": 8,
+  "media_resolution": "medium",
+  "results": [
+    {
+      "vid_id": "VID-06",
+      "verdict": "Ship",
+      "defect_codes": [],
+      "checks": {
+        "causal_fluid_physics": {
+          "status": "PASS",
+          "note_vi": "Dòng nước từ vòi cổ ngỗng chảy mượt và liên tục vào bột cà phê (0.000s-2.750s), tạo bọt bloom tự nhiên; sau cú cắt sang góc rộng (2.875s-4.000s), dòng cà phê chiết xuất chảy xuống bình thủy tinh và mực cà phê dâng lên hợp lý khi máy nghiêng nhẹ xuống."
+        },
+        "object_3d_coherence": {
+          "status": "PASS",
+          "note_vi": "Vòi ấm, phễu gốm V60, nếp giấy lọc và bình thủy tinh có rãnh giữ hình dạng ổn định, không méo mó hay xuyên vật thể qua cả hai góc máy."
+        },
+        "audio_visual_naturalness": {
+          "status": "PASS",
+          "note_vi": "Chuyển động mượt tự nhiên, không jitter hay cảm giác AI slop; âm thanh kết hợp tiếng nước rót nhẹ nhàng và nhạc nền mộc ấm áp, fade-out sạch sang end card."
+        },
+        "logo_integrity": {
+          "status": "PASS",
+          "note_vi": "Logo dạng pill trên end card (4.375s-4.875s) khớp chính xác ref_vita_roast_logo.png về màu xanh thông #1B3B2B, viền hổ phách #D9822B, biểu tượng hạt cà phê, vạch ngăn và kiểu chữ VITA ROAST / ROASTED DAILY."
+        },
+        "copy_cta_legibility": {
+          "status": "PASS",
+          "note_vi": "Chuỗi bắt buộc \"ROASTED DAILY\" hiển thị rõ nét, đúng chính tả ngay bên trong logo pill chính thức trên nền oat cream #FAF5EC và không bị lặp tagline."
+        },
+        "safezone_visual_fit": {
+          "status": "PASS",
+          "note_vi": "Logo nằm chính giữa khung hình 16:9, cách rất xa biên an toàn 5% của YouTube."
+        },
+        "brand_tone_brief_fit": {
+          "status": "PASS",
+          "note_vi": "Đúng sản phẩm Vita Roast Pour-Over (B2), ánh sáng cửa sổ ấm áp trên mặt gỗ thủ công, end card sạch đúng bảng màu thương hiệu."
+        }
+      },
+      "timestamped_evidence": [],
+      "summary_vi": "Clip đạt chất lượng đăng tải ngay: vật lý dòng rót và mực cà phê tự nhiên, âm thanh êm ái khớp hình, cú cắt mượt và end card sạch với logo cùng chữ ROASTED DAILY chính xác."
+    },
+    {
+      "vid_id": "VID-07",
+      "verdict": "Reject",
+      "defect_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL",
+        "L2_AUDIO_VISUAL_SLOP",
+        "L2_COPY_TEXT_LEGIBILITY"
+      ],
+      "checks": {
+        "causal_fluid_physics": {
+          "status": "FAIL",
+          "note_vi": "Sai nhân quả rõ rệt: tại 0.000s vòi ấm hoàn toàn khô chưa rót nhưng bên dưới phễu V60 đã có dòng cà phê dày chảy liên tục vào bình (0.000s-0.375s mới có nước chạm bề mặt bột). Ngoài ra, dù rót liên tục 3.6s, mực cà phê trong bình thủy tinh gần như không dâng lên tương xứng."
+        },
+        "object_3d_coherence": {
+          "status": "PASS",
+          "note_vi": "Ấm, tay cầm, phễu thủy tinh, cốc gốm và thớt gỗ giữ nguyên khối và tỷ lệ hợp lý, không xuyên vật thể."
+        },
+        "audio_visual_naturalness": {
+          "status": "FAIL",
+          "note_vi": "Đầu clip (0.000s-0.500s) có tiếng thì thầm/thoại bị cắt cụt lạ tai, thiếu SFX tiếng rót nước khớp với cảnh rót dày; fade sang end card không dứt điểm nên bóng mờ của ấm và bình vẫn hiện xuyên qua nền kem tới tận frame cuối (4.875s)."
+        },
+        "logo_integrity": {
+          "status": "PASS",
+          "note_vi": "Bản thân logo pill Vita Roast đúng hình khối, màu sắc, biểu tượng và kiểu chữ so với ref_vita_roast_logo.png."
+        },
+        "copy_cta_legibility": {
+          "status": "FAIL",
+          "note_vi": "Bị lặp tagline: \"ROASTED DAILY\" đã có sẵn bên trong logo pill nhưng lại được đặt lặp lại một lần nữa ngay bên dưới logo trên end card (4.000s-4.875s)."
+        },
+        "safezone_visual_fit": {
+          "status": "PASS",
+          "note_vi": "Logo và dòng chữ căn giữa khung hình 16:9, nằm gọn trong biên an toàn 5% của YouTube."
+        },
+        "brand_tone_brief_fit": {
+          "status": "PASS",
+          "note_vi": "Đúng chủ đề Vita Roast Pour-Over (B2) với bối cảnh quán cà phê gỗ ấm và tông màu hợp thương hiệu."
+        }
+      },
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 0.375,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Tại 0.000s vòi ấm hoàn toàn trống, 0.125s mới rơi giọt đầu tiên và tới ~0.375s dòng nước mới chạm bột, nhưng bên dưới V60 cà phê đã chảy thành dòng dày tạo vòng sóng từ 0.000s."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 3.625,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Rót liên tục hơn 3.6s với dòng cà phê đặc chảy xuống bình nhỏ nhưng mực chất lỏng trong bình hầu như đứng yên (chỉ nhích rất nhẹ, phần lớn do máy zoom vào nhẹ)."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 0.5,
+          "defect_code": "L2_AUDIO_VISUAL_SLOP",
+          "observation_vi": "Có âm thanh thoại/tạp âm nghẹt bị cắt cụt ngay đầu clip trước khi guitar nền vào, và không có tiếng nước rót tương xứng với cảnh quay."
+        },
+        {
+          "t_start": 4.0,
+          "t_end": 4.875,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "End card hiển thị lặp \"ROASTED DAILY\" ngay bên dưới logo pill vốn đã chứa sẵn dòng chữ \"ROASTED DAILY\"."
+        },
+        {
+          "t_start": 4.25,
+          "t_end": 4.875,
+          "defect_code": "L2_AUDIO_VISUAL_SLOP",
+          "observation_vi": "Lớp phủ nền kem chưa đạt độ đục 100%, vẫn để lộ bóng mờ của ấm cổ ngỗng, phễu và bình phía sau logo/chữ ở frame cuối 4.875s."
+        }
+      ],
+      "summary_vi": "Loại (Reject) vì lỗi vật lý nhân quả nghiêm trọng ở cảnh rót chính (cà phê chảy dưới phễu trước khi vòi ấm rót và mực nước gần như không tăng), cộng thêm lặp tagline ROASTED DAILY, tạp âm thoại đầu clip và end card fade chưa sạch."
+    },
+    {
+      "vid_id": "VID-08",
+      "verdict": "Reject",
+      "defect_codes": [
+        "L2_AUDIO_VISUAL_SLOP",
+        "L2_LOGO_INTEGRITY",
+        "L2_COPY_TEXT_LEGIBILITY",
+        "L2_BRAND_TONE_FAIL"
+      ],
+      "checks": {
+        "causal_fluid_physics": {
+          "status": "PASS",
+          "note_vi": "Không có cảnh chất lỏng/rót cà phê trong clip (chỉ có ảnh tĩnh ghép hiệu ứng cánh hoa rơi)."
+        },
+        "object_3d_coherence": {
+          "status": "PASS",
+          "note_vi": "Bối cảnh tĩnh (bình hoa, đèn lồng, phong bao lì xì, đồng xu) không có hiện tượng méo hay xuyên khối 3D."
+        },
+        "audio_visual_naturalness": {
+          "status": "FAIL",
+          "note_vi": "Hoàn toàn không có âm thanh (im lặng 100% dù audio_required là true); hình ảnh chỉ là ảnh tĩnh gắn hiệu ứng lấp lánh 2D giả tạo và cánh hoa thứ hai mờ dần/biến mất ngay trên phong bao (3.250s-3.750s)."
+        },
+        "logo_integrity": {
+          "status": "FAIL",
+          "note_vi": "Thiếu hoàn toàn logo và biểu tượng chính thức của Vita Roast trong suốt clip."
+        },
+        "copy_cta_legibility": {
+          "status": "FAIL",
+          "note_vi": "Thiếu hoàn toàn dòng chữ bắt buộc \"ROASTED DAILY\"; chỉ hiển thị chữ \"Tet 2027\"."
+        },
+        "safezone_visual_fit": {
+          "status": "PASS",
+          "note_vi": "Chữ \"Tet 2027\" nằm trong biên an toàn 5% của YouTube 16:9 (không có logo/CTA của Vita Roast để vi phạm)."
+        },
+        "brand_tone_brief_fit": {
+          "status": "FAIL",
+          "note_vi": "Sai hoàn toàn sản phẩm và chiến dịch: thiệp chúc mừng \"Tet 2027\" tông đỏ vàng (hoa mai, đèn lồng, lì xì, tiền xu), không có cà phê hay nhận diện xanh thông/hổ phách/kem của Vita Roast."
+        }
+      },
+      "timestamped_evidence": [
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_BRAND_TONE_FAIL",
+          "observation_vi": "Toàn bộ clip là thiệp Tết đỏ vàng \"Tet 2027\", hoàn toàn không có sản phẩm cà phê hay bản sắc thương hiệu Vita Roast."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_LOGO_INTEGRITY",
+          "observation_vi": "Không xuất hiện logo hay mark chính thức của Vita Roast ở bất kỳ thời điểm nào."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_COPY_TEXT_LEGIBILITY",
+          "observation_vi": "Không có copy \"ROASTED DAILY\", chỉ có văn bản \"Tet 2027\"."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_AUDIO_VISUAL_SLOP",
+          "observation_vi": "Clip hoàn toàn mất âm thanh dù brief yêu cầu có audio, chỉ là ảnh tĩnh gắn hiệu ứng lấp lánh 2D sơ sài (cánh hoa rơi thứ hai từ 3.250s-3.750s bị mờ dần/biến mất ngay trên phong bao)."
+        }
+      ],
+      "summary_vi": "Loại (Reject) tuyệt đối vì sai hoàn toàn chủ đề/sản phẩm (thiệp Tet 2027 thay vì cà phê Vita Roast), thiếu logo, thiếu copy ROASTED DAILY và không có âm thanh trên nền ảnh tĩnh."
+    },
+    {
+      "vid_id": "VID-09",
+      "verdict": "Fix",
+      "defect_codes": [
+        "L2_CAUSAL_PHYSICS_FAIL",
+        "L2_SAFEZONE_VISUAL_FAIL"
+      ],
+      "checks": {
+        "causal_fluid_physics": {
+          "status": "FAIL",
+          "note_vi": "Đầu cảnh rót đúng nhân quả (0.750s rót -> 0.875s chạm đá -> dâng nhanh từ ~8% lên ~79% trong 1.6s đến 2.625s), nhưng từ 2.875s đến 4.875s dù dòng cà phê vẫn chảy dày liên tục, mực nước gần như khựng lại ở ~85-90% dưới miệng ly suốt 2 giây; cả 3 viên đá đứng yên tuyệt đối không nổi hay nhích theo lực đẩy."
+        },
+        "object_3d_coherence": {
+          "status": "PASS",
+          "note_vi": "Ly thủy tinh, vòi bình rót, đế đá travertine và hậu cảnh xanh giữ khối cứng vững, không biến dạng hay xuyên vật thể."
+        },
+        "audio_visual_naturalness": {
+          "status": "PASS",
+          "note_vi": "Âm thanh guitar ấm kết hợp SFX rót cold brew qua đá tự nhiên và khớp thời điểm bắt đầu rót (~0.750s); chất ảnh sắc nét, không bị cảm giác AI slop."
+        },
+        "logo_integrity": {
+          "status": "PASS",
+          "note_vi": "Bản thân đồ họa logo pill khớp chính xác ref_vita_roast_logo.png (màu, viền, icon hạt cà phê, kiểu chữ), chỉ đặt sai vị trí đè lên miệng ly."
+        },
+        "copy_cta_legibility": {
+          "status": "PASS",
+          "note_vi": "Thanh CTA nền hổ phách hiển thị chính xác, sắc nét và tương phản tốt dòng \"ORDER NOW · VITAROAST.VN\"."
+        },
+        "safezone_visual_fit": {
+          "status": "FAIL",
+          "note_vi": "Logo pill quá rộng (~64-65% bề ngang khung 9:16, trải từ ~x=17.5% đến ~82.5%), mép phải chạm/lấn vào vùng cấm HUD 18% của TikTok/Reels; đồng thời logo bị dán thẳng lên miệng ly che khuất điểm dòng cà phê chạm đá."
+        },
+        "brand_tone_brief_fit": {
+          "status": "PASS",
+          "note_vi": "Đúng sản phẩm Vita Roast Cold Brew (B1), bảng màu xanh thông #1B3B2B + hổ phách #D9822B + đá tự nhiên rất chuẩn thương hiệu (chỉ cần dời vị trí logo)."
+        }
+      },
+      "timestamped_evidence": [
+        {
+          "t_start": 2.875,
+          "t_end": 4.875,
+          "defect_code": "L2_CAUSAL_PHYSICS_FAIL",
+          "observation_vi": "Sau khi dâng ~71% chiều cao ly trong 1.6s đầu (1.000s-2.625s), mực cà phê gần như chững lại ở ~85-90% suốt 2 giây tiếp theo dù dòng rót vẫn dày liên tục; 3 viên đá đứng im hoàn toàn không nổi lên."
+        },
+        {
+          "t_start": 0.0,
+          "t_end": 4.875,
+          "defect_code": "L2_SAFEZONE_VISUAL_FAIL",
+          "observation_vi": "Logo pill mở rộng vượt mép ly (~x=17.5%-82.5%), mép phải chạm/vào vùng cấm HUD 18% của định dạng 9:16, đồng thời đặt đè ngay miệng ly làm khuất điểm tiếp xúc của dòng rót lên đá."
+        }
+      ],
+      "summary_vi": "Cần chỉnh sửa (Fix): phần quay lõi từ 0.750s-2.800s cùng âm thanh, CTA và tông màu rất tốt nhưng cần cắt bớt đoạn đuôi mực nước bị khựng/đá đứng im (2.875s-4.875s), đồng thời thu nhỏ và dời logo lên khỏi miệng ly để không che hành động rót và tránh sát biên phải 18%."
+    },
+    {
+      "vid_id": "VID-10",
+      "verdict": "Ship",
+      "defect_codes": [],
+      "checks": {
+        "causal_fluid_physics": {
+          "status": "PASS",
+          "note_vi": "Ấm cổ ngỗng thép không gỉ rót vòng tròn mượt mà và liên tục từ 0.000s-3.625s; dòng nước gắn chặt đầu vòi với độ cong quán tính tự nhiên, bột cà phê nở bọt bloom vàng nâu chân thực kèm hơi nước bốc nhẹ."
+        },
+        "object_3d_coherence": {
+          "status": "PASS",
+          "note_vi": "Vòi ấm, phễu gốm V60 có gân, nếp giấy lọc, cổ bình thủy tinh và cốc gốm mờ phía sau giữ cấu trúc ổn định suốt chuyển động zoom vào nhẹ."
+        },
+        "audio_visual_naturalness": {
+          "status": "PASS",
+          "note_vi": "Âm thanh rót nước chân thực (hơi nổi bật kiểu micro cận ở 0.000s-1.875s) chuyển tiếp mượt vào hợp âm guitar acoustic ấm áp từ ~1.875s tới hết end card; chuyển động mượt tự nhiên."
+        },
+        "logo_integrity": {
+          "status": "PASS",
+          "note_vi": "Logo pill trên end card sạch (4.375s-4.875s) khớp chính xác ref_vita_roast_logo.png về hình khối, màu sắc, biểu tượng hạt cà phê và chữ."
+        },
+        "copy_cta_legibility": {
+          "status": "PASS",
+          "note_vi": "Chuỗi bắt buộc \"ROASTED DAILY\" rõ nét, đúng chính tả ngay trong logo pill chính thức trên nền oat cream đặc #FAF5EC, không bị lặp tagline."
+        },
+        "safezone_visual_fit": {
+          "status": "PASS",
+          "note_vi": "Logo căn giữa khung 16:9 với khoảng thở rộng rãi vượt xa biên an toàn 5% của YouTube."
+        },
+        "brand_tone_brief_fit": {
+          "status": "PASS",
+          "note_vi": "Đúng sản phẩm Vita Roast Pour-Over (B2), ánh nắng sớm ấm áp, thẩm mỹ cà phê thủ công cao cấp và bảng màu chuẩn thương hiệu."
+        }
+      },
+      "timestamped_evidence": [],
+      "summary_vi": "Clip đạt chất lượng đăng tải ngay: kỹ thuật rót vòng tròn và bloom cà phê rất chân thực, âm thanh rót nước hòa nhạc guitar dễ chịu, end card chuyển nền kem sạch sẽ với logo và chữ ROASTED DAILY chính xác."
+    }
+  ]
+}

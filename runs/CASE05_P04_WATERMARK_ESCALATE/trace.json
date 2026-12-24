@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE05_P04_WATERMARK_ESCALATE",
+  "brief_id": "B2",
+  "generated_at": "2026-12-24T02:08:50+07:00",
+  "total_runtime_sec": 5.89,
+  "total_credits_cr": 0.0,
+  "final_status": "ESCALATED_TO_HUMAN",
+  "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE05_P04_WATERMARK_ESCALATE/iter0_input.mp4",
+  "final_publish_ready_l0_l1_l2": false,
+  "l2_reverification_present": false,
+  "iterations": [
+    {
+      "iteration": 0,
+      "timestamp": "2026-12-24T02:08:50+07:00",
+      "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE05_P04_WATERMARK_ESCALATE/iter0_input.mp4",
+      "ffprobe": {
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "duration_sec": 5.0,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "has_audio": true,
+        "audio_codec": "aac",
+        "sample_rate": 48000
+      },
+      "detection": {
+        "clip_id": "CASE05_P04_WATERMARK_ESCALATE_iter0",
+        "brief_id": "B2",
+        "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE05_P04_WATERMARK_ESCALATE/iter0_input.mp4",
+        "l0_status": "PASS",
+        "l1_status": "FAIL",
+        "l2_status": "NOT_RUN",
+        "machine_decision": "Reject",
+        "publish_ready": false,
+        "blocking_codes": [
+          "L1_CORNER_WATERMARK"
+        ],
+        "warn_codes": [],
+        "preflight_checks": [],
+        "metrics_summary": {
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration_sec": 5.0,
+          "aspect_ratio": "16:9",
+          "video_codec": "h264",
+          "has_audio_stream": true,
+          "integrated_lufs": -16.0,
+          "true_peak_dbtp": -3.74,
+          "loudness_range_lu": 1.6,
+          "audio_noise_bed_flag": null,
+          "hud_overlay_px": 0,
+          "hud_overlay_ratio": 0.0,
+          "logo_in_hud": false,
+          "logo_detected": true,
+          "logo_ncc_max": 0.8467,
+          "logo_color_de2000": 20.28,
+          "material_aware_de2000": 7.37,
+          "off_brand_chroma_ratio": 0.0,
+          "watermark_detected": null,
+          "max_mid_freeze_sec": null
+        },
+        "l2_evidence": [],
+        "l2_summary_vi": null
+      },
+      "route_status": "ESCALATED_TO_HUMAN",
+      "planned_actions": [
+        {
+          "tier": 3,
+          "action_id": "ESCALATE_WATERMARK_NO_HACK",
+          "target_codes": [
+            "L1_CORNER_WATERMARK"
+          ],
+          "cost_estimate_cr": 0.0,
+          "description_vi": "Phát hiện watermark bản quyền gắn cứng trên footage ('STOCK WM'). Hệ thống TỪ CHỐI crop/làm mờ gian lận -> leo thang người xử lý hoặc sinh lại B-roll sạch.",
+          "params": {}
+        }
+      ],
+      "executed_ops": [],
+      "credits_cr": 0.0
+    }
+  ]
+}

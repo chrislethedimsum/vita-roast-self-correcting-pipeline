@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE03_R1_raw_B1",
+  "brief_id": "B1",
+  "generated_at": "2026-12-24T02:08:19+07:00",
+  "total_runtime_sec": 25.626,
+  "total_credits_cr": 0.0,
+  "final_status": "ESCALATED_TO_HUMAN",
+  "final_clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE03_R1_raw_B1/iter1_repaired.mp4",
+  "final_publish_ready_l0_l1_l2": false,
+  "l2_reverification_present": false,
+  "iterations": [
+    {
+      "iteration": 0,
+      "timestamp": "2026-12-24T02:08:06+07:00",
+      "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE03_R1_raw_B1/iter0_input.mp4",
+      "ffprobe": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.0417,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "has_audio": true,
+        "audio_codec": "aac",
+        "sample_rate": 32000
+      },
+      "detection": {
+        "clip_id": "CASE03_R1_raw_B1_iter0",
+        "brief_id": "B1",
+        "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE03_R1_raw_B1/iter0_input.mp4",
+        "l0_status": "PASS",
+        "l1_status": "FAIL",
+        "l2_status": "NOT_RUN",
+        "machine_decision": "Fix",
+        "publish_ready": false,
+        "blocking_codes": [
+          "ASSET_RATIO_GT_2_5",
+          "L1_LOGO_SAFEZONE_OR_MARGIN",
+          "L1_SAFEZONE_COLLISION"
+        ],
+        "warn_codes": [
+          "L1_PALETTE_WARN"
+        ],
+        "preflight_checks": [
+          {
+            "asset_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 3/brand_kit/vita_roast_logo.png",
+            "exists": true,
+            "width": 1024,
+            "height": 384,
+            "aspect_ratio": 2.6667,
+            "max_ratio": 2.5,
+            "ok": false,
+            "defect_code": "ASSET_RATIO_GT_2_5",
+            "detail_vi": "vita_roast_logo.png: 1024×384 (tỷ lệ 2.67:1 > 2.5:1 -> dễ dính REFERENCE_REJECTED)"
+          }
+        ],
+        "metrics_summary": {
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration_sec": 5.042,
+          "aspect_ratio": "9:16",
+          "video_codec": "h264",
+          "has_audio_stream": true,
+          "integrated_lufs": -16.62,
+          "true_peak_dbtp": -3.82,
+          "loudness_range_lu": 0.8,
+          "audio_noise_bed_flag": null,
+          "hud_overlay_px": 0,
+          "hud_overlay_ratio": 0.0,
+          "logo_in_hud": true,
+          "logo_detected": true,
+          "logo_ncc_max": 0.702,
+          "logo_color_de2000": 3.55,
+          "material_aware_de2000": 9.21,
+          "off_brand_chroma_ratio": 0.1214,
+          "watermark_detected": null,
+          "max_mid_freeze_sec": null
+        },
+        "l2_evidence": [],
+        "l2_summary_vi": null
+      },
+      "route_status": "APPLY_REPAIRS",
+      "planned_actions": [
+        {
+          "tier": 0,
+          "action_id": "PREFLIGHT_PAD_LOGO",
+          "target_codes": [
+            "ASSET_RATIO_GT_2_5"
+          ],
+          "cost_estimate_cr": 0.0,
+          "description_vi": "Thêm viền trong suốt cho logo ngang từ 2.67:1 về 2.29:1 (<= 2.5:1) để chặn lỗi REFERENCE_REJECTED.",
+          "params": {
+            "target_ratio": 2.29
+          }
+        },
+        {
+          "tier": 1,
+          "action_id": "REPAIR_CANONICAL_ENDCARD",
+          "target_codes": [
+            "L1_LOGO_SAFEZONE_OR_MARGIN",
+            "L1_SAFEZONE_COLLISION"
+          ],
+          "cost_estimate_cr": 0.0,
+          "description_vi": "Thay đoạn kết 3.55s–5.0s bằng end-card chuẩn Oat Cream (#FAF5EC) ghép logo gốc + CTA pill nằm gọn trong Safe-Zone HUD.",
+          "params": {
+            "broll_end_sec": 3.55,
+            "fade_sec": 0.3
+          }
+        }
+      ],
+      "executed_ops": [],
+      "credits_cr": 0.0
+    },
+    {
+      "iteration": 1,
+      "timestamp": "2026-12-24T02:08:19+07:00",
+      "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE03_R1_raw_B1/iter1_repaired.mp4",
+      "ffprobe": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24.0,
+        "duration_sec": 5.0417,
+        "video_codec": "h264",
+        "pix_fmt": "yuv420p",
+        "has_audio": true,
+        "audio_codec": "aac",
+        "sample_rate": 48000
+      },
+      "executed_ops": [
+        {
+          "action_id": "PREFLIGHT_PAD_LOGO",
+          "tier": 0,
+          "result": {
+            "changed": true,
+            "orig_size": [
+              1024,
+              384
+            ],
+            "orig_ratio": 2.6667,
+            "new_size": [
+              1024,
+              448
+            ],
+            "new_ratio": 2.2857,
+            "out_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE03_R1_raw_B1/vita_roast_logo_padded_2_3.png"
+          }
+        },
+        {
+          "action_id": "REPAIR_CANONICAL_ENDCARD",
+          "tier": 1,
+          "result": {
+            "op": "REPAIR_CANONICAL_ENDCARD",
+            "broll_end_sec": 3.55,
+            "fade_sec": 0.3,
+            "xfade_offset_sec": 3.25,
+            "total_duration_sec": 5.042,
+            "resolution": "720x1280",
+            "fps": 24.0,
+            "endcard": {
+              "endcard_png": "/var/folders/xr/_ssn3grn67s21h8vtmdhxjhw0000gn/T/vr_endcard_x4buf1yl/endcard.png",
+              "safe_box_px": [
+                64,
+                200,
+                569,
+                977
+              ],
+              "logo_bbox_px": [
+                135,
+                442,
+                498,
+                601
+              ],
+              "cta_pill_bbox_px": [
+                79,
+                682,
+                554,
+                734
+              ],
+              "cta_text": "ORDER NOW · VITAROAST.VN",
+              "font_size_px": 28
+            }
+          }
+        }
+      ],
+      "repair_runtime_sec": 0.587,
+      "detection": {
+        "clip_id": "CASE03_R1_raw_B1_iter1",
+        "brief_id": "B1",
+        "clip_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE03_R1_raw_B1/iter1_repaired.mp4",
+        "l0_status": "PASS",
+        "l1_status": "FAIL",
+        "l2_status": "NOT_RUN",
+        "machine_decision": "Fix",
+        "publish_ready": false,
+        "blocking_codes": [
+          "L1_LOGO_SAFEZONE_OR_MARGIN",
+          "L1_SAFEZONE_COLLISION"
+        ],
+        "warn_codes": [
+          "L1_PALETTE_WARN"
+        ],
+        "preflight_checks": [
+          {
+            "asset_path": "/Users/chris/Desktop/documents/uni/ai thuc chien/00 onboard/challenge 4/runs/CASE03_R1_raw_B1/vita_roast_logo_padded_2_3.png",
+            "exists": true,
+            "width": 1024,
+            "height": 448,
+            "aspect_ratio": 2.2857,
+            "max_ratio": 2.5,
+            "ok": true,
+            "defect_code": null,
+            "detail_vi": "vita_roast_logo_padded_2_3.png: 1024×448 (tỷ lệ 2.29:1 <= 2.5:1, hợp lệ)"
+          }
+        ],
+        "metrics_summary": {
+          "width": 720,
+          "height": 1280,
+          "fps": 24.0,
+          "duration_sec": 5.042,
+          "aspect_ratio": "9:16",
+          "video_codec": "h264",
+          "has_audio_stream": true,
+          "integrated_lufs": -16.82,
+          "true_peak_dbtp": -3.83,
+          "loudness_range_lu": 1.1,
+          "audio_noise_bed_flag": null,
+          "hud_overlay_px": 0,
+          "hud_overlay_ratio": 0.0,
+          "logo_in_hud": true,
+          "logo_detected": true,
+          "logo_ncc_max": 0.7011,
+          "logo_color_de2000": 3.64,
+          "material_aware_de2000": 7.55,
+          "off_brand_chroma_ratio": 0.0812,
+          "watermark_detected": null,
+          "max_mid_freeze_sec": null
+        },
+        "l2_evidence": [],
+        "l2_summary_vi": null
+      },
+      "route_status": "ESCALATED_TO_HUMAN",
+      "planned_actions": [
+        {
+          "tier": 3,
+          "action_id": "ESCALATE_NON_MONOTONIC",
+          "target_codes": [
+            "L1_LOGO_SAFEZONE_OR_MARGIN",
+            "L1_SAFEZONE_COLLISION"
+          ],
+          "cost_estimate_cr": 0.0,
+          "description_vi": "Monotonic Regression Guard: vòng 1 vẫn còn 2 lỗi (trước đó 2) — hoàn nguyên bản tốt nhất và chuyển người xử lý.",
+          "params": {}
+        }
+      ],
+      "credits_cr": 0.0
+    }
+  ]
+}
