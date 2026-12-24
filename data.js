@@ -1,6 +1,6 @@
 window.DAY4_DATA = {
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-24T10:34:56+07:00",
+  "generated_at": "2026-12-24T17:11:40+07:00",
   "challenge": "Day 4 — Option A: Self-Correcting Branded Video Pipeline (Vita Roast)",
   "brand_palette": {
     "bg": "#120F0D",
@@ -1368,6 +1368,54 @@ window.DAY4_DATA = {
           }
         ],
         "day4_summary_vi": "Loại vì thiếu hoàn toàn thông điệp bắt buộc 'GIFT BOX 20% OFF' (thay bằng lặp tên thương hiệu 'VITA ROAST'), dùng logo sai nhận diện nghiêm trọng và bao bì trong hộp biến dạng tên thành 'VITARAST/VITARMET'. Cần dựng lại toàn bộ bộ nhận diện và copy."
+      }
+    ]
+  },
+  "cross_modal_image_evidence": {
+    "session_id": "f64e9599-18fe-42c5-99ee-81a82ab37aa2",
+    "title_vi": "Đối chứng chéo Ảnh tĩnh · VinFast VF 9 Storage Compartment",
+    "subtitle_vi": "Bằng chứng thực nghiệm từ phiên Dream 107 outputs (1392×1392, concept study phi chính thức) xác nhận đúng kiến trúc Self-Correcting Video cũng tổng quát hóa sang Ảnh tĩnh & Brand khác.",
+    "meta_pills": [
+      "107 outputs",
+      "1392×1392",
+      "Image ↔ Video"
+    ],
+    "cards": [
+      {
+        "id": "CM01",
+        "tone": "info",
+        "badge": "ROI Zoom ↔ 8-FPS",
+        "time_tag": "13:39 PM",
+        "title_vi": "Thumbnail Blindness (tự thú lỗi soi ảnh nhỏ)",
+        "body_vi": "Chính Vita Dream tự nhận \"mép dưới thẳng, cân đối\" khi mới xem thumbnail là sai. Chỉ khi phóng to ROI 36–56% mới lộ 5 lỗi ghép: đường thẳng cắt vòm gioăng, 2 bậc vai, mảnh thân xe lơ lửng, dải sáng trắng 43% và lệch độ nét — tấm gương đối xứng của lỗi contact sheet 8 ảnh tĩnh.",
+        "tag_vi": "Quy luật chung: Video cần 8-FPS · Ảnh cần ROI Zoom"
+      },
+      {
+        "id": "CM02",
+        "tone": "ok",
+        "badge": "Tier 1 · 0 cr",
+        "time_tag": "13:22–15:22 PM",
+        "title_vi": "Code Sandbox (0 cr) thắng 3 vòng AI Inpainting",
+        "body_vi": "3 bản chỉnh vùng bằng AI (5481733a, b4226858, 72e4d406) đều lệch tỉ lệ vì AI tự vẽ lại nắp capô. Chuyển sang dựng hình học bằng code Sandbox (0 cr): bám vòm gioăng, chừa khe song song 2,6%, giữ nguyên 100% khoang chứa gốc → duyệt ngay (\"Hợp lí rồi đấy\").",
+        "tag_vi": "Kết quả: Human duyệt · Không vẽ lại phần gốc"
+      },
+      {
+        "id": "CM03",
+        "tone": "ok",
+        "badge": "Auto Self-QA",
+        "time_tag": "15:25 PM",
+        "title_vi": "Tự sửa tương phản dòng pháp lý ở chân ảnh",
+        "body_vi": "Sau khi ghép dòng \"Unofficial concept study — created for design testing purposes only\" vào vùng an toàn 1:1, agent tự soi lại chân ảnh (Took 3 steps → Took 2 steps), thấy chữ mờ trên cản sáng nên tự làm tối nhẹ nền trước khi lưu bản v2 vào thư viện.",
+        "tag_vi": "Minh chứng Tier 1 Contrast Self-Correction thật"
+      },
+      {
+        "id": "CM04",
+        "tone": "warn",
+        "badge": "3 Bug Harness",
+        "time_tag": "12:59–15:25 PM",
+        "title_vi": "3 lỗ hổng sản phẩm thật trên Vita Dream",
+        "body_vi": "(a) Blind Annotation (12:59 PM): agent không thấy nét khoanh tay nên đoán mò cản dưới. (b) Version Drift: vị trí 1.2B (fedad582, v14) trôi sang ảnh khác trong 107 outputs, không có khóa thay/xóa. (c) Async Verification Gap: 3 lượt phải trả lời trước khi render xong rồi chờ callback 1 artifact ready.",
+        "tag_vi": "Phát hiện UX/Harness thực tế ngoài pipeline"
       }
     ]
   },
