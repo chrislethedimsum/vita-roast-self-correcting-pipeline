@@ -298,6 +298,45 @@ button.btn-primary:hover{border-color:var(--amber)}
   border-left:3px solid var(--warn);border-radius:0 10px 10px 0;
   padding:9px 12px;font-size:.82rem;color:var(--text);
 }
+.cm-intro{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:2px 2px 4px;
+}
+.cm-intro p{margin:0;max-width:74ch}
+.meta-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.meta-pill{
+  font:600 .72rem/1.4 var(--mono);color:var(--text);
+  background:var(--elev);border:1px solid var(--border);
+  border-radius:99px;padding:3px 10px;white-space:nowrap;
+}
+.cm-grid{
+  display:grid;gap:12px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+@media (max-width:720px){.cm-grid{grid-template-columns:1fr}}
+.cm-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-top:3px solid var(--amber);border-radius:12px;
+  padding:13px 15px;display:flex;flex-direction:column;gap:7px;min-width:0;
+}
+.cm-card.ok{border-top-color:var(--pass)}
+.cm-card.warn{border-top-color:var(--warn)}
+.cm-card.info{border-top-color:var(--info)}
+.cm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cm-title{font-family:var(--serif);font-size:.99rem;font-weight:600;line-height:1.25;margin:0;color:var(--text)}
+.cm-body{margin:0;font-size:.82rem;line-height:1.5;color:var(--muted)}
+.cm-foot{
+  margin-top:auto;padding-top:6px;border-top:1px dashed var(--border);
+  font:.73rem var(--mono);color:var(--amber);
+}
+@media (max-width:680px){
+  .tablist{flex-wrap:wrap;overflow-x:visible;gap:4px;padding-bottom:6px}
+  .tablist button[role="tab"],.tablist button{
+    padding:6px 9px;font-size:.78rem;border:1px solid var(--border);border-radius:8px;
+  }
+  .tablist button[aria-selected="true"]{background:var(--elev);border-color:var(--amber)}
+  .tablist button[aria-selected="true"]::after{display:none}
+}
 
 /* Section 4: Collapsible Appendix */
 details.appendix-box{
@@ -949,10 +988,13 @@ function renderCaseCard(c, opts = {}) {
 
 {
   const t2Done = T.tier2_completed > 0;
+  const CM = D.cross_modal_image_evidence || null;
+  const cmCards = CM && Array.isArray(CM.cards) ? CM.cards : [];
   const tabDefs = [
     {id: "tier2", label: "Tier 2 · Regen vật lý", count: 2},
     {id: "tier1", label: "Tier 1 · Code 0 cr", count: 4},
     {id: "guard", label: "Chốt chặn trung thực", count: 2},
+    ...(cmCards.length ? [{id: "crossmodal", label: "Đối chứng · Ảnh Dream", count: cmCards.length}] : []),
   ];
   const defaultTab = t2Done ? "tier2" : "tier1";
 
@@ -996,7 +1038,33 @@ function renderCaseCard(c, opts = {}) {
         <div class="pair-grid">${guardCases.map(c => renderCaseCard(c, {lazy: defaultTab !== "guard"})).join("")}</div>
         <div class="guard-banner"><b>Trung thực sau hậu kiểm 8-FPS:</b> ${overlapNote}<b>${T.tier1_post_repair_fix}/${T.tier1_post_repair_checked}</b> clip Tier 1 vẫn bị Critic giữ nhãn <code>Fix</code> do các lỗi baked-in trong B-roll gốc (<code>0,0–3,4s</code>: logo AI giả, nhãn pseudo-text, banner xanh) — không bao giờ giả <code>Ship</code>.</div>
       </div>`
-    }
+    },
+    ...(cmCards.length ? [{
+      id: "crossmodal",
+      html: `<div class="pair-panel-inner">
+        <div class="cm-intro">
+          <div>
+            <h3 style="margin:0 0 2px">${esc(CM.title_vi)}</h3>
+            <p class="small muted">${esc(CM.subtitle_vi)}</p>
+          </div>
+          <div class="meta-pills">${(CM.meta_pills || []).map(p => `<span class="meta-pill">${esc(p)}</span>`).join("")}</div>
+        </div>
+        <div class="cm-grid">${cmCards.map(card => {
+          const tone = ["ok", "warn", "info"].includes(card.tone) ? card.tone : "info";
+          const pillCls = tone === "ok" ? "pass" : tone;
+          return `<article class="cm-card ${tone}">
+            <div class="cm-head">
+              <span class="badge ${pillCls}">${esc(card.badge)}</span>
+              <span class="xs mono muted">${esc(card.time_tag)}</span>
+            </div>
+            <h4 class="cm-title">${esc(card.title_vi)}</h4>
+            <p class="cm-body">${esc(card.body_vi)}</p>
+            <div class="cm-foot">${esc(card.tag_vi)}</div>
+          </article>`;
+        }).join("")}</div>
+        <div class="guard-banner"><b>Kết luận chéo đa phương thức:</b> Phiên ảnh <code>${esc((CM.session_id || "").slice(0, 8))}</code> chứng minh cùng một quy luật với Video Day 4 — <b>kiểm tra độ phân giải cao (8-FPS / ROI Zoom)</b> + <b>ưu tiên sửa bằng code xác định (0 cr)</b> + <b>tự hậu kiểm sau render</b> đều lặp lại nguyên vẹn trên brand khác.</div>
+      </div>`
+    }] : []),
   ];
 
   $("#showcase-panels").innerHTML = panels.map(p => {
